@@ -1,0 +1,15 @@
+{
+  "commitMessage": "vault backup: {{date}}",
+  "commitDateFormat": "YYYY-MM-DD HH:mm:ss",
+  "autoSaveInterval": 5,
+  "autoPushInterval": 5,
+  "autoPullInterval": 10,
+  "autoPullOnBoot": true,
+  "disablePush": false,
+  "pullBeforePush": true,
+  "showStatusBar": true,
+  "showErrorNotices": true,
+  "disablePopups": false,
+  "disablePopupsForNoChanges": true,
+  "syncMethod": "merge"
+}
