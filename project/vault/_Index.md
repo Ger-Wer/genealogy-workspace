@@ -21,6 +21,7 @@
   - [[sources/SRC_DNA_Tetiana_MyHeritage_Taboridze|Источник: совпадение с Натальей Таборидзе (275.8 cM)]]
 
 ### 🧬 ДНК-источники и протоколы
+- [[sources/Archive_Document_Photos|📷 Архивные фото и сканы документов (34 файла)]]
 - [[sources/SRC_DNA_Tetiana_GEDmatch_KV7695467|SRC: ДНК Татьяны — GEDmatch KV7695467]] (Eurogenes K13, Chromosome Painting, архаичные совпадения)
 - [[sources/SRC_DNA_Tetiana_MyHeritage_Taboridze|SRC: ДНК Татьяны — MyHeritage совпадение с Натальей Таборидзе (275.8 cM)]]
 - [[sources/SRC_DNA_Vadym_GEDmatch_RZ8618873|SRC: ДНК Вадима — GEDmatch RZ8618873]] (Eurogenes K13, совпадения, кластер ICW с Фоминым)
