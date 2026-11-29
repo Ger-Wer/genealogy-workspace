@@ -1,0 +1,1738 @@
+{
+  "__Канченко": [
+    {
+      "id": "9cf2ebb4-a135-4236-9ce3-f38905fc4e7b",
+      "code": "60769",
+      "full_code": "ДАДнО-Р6478-1-60769",
+      "updated_at": null,
+      "title": "ЛУКАНЧЕНКО ПАВЕЛ ИВАНОВИЧ",
+      "info": null,
+      "tags": [],
+      "inventory_id": "e1da8558-27d0-41c1-854c-54bb1698c7e5",
+      "description_id": "e1da8558-27d0-41c1-854c-54bb1698c7e5",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "9cf2ebb4-a135-4236-9ce3-f38905fc4e7b",
+          "file_id": "9cf2ebb4-a135-4236-9ce3-f38905fc4e7b",
+          "end_year": 1907,
+          "start_year": 1907
+        }
+      ]
+    },
+    {
+      "id": "3298c45b-2e33-4630-b952-669f6324af46",
+      "code": "132",
+      "full_code": "ДАКО-Р5597-1-132",
+      "updated_at": null,
+      "title": "Канченко Н. Д.",
+      "info": null,
+      "tags": [],
+      "inventory_id": "385f021e-c349-46bc-94fe-8edc4b96824b",
+      "description_id": "385f021e-c349-46bc-94fe-8edc4b96824b",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "3298c45b-2e33-4630-b952-669f6324af46",
+          "file_id": "3298c45b-2e33-4630-b952-669f6324af46",
+          "end_year": 1956,
+          "start_year": 1945
+        }
+      ]
+    }
+  ],
+  "ДАЛуО_62_": [
+    {
+      "id": "7b069d4c-79d5-44a8-b6d7-55e982bf2bc5",
+      "code": "1",
+      "full_code": "ДАЛуО-62-1-1",
+      "updated_at": null,
+      "title": "Ревізькі казки сіл Олександрівки, Веселого, Юр'єва, Миколаївки та Луганського ливарного заводу",
+      "info": null,
+      "tags": [],
+      "inventory_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "description_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "7b069d4c-79d5-44a8-b6d7-55e982bf2bc5",
+          "file_id": "7b069d4c-79d5-44a8-b6d7-55e982bf2bc5",
+          "end_year": 1811,
+          "start_year": 1811
+        }
+      ]
+    },
+    {
+      "id": "ad0844c3-34c8-4537-8936-5f123ad5baa4",
+      "code": "12",
+      "full_code": "ДАЛуО-62-1-12",
+      "updated_at": null,
+      "title": "Ревізька казка села Вергунка",
+      "info": null,
+      "tags": [],
+      "inventory_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "description_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "ad0844c3-34c8-4537-8936-5f123ad5baa4",
+          "file_id": "ad0844c3-34c8-4537-8936-5f123ad5baa4",
+          "end_year": 1858,
+          "start_year": 1858
+        }
+      ]
+    },
+    {
+      "id": "81b85b94-9a97-4592-9656-7fc00aff3193",
+      "code": "4",
+      "full_code": "ДАЛуО-62-1-4",
+      "updated_at": null,
+      "title": "Ревізькі казки села Михайлівки",
+      "info": null,
+      "tags": [],
+      "inventory_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "description_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "81b85b94-9a97-4592-9656-7fc00aff3193",
+          "file_id": "81b85b94-9a97-4592-9656-7fc00aff3193",
+          "end_year": 1816,
+          "start_year": 1816
+        }
+      ]
+    },
+    {
+      "id": "09660dc5-40f9-4738-a662-35d22e93c06b",
+      "code": "5",
+      "full_code": "ДАЛуО-62-1-5",
+      "updated_at": null,
+      "title": "Ревізькі казки сіл Новоайдару, Михайлівки, Андріївки, Аннинського, Червоного Кута, Пановки та Василівки",
+      "info": null,
+      "tags": [],
+      "inventory_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "description_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "09660dc5-40f9-4738-a662-35d22e93c06b",
+          "file_id": "09660dc5-40f9-4738-a662-35d22e93c06b",
+          "end_year": 1816,
+          "start_year": 1816
+        }
+      ]
+    },
+    {
+      "id": "260a019d-6223-43b0-be11-3ae63971ab0f",
+      "code": "6",
+      "full_code": "ДАЛуО-62-1-6",
+      "updated_at": null,
+      "title": "Книга обліку подушних податків, що стягуються з населення сіл, хуторів казначейством",
+      "info": null,
+      "tags": [],
+      "inventory_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "description_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "260a019d-6223-43b0-be11-3ae63971ab0f",
+          "file_id": "260a019d-6223-43b0-be11-3ae63971ab0f",
+          "end_year": 1816,
+          "start_year": 1816
+        }
+      ]
+    },
+    {
+      "id": "38c5964b-3a6b-418f-8482-7b8227f10afb",
+      "code": "9",
+      "full_code": "ДАЛуО-62-1-9",
+      "updated_at": null,
+      "title": "Ревізькі казки села Кам'янка",
+      "info": null,
+      "tags": [],
+      "inventory_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "description_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "38c5964b-3a6b-418f-8482-7b8227f10afb",
+          "file_id": "38c5964b-3a6b-418f-8482-7b8227f10afb",
+          "end_year": 1835,
+          "start_year": 1835
+        }
+      ]
+    },
+    {
+      "id": "eff6f345-cc9e-475a-b184-1eebfc21ae4b",
+      "code": "10",
+      "full_code": "ДАЛуО-62-2-10",
+      "updated_at": null,
+      "title": "Ревізькі казки Луганського ливарного заводу та села Ольховатки",
+      "info": null,
+      "tags": [],
+      "inventory_id": "c3e50607-599f-4529-a58e-81317482bb9e",
+      "description_id": "c3e50607-599f-4529-a58e-81317482bb9e",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "eff6f345-cc9e-475a-b184-1eebfc21ae4b",
+          "file_id": "eff6f345-cc9e-475a-b184-1eebfc21ae4b",
+          "end_year": 1837,
+          "start_year": 1837
+        }
+      ]
+    },
+    {
+      "id": "50804d52-b545-49aa-b6b1-9cc3d43aaf03",
+      "code": "11",
+      "full_code": "ДАЛуО-62-2-11",
+      "updated_at": null,
+      "title": "Ревізькі казки сіл Новоайдару, Білого, Шовкової протоки, Петровеньки, міста Слов'яносербська",
+      "info": null,
+      "tags": [],
+      "inventory_id": "c3e50607-599f-4529-a58e-81317482bb9e",
+      "description_id": "c3e50607-599f-4529-a58e-81317482bb9e",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "50804d52-b545-49aa-b6b1-9cc3d43aaf03",
+          "file_id": "50804d52-b545-49aa-b6b1-9cc3d43aaf03",
+          "end_year": 1850,
+          "start_year": 1835
+        }
+      ]
+    },
+    {
+      "id": "6f1128e4-7470-42d1-a01b-551969d345fe",
+      "code": "13",
+      "full_code": "ДАЛуО-62-2-13",
+      "updated_at": null,
+      "title": "Укази Катеринославської казенної палати про суми, що належать їм на утримання сільських церков та інше",
+      "info": null,
+      "tags": [],
+      "inventory_id": "c3e50607-599f-4529-a58e-81317482bb9e",
+      "description_id": "c3e50607-599f-4529-a58e-81317482bb9e",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "6f1128e4-7470-42d1-a01b-551969d345fe",
+          "file_id": "6f1128e4-7470-42d1-a01b-551969d345fe",
+          "end_year": 1862,
+          "start_year": 1862
+        }
+      ]
+    },
+    {
+      "id": "5269c53c-3cfa-46ec-a873-1321e2516cfe",
+      "code": "16",
+      "full_code": "ДАЛуО-62-2-16",
+      "updated_at": null,
+      "title": "Відомості про надходження податків та інших окладних зборів по волостях та інше",
+      "info": null,
+      "tags": [],
+      "inventory_id": "c3e50607-599f-4529-a58e-81317482bb9e",
+      "description_id": "c3e50607-599f-4529-a58e-81317482bb9e",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "5269c53c-3cfa-46ec-a873-1321e2516cfe",
+          "file_id": "5269c53c-3cfa-46ec-a873-1321e2516cfe",
+          "end_year": 1876,
+          "start_year": 1875
+        }
+      ]
+    },
+    {
+      "id": "c23fe0b5-2327-4f95-b344-46afcee2c926",
+      "code": "18",
+      "full_code": "ДАЛуО-62-2-18",
+      "updated_at": null,
+      "title": "Листування з Катеринославською казенною палатою з питань продажу маєтків з публічного торгу та ін.",
+      "info": null,
+      "tags": [],
+      "inventory_id": "c3e50607-599f-4529-a58e-81317482bb9e",
+      "description_id": "c3e50607-599f-4529-a58e-81317482bb9e",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "c23fe0b5-2327-4f95-b344-46afcee2c926",
+          "file_id": "c23fe0b5-2327-4f95-b344-46afcee2c926",
+          "end_year": 1877,
+          "start_year": 1876
+        }
+      ]
+    }
+  ],
+  "__Вергунка": [
+    {
+      "id": "ad0844c3-34c8-4537-8936-5f123ad5baa4",
+      "code": "12",
+      "full_code": "ДАЛуО-62-1-12",
+      "updated_at": null,
+      "title": "Ревізька казка села Вергунка",
+      "info": null,
+      "tags": [],
+      "inventory_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "description_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "ad0844c3-34c8-4537-8936-5f123ad5baa4",
+          "file_id": "ad0844c3-34c8-4537-8936-5f123ad5baa4",
+          "end_year": 1858,
+          "start_year": 1858
+        }
+      ]
+    }
+  ],
+  "ЦДІАК_1989_": [
+    {
+      "id": "94036b67-6b4a-44b1-b848-764fd340e1e7",
+      "code": "10",
+      "full_code": "ЦДІАК-1989-1-10",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "780afe13-27c2-424d-8ef4-fd4341bf8595",
+      "code": "100",
+      "full_code": "ЦДІАК-1989-1-100",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "780afe13-27c2-424d-8ef4-fd4341bf8595",
+          "file_id": "780afe13-27c2-424d-8ef4-fd4341bf8595",
+          "end_year": 1743,
+          "start_year": 1743
+        }
+      ]
+    },
+    {
+      "id": "095530b5-791a-43b9-b768-175378d8bb06",
+      "code": "101",
+      "full_code": "ЦДІАК-1989-1-101",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "095530b5-791a-43b9-b768-175378d8bb06",
+          "file_id": "095530b5-791a-43b9-b768-175378d8bb06",
+          "end_year": 1743,
+          "start_year": 1743
+        }
+      ]
+    },
+    {
+      "id": "4843fcf7-54f9-42b8-acdd-eeb3fbcba6d7",
+      "code": "102",
+      "full_code": "ЦДІАК-1989-1-102",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "4843fcf7-54f9-42b8-acdd-eeb3fbcba6d7",
+          "file_id": "4843fcf7-54f9-42b8-acdd-eeb3fbcba6d7",
+          "end_year": 1743,
+          "start_year": 1743
+        }
+      ]
+    },
+    {
+      "id": "773d6223-2f55-4493-8bf9-12e4e4c8b5db",
+      "code": "103",
+      "full_code": "ЦДІАК-1989-1-103",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "773d6223-2f55-4493-8bf9-12e4e4c8b5db",
+          "file_id": "773d6223-2f55-4493-8bf9-12e4e4c8b5db",
+          "end_year": 1743,
+          "start_year": 1743
+        }
+      ]
+    },
+    {
+      "id": "decc3c45-adff-459c-b936-11c86e14edf4",
+      "code": "104",
+      "full_code": "ЦДІАК-1989-1-104",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "decc3c45-adff-459c-b936-11c86e14edf4",
+          "file_id": "decc3c45-adff-459c-b936-11c86e14edf4",
+          "end_year": 1743,
+          "start_year": 1743
+        }
+      ]
+    },
+    {
+      "id": "0c1f7971-a7a0-4837-bbe4-6905f95737cb",
+      "code": "105",
+      "full_code": "ЦДІАК-1989-1-105",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "0c1f7971-a7a0-4837-bbe4-6905f95737cb",
+          "file_id": "0c1f7971-a7a0-4837-bbe4-6905f95737cb",
+          "end_year": 1743,
+          "start_year": 1743
+        }
+      ]
+    },
+    {
+      "id": "719e9387-98c9-4f02-8643-1bd17f5f54c7",
+      "code": "106",
+      "full_code": "ЦДІАК-1989-1-106",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "719e9387-98c9-4f02-8643-1bd17f5f54c7",
+          "file_id": "719e9387-98c9-4f02-8643-1bd17f5f54c7",
+          "end_year": 1743,
+          "start_year": 1743
+        }
+      ]
+    },
+    {
+      "id": "f811b769-7df7-45bb-b9ec-e695bb1244cf",
+      "code": "107",
+      "full_code": "ЦДІАК-1989-1-107",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "f811b769-7df7-45bb-b9ec-e695bb1244cf",
+          "file_id": "f811b769-7df7-45bb-b9ec-e695bb1244cf",
+          "end_year": 1743,
+          "start_year": 1743
+        }
+      ]
+    },
+    {
+      "id": "612b276b-242f-430f-9d7a-77da13bf152b",
+      "code": "108",
+      "full_code": "ЦДІАК-1989-1-108",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "612b276b-242f-430f-9d7a-77da13bf152b",
+          "file_id": "612b276b-242f-430f-9d7a-77da13bf152b",
+          "end_year": 1743,
+          "start_year": 1743
+        }
+      ]
+    },
+    {
+      "id": "1b3d0f2e-4d74-467b-8004-29c1a4ceb7d7",
+      "code": "109",
+      "full_code": "ЦДІАК-1989-1-109",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "1b3d0f2e-4d74-467b-8004-29c1a4ceb7d7",
+          "file_id": "1b3d0f2e-4d74-467b-8004-29c1a4ceb7d7",
+          "end_year": 1743,
+          "start_year": 1743
+        }
+      ]
+    },
+    {
+      "id": "b229f469-8990-42f7-a9bb-a0e184be6809",
+      "code": "11",
+      "full_code": "ЦДІАК-1989-1-11",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "f54f6f29-49ff-4c91-b324-d92f65b8d4d5",
+      "code": "110",
+      "full_code": "ЦДІАК-1989-1-110",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "0eabc7a6-2330-4447-84e5-18749ee6f2c3",
+      "code": "111",
+      "full_code": "ЦДІАК-1989-1-111",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "63cd7ba3-1b3c-4658-8221-ecdc953ddce6",
+      "code": "112",
+      "full_code": "ЦДІАК-1989-1-112",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "310501b2-df28-4bd0-b0b4-8a5c7fcae930",
+      "code": "113",
+      "full_code": "ЦДІАК-1989-1-113",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "7b3d35cf-1490-4725-8bab-4a5c48130809",
+      "code": "114",
+      "full_code": "ЦДІАК-1989-1-114",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "f918de3c-de57-4284-b7cd-5a974d4e2101",
+      "code": "115",
+      "full_code": "ЦДІАК-1989-1-115",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "b9583362-2488-4d12-a914-b4d579204dfb",
+      "code": "116",
+      "full_code": "ЦДІАК-1989-1-116",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "7a26bbcb-102a-4f8d-b488-57b9b7f62430",
+      "code": "117",
+      "full_code": "ЦДІАК-1989-1-117",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "855cc001-752f-4712-a97d-78f914a08ced",
+      "code": "118",
+      "full_code": "ЦДІАК-1989-1-118",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "c67b1dc3-aee3-4df2-a83a-bdb5110bdae8",
+      "code": "119",
+      "full_code": "ЦДІАК-1989-1-119",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "7bf3a509-fad6-400c-ac2b-a9b3c72c0810",
+      "code": "12",
+      "full_code": "ЦДІАК-1989-1-12",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "c7b17ef0-f100-4663-9b5d-1cd09d00e8be",
+      "code": "120",
+      "full_code": "ЦДІАК-1989-1-120",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "5ddf5d6d-fe13-444f-838c-81ac6748383b",
+      "code": "121",
+      "full_code": "ЦДІАК-1989-1-121",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "641dfaa5-767e-4ef6-a434-8ddb2ef4ce8a",
+      "code": "122",
+      "full_code": "ЦДІАК-1989-1-122",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "9fa17c65-15e7-4e0c-a43d-337a703c7e62",
+      "code": "123",
+      "full_code": "ЦДІАК-1989-1-123",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "73df1813-9be6-4b11-a597-38bbe95ef700",
+      "code": "124",
+      "full_code": "ЦДІАК-1989-1-124",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "7379ab22-90d9-4bcb-9a1f-e6c18d01c137",
+      "code": "125",
+      "full_code": "ЦДІАК-1989-1-125",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "56c2d2ba-3f3a-44ae-b001-35e99d07fc0d",
+      "code": "126",
+      "full_code": "ЦДІАК-1989-1-126",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "7b6f39e1-934a-4709-b914-9532c73c7a42",
+      "code": "127",
+      "full_code": "ЦДІАК-1989-1-127",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "fde4505d-35e9-40e4-89b0-be68831d8f5c",
+      "code": "128",
+      "full_code": "ЦДІАК-1989-1-128",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "2d635868-e318-4215-b73a-70346b001127",
+      "code": "129",
+      "full_code": "ЦДІАК-1989-1-129",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "3544dd55-567b-4364-8cda-210251ec66db",
+      "code": "13",
+      "full_code": "ЦДІАК-1989-1-13",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "bb35da13-b0da-402b-bbd0-f12499bb5bdc",
+      "code": "130",
+      "full_code": "ЦДІАК-1989-1-130",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "bb35da13-b0da-402b-bbd0-f12499bb5bdc",
+          "file_id": "bb35da13-b0da-402b-bbd0-f12499bb5bdc",
+          "end_year": 1746,
+          "start_year": 1746
+        }
+      ]
+    },
+    {
+      "id": "3ba81094-1f67-4746-b77e-901c966f28d6",
+      "code": "131",
+      "full_code": "ЦДІАК-1989-1-131",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "3ba81094-1f67-4746-b77e-901c966f28d6",
+          "file_id": "3ba81094-1f67-4746-b77e-901c966f28d6",
+          "end_year": 1746,
+          "start_year": 1746
+        }
+      ]
+    },
+    {
+      "id": "802d6154-d2cf-498f-97df-c6f385a81764",
+      "code": "132",
+      "full_code": "ЦДІАК-1989-1-132",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "802d6154-d2cf-498f-97df-c6f385a81764",
+          "file_id": "802d6154-d2cf-498f-97df-c6f385a81764",
+          "end_year": 1746,
+          "start_year": 1746
+        }
+      ]
+    },
+    {
+      "id": "3fcb5565-3c98-4cb0-b59d-153d7d2327d4",
+      "code": "133",
+      "full_code": "ЦДІАК-1989-1-133",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "3fcb5565-3c98-4cb0-b59d-153d7d2327d4",
+          "file_id": "3fcb5565-3c98-4cb0-b59d-153d7d2327d4",
+          "end_year": 1746,
+          "start_year": 1746
+        }
+      ]
+    },
+    {
+      "id": "342664da-28bd-4f59-b4a8-e08900296b59",
+      "code": "134",
+      "full_code": "ЦДІАК-1989-1-134",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "8c06590f-0c41-4aa9-9554-b7cbdf4797aa",
+      "code": "135",
+      "full_code": "ЦДІАК-1989-1-135",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "73b20786-688e-4bd4-a964-1ffb2b569fa4",
+      "code": "136",
+      "full_code": "ЦДІАК-1989-1-136",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "73b20786-688e-4bd4-a964-1ffb2b569fa4",
+          "file_id": "73b20786-688e-4bd4-a964-1ffb2b569fa4",
+          "end_year": 1747,
+          "start_year": 1747
+        }
+      ]
+    },
+    {
+      "id": "711d36b2-23e4-44e3-a625-330ca06661f8",
+      "code": "137",
+      "full_code": "ЦДІАК-1989-1-137",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "b29abb9c-cdaa-453d-ad11-9133db498fd9",
+      "code": "138",
+      "full_code": "ЦДІАК-1989-1-138",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "b29abb9c-cdaa-453d-ad11-9133db498fd9",
+          "file_id": "b29abb9c-cdaa-453d-ad11-9133db498fd9",
+          "end_year": 1747,
+          "start_year": 1735
+        }
+      ]
+    },
+    {
+      "id": "c5d61c00-120c-4bf4-b046-c99ffb83bde0",
+      "code": "139",
+      "full_code": "ЦДІАК-1989-1-139",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "c5d61c00-120c-4bf4-b046-c99ffb83bde0",
+          "file_id": "c5d61c00-120c-4bf4-b046-c99ffb83bde0",
+          "end_year": 1748,
+          "start_year": 1748
+        }
+      ]
+    },
+    {
+      "id": "40eefa5d-c700-4cd9-80dd-784af3516a72",
+      "code": "14",
+      "full_code": "ЦДІАК-1989-1-14",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "51d90997-802a-4b76-8480-0c497c324a8b",
+      "code": "140",
+      "full_code": "ЦДІАК-1989-1-140",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "51d90997-802a-4b76-8480-0c497c324a8b",
+          "file_id": "51d90997-802a-4b76-8480-0c497c324a8b",
+          "end_year": 1748,
+          "start_year": 1748
+        }
+      ]
+    },
+    {
+      "id": "4ddaf0b6-9402-4470-8327-1d3c15c29867",
+      "code": "141",
+      "full_code": "ЦДІАК-1989-1-141",
+      "updated_at": null,
+      "title": "Православні церковні документи - Orthodox Church Records",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "4ddaf0b6-9402-4470-8327-1d3c15c29867",
+          "file_id": "4ddaf0b6-9402-4470-8327-1d3c15c29867",
+          "end_year": 1748,
+          "start_year": 1748
+        }
+      ]
+    },
+    {
+      "id": "b6078a1f-4294-4090-84a3-960a3376b748",
+      "code": "142",
+      "full_code": "ЦДІАК-1989-1-142",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "574c84d8-8ca4-4bb2-aa97-f04038f84634",
+      "code": "143",
+      "full_code": "ЦДІАК-1989-1-143",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "7ff76276-8f9f-42f2-8c9c-fbb553a3235d",
+      "code": "144",
+      "full_code": "ЦДІАК-1989-1-144",
+      "updated_at": null,
+      "title": null,
+      "info": null,
+      "tags": [],
+      "inventory_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "description_id": "2b0de6e8-d8d4-41a0-afc0-a3375fbae210",
+      "is_online": true,
+      "years": []
+    }
+  ],
+  "ДАХО__Хатнє": [],
+  "ДАХО__Хатнее": [],
+  "ДАХО__Вільхуватка": [
+    {
+      "id": "da79b4de-3759-4134-ae5a-c633f5cd8cf8",
+      "code": "38",
+      "full_code": "ДАХО-40-105-38",
+      "updated_at": null,
+      "title": "Метрична книга  м. Харкова, Харківського, Зміївського, Костянтиноградського повітів, 1871 рік",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "1a86e7d3-7610-4da5-9ae5-ce8cb645cdaf",
+      "description_id": "1a86e7d3-7610-4da5-9ae5-ce8cb645cdaf",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "da79b4de-3759-4134-ae5a-c633f5cd8cf8",
+          "file_id": "da79b4de-3759-4134-ae5a-c633f5cd8cf8",
+          "end_year": 1871,
+          "start_year": 1871
+        }
+      ]
+    },
+    {
+      "id": "8e96c829-a68b-4d99-bc8a-640ae45a0d08",
+      "code": "496",
+      "full_code": "ДАХО-40-105-496",
+      "updated_at": null,
+      "title": "Метрична книга. Церква Покровська, с. Вільхуватка Костянтиноградського пов.",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "1a86e7d3-7610-4da5-9ae5-ce8cb645cdaf",
+      "description_id": "1a86e7d3-7610-4da5-9ae5-ce8cb645cdaf",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "8e96c829-a68b-4d99-bc8a-640ae45a0d08",
+          "file_id": "8e96c829-a68b-4d99-bc8a-640ae45a0d08",
+          "end_year": 1869,
+          "start_year": 1869
+        }
+      ]
+    },
+    {
+      "id": "82befffc-0497-4f7a-99ae-98c77314567a",
+      "code": "523",
+      "full_code": "ДАХО-40-105-523",
+      "updated_at": null,
+      "title": "Метрична книга. Церква Георгіївська, слоб. Вільхуватка Вовчанського пов.",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "шлюб",
+        "смерть"
+      ],
+      "inventory_id": "1a86e7d3-7610-4da5-9ae5-ce8cb645cdaf",
+      "description_id": "1a86e7d3-7610-4da5-9ae5-ce8cb645cdaf",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "82befffc-0497-4f7a-99ae-98c77314567a",
+          "file_id": "82befffc-0497-4f7a-99ae-98c77314567a",
+          "end_year": 1860,
+          "start_year": 1851
+        }
+      ]
+    },
+    {
+      "id": "d11a1103-92c6-4370-8257-e59649e60ed6",
+      "code": "546",
+      "full_code": "ДАХО-40-105-546",
+      "updated_at": null,
+      "title": "Метрична книга. Церква Георгіївська, слоб. Вільхуватка Вовчанського пов.",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "шлюб",
+        "смерть"
+      ],
+      "inventory_id": "1a86e7d3-7610-4da5-9ae5-ce8cb645cdaf",
+      "description_id": "1a86e7d3-7610-4da5-9ae5-ce8cb645cdaf",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "d11a1103-92c6-4370-8257-e59649e60ed6",
+          "file_id": "d11a1103-92c6-4370-8257-e59649e60ed6",
+          "end_year": 1861,
+          "start_year": 1861
+        }
+      ]
+    },
+    {
+      "id": "c66e1c39-eda9-41f6-b94f-b2e15adb3d73",
+      "code": "8834",
+      "full_code": "ДАХО-40-105-8834",
+      "updated_at": null,
+      "title": "Метрична книга. Церква Архангело-Михайлівська (Михайлівська), с. Вільховий Ріг (Вільхуватка) Ізюмського пов.",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "смерть"
+      ],
+      "inventory_id": "1a86e7d3-7610-4da5-9ae5-ce8cb645cdaf",
+      "description_id": "1a86e7d3-7610-4da5-9ae5-ce8cb645cdaf",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "c66e1c39-eda9-41f6-b94f-b2e15adb3d73",
+          "file_id": "c66e1c39-eda9-41f6-b94f-b2e15adb3d73",
+          "end_year": 1875,
+          "start_year": 1875
+        }
+      ]
+    },
+    {
+      "id": "9b2b193b-3cf9-46be-989d-ef95b7e9a096",
+      "code": "212",
+      "full_code": "ДАХО-40-110-212",
+      "updated_at": null,
+      "title": "Метрична книга. Церква Георгіївська, слоб. Вільхуватка Вовчанського пов.",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "шлюб",
+        "смерть"
+      ],
+      "inventory_id": "f6aa8aa5-0724-4ace-93c2-957521214a02",
+      "description_id": "f6aa8aa5-0724-4ace-93c2-957521214a02",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "9b2b193b-3cf9-46be-989d-ef95b7e9a096",
+          "file_id": "9b2b193b-3cf9-46be-989d-ef95b7e9a096",
+          "end_year": 1853,
+          "start_year": 1844
+        }
+      ]
+    },
+    {
+      "id": "0271dd92-c45b-467e-9d92-f88666542b25",
+      "code": "229",
+      "full_code": "ДАХО-40-113-229",
+      "updated_at": null,
+      "title": "Метрична книга. Церква Георгіївська, слоб. Вільхуватка Вовчанського пов.",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "шлюб",
+        "смерть"
+      ],
+      "inventory_id": "0554e051-dfdd-4f9a-b932-09af5b98efc9",
+      "description_id": "0554e051-dfdd-4f9a-b932-09af5b98efc9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "0271dd92-c45b-467e-9d92-f88666542b25",
+          "file_id": "0271dd92-c45b-467e-9d92-f88666542b25",
+          "end_year": 1888,
+          "start_year": 1888
+        }
+      ]
+    },
+    {
+      "id": "5586edef-699c-4b7b-9438-0be3b07c8205",
+      "code": "78",
+      "full_code": "ДАХО-40-113-78",
+      "updated_at": null,
+      "title": "Метрична книга. Церква Георгіївська, слоб. Вільхуватка Вовчанського пов.",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "шлюб",
+        "смерть"
+      ],
+      "inventory_id": "0554e051-dfdd-4f9a-b932-09af5b98efc9",
+      "description_id": "0554e051-dfdd-4f9a-b932-09af5b98efc9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "5586edef-699c-4b7b-9438-0be3b07c8205",
+          "file_id": "5586edef-699c-4b7b-9438-0be3b07c8205",
+          "end_year": 1881,
+          "start_year": 1881
+        }
+      ]
+    },
+    {
+      "id": "eaca62f3-fc4b-4363-ae1c-90fe72ecb4b5",
+      "code": "19",
+      "full_code": "ДАХО-40-128-19",
+      "updated_at": null,
+      "title": "Метрична книга Георгіївської церкви с. Вільхуватка Вовчанського повіту Харківської губернії, 1881-1887 рр.",
+      "info": null,
+      "tags": [],
+      "inventory_id": "38252218-63d6-4a62-834e-54800c056460",
+      "description_id": "38252218-63d6-4a62-834e-54800c056460",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "eaca62f3-fc4b-4363-ae1c-90fe72ecb4b5",
+          "file_id": "eaca62f3-fc4b-4363-ae1c-90fe72ecb4b5",
+          "end_year": 1887,
+          "start_year": 1881
+        }
+      ]
+    },
+    {
+      "id": "5173058e-fdc8-44a2-820a-d45ffab5f0bd",
+      "code": "28",
+      "full_code": "ДАХО-40-128-28",
+      "updated_at": null,
+      "title": "Метрична книга Георгіївської церкви с. Вільхуватка Вовчанського повіту Харківської губернії, 1888-1892 рр.",
+      "info": null,
+      "tags": [],
+      "inventory_id": "38252218-63d6-4a62-834e-54800c056460",
+      "description_id": "38252218-63d6-4a62-834e-54800c056460",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "5173058e-fdc8-44a2-820a-d45ffab5f0bd",
+          "file_id": "5173058e-fdc8-44a2-820a-d45ffab5f0bd",
+          "end_year": 1892,
+          "start_year": 1888
+        }
+      ]
+    },
+    {
+      "id": "87664633-dd6e-47ed-a6c0-e379632979c1",
+      "code": "38",
+      "full_code": "ДАХО-40-128-38",
+      "updated_at": null,
+      "title": "Метрична книга Георгіївської церкви с. Вільхуватка Вовчанського повіту Харківської губернії, 1893-1895 рр.",
+      "info": null,
+      "tags": [],
+      "inventory_id": "38252218-63d6-4a62-834e-54800c056460",
+      "description_id": "38252218-63d6-4a62-834e-54800c056460",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "87664633-dd6e-47ed-a6c0-e379632979c1",
+          "file_id": "87664633-dd6e-47ed-a6c0-e379632979c1",
+          "end_year": 1895,
+          "start_year": 1893
+        }
+      ]
+    },
+    {
+      "id": "2a3fba00-6867-4531-b7ae-3652ea933a32",
+      "code": "46",
+      "full_code": "ДАХО-40-128-46",
+      "updated_at": null,
+      "title": "Метрична книга Георгіївської церкви с. Вільхуватка Вовчанського повіту Харківської губернії, 1896-1900 рр.",
+      "info": null,
+      "tags": [],
+      "inventory_id": "38252218-63d6-4a62-834e-54800c056460",
+      "description_id": "38252218-63d6-4a62-834e-54800c056460",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "2a3fba00-6867-4531-b7ae-3652ea933a32",
+          "file_id": "2a3fba00-6867-4531-b7ae-3652ea933a32",
+          "end_year": 1900,
+          "start_year": 1896
+        }
+      ]
+    },
+    {
+      "id": "b2c17206-d3df-4684-88d2-3bd9aed2600f",
+      "code": "56",
+      "full_code": "ДАХО-40-128-56",
+      "updated_at": null,
+      "title": "Метрична книга Георгіївської церкви с. Вільхуватка Вовчанського повіту Харківської губернії, 1901-1905 рр.",
+      "info": null,
+      "tags": [],
+      "inventory_id": "38252218-63d6-4a62-834e-54800c056460",
+      "description_id": "38252218-63d6-4a62-834e-54800c056460",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "b2c17206-d3df-4684-88d2-3bd9aed2600f",
+          "file_id": "b2c17206-d3df-4684-88d2-3bd9aed2600f",
+          "end_year": 1905,
+          "start_year": 1901
+        }
+      ]
+    },
+    {
+      "id": "c202d981-4b38-486e-b1cc-85678b57c6be",
+      "code": "88",
+      "full_code": "ДАХО-40-128-88",
+      "updated_at": null,
+      "title": "Метрична книга Георгіївської церкви с. Вільхуватка Вовчанського повіту Харківської губернії, 1911-1919 рр.",
+      "info": null,
+      "tags": [],
+      "inventory_id": "38252218-63d6-4a62-834e-54800c056460",
+      "description_id": "38252218-63d6-4a62-834e-54800c056460",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "c202d981-4b38-486e-b1cc-85678b57c6be",
+          "file_id": "c202d981-4b38-486e-b1cc-85678b57c6be",
+          "end_year": 1919,
+          "start_year": 1911
+        }
+      ]
+    }
+  ],
+  "ДАХО__Гроза": [],
+  "ДАХО__Яновськ": [],
+  "ДАХО__Павленко": [
+    {
+      "id": "acd10ddb-7716-49e7-92e4-7d2e9f55b284",
+      "code": "1111",
+      "full_code": "ДАХО-Р6452-1-1111",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Яков Тарасович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "description_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "f1f0cbc4-5298-45fb-a642-2592279ef2fb",
+      "code": "1375",
+      "full_code": "ДАХО-Р6452-1-1375",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Григорий Николаевич",
+      "info": null,
+      "tags": [],
+      "inventory_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "description_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "3a32ef36-160b-48ee-bb20-926310c435b6",
+      "code": "196",
+      "full_code": "ДАХО-Р6452-1-196",
+      "updated_at": null,
+      "title": "Уголовное дело по обвинению (Павленко Яков Владимирович)",
+      "info": null,
+      "tags": [],
+      "inventory_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "description_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "043d1e11-cbae-499e-a12e-e4c8c6057ced",
+      "code": "2385",
+      "full_code": "ДАХО-Р6452-1-2385",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Иван Ефимович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "description_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "9cbb3b48-33b8-4c4a-8c0c-e5277f71dd4b",
+      "code": "2767",
+      "full_code": "ДАХО-Р6452-1-2767",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Иван Федотович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "description_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "a554761a-7662-41cd-91af-874ccbf0088f",
+      "code": "2994",
+      "full_code": "ДАХО-Р6452-1-2994",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Григорий Никифорович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "description_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "f818c2a3-bf67-4f43-a8f3-090e29ed927d",
+      "code": "3217",
+      "full_code": "ДАХО-Р6452-1-3217",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Мария Григорьевна",
+      "info": null,
+      "tags": [],
+      "inventory_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "description_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "71c86bad-9c65-4fb0-a252-c60921a6e4fa",
+      "code": "596",
+      "full_code": "ДАХО-Р6452-1-596",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Тарас Федорович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "description_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "8fff3398-6145-4f09-bdb7-c258f1314d96",
+      "code": "597",
+      "full_code": "ДАХО-Р6452-1-597",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Тарас Федорович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "description_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "634bbe14-4d36-4585-86f5-9ffd14457036",
+      "code": "7335",
+      "full_code": "ДАХО-Р6452-1-7335",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Алексей Иосифович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "description_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "db287c35-ff2c-4b91-b00e-d68510325e8e",
+      "code": "7944",
+      "full_code": "ДАХО-Р6452-1-7944",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Георгий Тихонович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "description_id": "73788af4-f0f5-4cd2-b52a-d7ce74a538eb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "6a039ca0-5f25-4110-a1b6-e88d5ceb995f",
+      "code": "2216",
+      "full_code": "ДАХО-Р6452-2-2216",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Семен Васильевич",
+      "info": null,
+      "tags": [],
+      "inventory_id": "7e5e3925-89c1-4393-9b69-e5d6287c10fb",
+      "description_id": "7e5e3925-89c1-4393-9b69-e5d6287c10fb",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "6f13058b-64a7-4871-ad46-9da1c66d6ab2",
+      "code": "1961",
+      "full_code": "ДАХО-Р6452-3-1961",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Иосиф Гаврилович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "e1512929-6802-459e-8b91-5e8e58bac37f",
+      "description_id": "e1512929-6802-459e-8b91-5e8e58bac37f",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "2f1fb40b-e108-4f52-8307-50bee0eb878e",
+      "code": "2071",
+      "full_code": "ДАХО-Р6452-3-2071",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Яков Васильевич",
+      "info": null,
+      "tags": [],
+      "inventory_id": "e1512929-6802-459e-8b91-5e8e58bac37f",
+      "description_id": "e1512929-6802-459e-8b91-5e8e58bac37f",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "798d5c51-d8f8-4827-91aa-09cc1fef4784",
+      "code": "2401",
+      "full_code": "ДАХО-Р6452-3-2401",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Иван Гаврилович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "e1512929-6802-459e-8b91-5e8e58bac37f",
+      "description_id": "e1512929-6802-459e-8b91-5e8e58bac37f",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "08cb8a97-8a1c-4370-8d0e-2273101f293d",
+      "code": "2686",
+      "full_code": "ДАХО-Р6452-3-2686",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Иван Корнеевич",
+      "info": null,
+      "tags": [],
+      "inventory_id": "e1512929-6802-459e-8b91-5e8e58bac37f",
+      "description_id": "e1512929-6802-459e-8b91-5e8e58bac37f",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "6053bf1a-ab07-43e7-92c7-b5268857a7b2",
+      "code": "699",
+      "full_code": "ДАХО-Р6452-3-699",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Александр Яковлевич",
+      "info": null,
+      "tags": [],
+      "inventory_id": "e1512929-6802-459e-8b91-5e8e58bac37f",
+      "description_id": "e1512929-6802-459e-8b91-5e8e58bac37f",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "11917d0d-8f84-4069-a5fd-3d181d1ebbbf",
+      "code": "2143",
+      "full_code": "ДАХО-Р6452-4-2143",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Григорий Семенович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "1d130806-3253-44cc-8442-9274c20611b4",
+      "description_id": "1d130806-3253-44cc-8442-9274c20611b4",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "ae47625f-f996-4ec3-9123-7791ed91150b",
+      "code": "4255",
+      "full_code": "ДАХО-Р6452-4-4255",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Дмитрий Михайлович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "1d130806-3253-44cc-8442-9274c20611b4",
+      "description_id": "1d130806-3253-44cc-8442-9274c20611b4",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "92bdac88-5680-4f1d-89c3-bd11a235e814",
+      "code": "4844",
+      "full_code": "ДАХО-Р6452-4-4844",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Николай Федорович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "1d130806-3253-44cc-8442-9274c20611b4",
+      "description_id": "1d130806-3253-44cc-8442-9274c20611b4",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "664fc000-3e7a-4bfb-9e25-cdda44129dd9",
+      "code": "858",
+      "full_code": "ДАХО-Р6452-4-858",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Алексей Федорович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "1d130806-3253-44cc-8442-9274c20611b4",
+      "description_id": "1d130806-3253-44cc-8442-9274c20611b4",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "2bbb3591-9d90-43c4-b054-bede471999d3",
+      "code": "859",
+      "full_code": "ДАХО-Р6452-4-859",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Алексей Федорович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "1d130806-3253-44cc-8442-9274c20611b4",
+      "description_id": "1d130806-3253-44cc-8442-9274c20611b4",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "9fd6e832-4b21-4b3d-879b-837b7ec1d96d",
+      "code": "2212",
+      "full_code": "ДАХО-Р6452-5-2212",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Андрей Иванович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "49a5cbce-d67f-4401-94f3-636b12815558",
+      "description_id": "49a5cbce-d67f-4401-94f3-636b12815558",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "ac4c8272-a043-4eff-99fe-ae58b41e9778",
+      "code": "3471",
+      "full_code": "ДАХО-Р6452-5-3471",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Феодосия Васильевна",
+      "info": null,
+      "tags": [],
+      "inventory_id": "49a5cbce-d67f-4401-94f3-636b12815558",
+      "description_id": "49a5cbce-d67f-4401-94f3-636b12815558",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "9d99a5d7-e771-4a8e-a6d6-9a027859ff41",
+      "code": "3750",
+      "full_code": "ДАХО-Р6452-5-3750",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко Семен Саввич",
+      "info": null,
+      "tags": [],
+      "inventory_id": "49a5cbce-d67f-4401-94f3-636b12815558",
+      "description_id": "49a5cbce-d67f-4401-94f3-636b12815558",
+      "is_online": false,
+      "years": []
+    },
+    {
+      "id": "d83d1857-885b-49f6-9b17-f54de1057c7b",
+      "code": "1122",
+      "full_code": "ДАХО-Р6452-6-1122",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Павленко-Павлов Федор Семенович",
+      "info": null,
+      "tags": [],
+      "inventory_id": "45c599fc-08f4-4dd9-bde3-6a98b80d1e5a",
+      "description_id": "45c599fc-08f4-4dd9-bde3-6a98b80d1e5a",
+      "is_online": false,
+      "years": []
+    }
+  ],
+  "ДАХО__Мазій": []
+}
