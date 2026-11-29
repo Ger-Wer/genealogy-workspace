@@ -1,0 +1,27 @@
+relationship_id,person_a_id,relationship_type,person_b_id,biological_legal_household,claim_ids,supporting_artifact_ids,contradicting_artifact_ids,independence_groups,status,confidence,rationale
+R-0001,P-0001,daughter_of,P-0003,biological,C-0002,A-0006,,G-birth-tetiana,single-source,,Прямая запись в свидетельстве о рождении Татьяны.
+R-0002,P-0001,daughter_of,P-0002,biological,C-0002,A-0006,,G-birth-tetiana,single-source,,Прямая запись в свидетельстве о рождении Татьяны.
+R-0003,P-0002,daughter_of,P-0004,biological,C-0005,A-0001,,G-birth-maria,single-source,,Прямая запись в свидетельстве о рождении Марии.
+R-0004,P-0002,daughter_of,P-0005,biological,C-0005,A-0001,,G-birth-maria,single-source,,Прямая запись в свидетельстве о рождении Марии.
+R-0005,P-0003,son_of,P-0006,biological,C-0011,A-0002,,G-birth-viktor,single-source,,Прямая запись в свидетельстве о рождении Виктора.
+R-0006,P-0003,son_of,P-0007,biological,C-0011,A-0002,,G-birth-viktor,single-source,,Прямая запись в свидетельстве о рождении Виктора.
+R-0007,P-0005,daughter_of,P-0008,biological,C-0008,A-0003,,G-birth-elena,single-source,,Прямая запись в восстановленном свидетельстве о рождении Елены.
+R-0008,P-0005,daughter_of,P-0009,biological,C-0008,A-0003,,G-birth-elena,single-source,,Прямая запись в восстановленном свидетельстве о рождении Елены.
+R-0009,P-0002,spouse_of,P-0003,legal,C-0002;C-0017,A-0006;A-0012,,G-birth-tetiana;G-passport-maria,single-source,,Супруги — по записи родителей в свидетельстве о рождении дочери. Брак зарегистрирован 26.04.1962 отделом ЗАГС г. Луганска (штамп в паспорте A-0012). Свидетельство о браке в деле отсутствует.
+R-0010,P-0005,spouse_of,P-0004,household,C-0005,A-0001,,G-birth-maria,single-source,,"Родители Марии — по свидетельству о рождении дочери. Зарегистрированный брак не подтверждён; свидетельство о браке в деле отсутствует. По гипотезе Halb 13.11.2026 (C-0025), Григорий и Елена расписаны не были."
+R-0011,P-0001,granddaughter_of,P-0004,biological,C-0006,A-0006;A-0001,,G-birth-tetiana;G-birth-maria,single-source,,Два ребра: Татьяна ← Мария (A-0006); Мария ← Григорий (A-0001).
+R-0012,P-0004,spouse_of,P-0012,legal,C-0020,A-0014,,pamyat-naroda-album,single-source,,Жена — по именному списку потерь. Противоречие: в A-0001 жена Григория — Елена Тихоновна Яновская.
+R-0013,P-0013,sibling_of,P-0004,biological,C-0021,A-0014,,pamyat-naroda-album,hypothesis,,Кандидат в братья: то же село и отчество.
+R-0014,P-0014,sibling_of,P-0004,biological,C-0022,A-0014,,pamyat-naroda-album,hypothesis,,"Кандидат в братья: то же отчество, соседний район."
+R-0015,P-0015,sibling_of,P-0004,biological,C-0023,A-0014,,pamyat-naroda-album,hypothesis,,Кандидат в братья: то же отчество; село не подтверждено.
+R-0016,P-0004,son_of,P-0016,biological,C-0024,A-0001;A-0014,,G-birth-maria;pamyat-naroda-album,hypothesis,,Отец — только по отчеству сына.
+R-0017,P-0017,relative,P-0006,biological,C-0030,A-0018,,pamyat-naroda-album,hypothesis,,"Кандидат: то же село, имя и отчество; разница 10 лет; родство не установлено."
+R-0018,P-0018,relative,P-0007,biological,C-0032,A-0018,,pamyat-naroda-album,hypothesis,,Кандидат: первый Мазий из Хатнее; родство не установлено.
+R-0019,P-0019,relative,P-0003,biological,C-0033,A-0019,,warsearch-gwar,hypothesis,,Кандидат: тот же уезд (Валуйский) и фамилия; родство не установлено.
+R-0020,P-0020,relative,P-0003,biological,C-0034,A-0019,,warsearch-gwar,hypothesis,,Кандидат: тот же уезд (Валуйский) и фамилия; родство не установлено.
+R-0021,P-0021,brother,P-0008,biological,C-0035,A-0019,,warsearch-gwar,hypothesis,,"Кандидат: то же отчество, волость и село Хатняя; родство не установлено."
+R-0022,P-0022,relative,P-0004,biological,C-0036,A-0019,,warsearch-gwar,hypothesis,,Кандидат: то же отчество Фёдорович и уезд; родство не установлено.
+R-0023,P-0023,relative,P-0004,biological,C-0037,A-0019,,warsearch-gwar,hypothesis,,Кандидат: то же отчество Федорович и уезд; родство не установлено.
+R-0024,P-0024,relative,P-0007,biological,C-0038,A-0019,,warsearch-gwar,hypothesis,,Кандидат: первый Мазий из Хатнее; родство не установлено.
+R-0025,P-0025,relative,P-0003,biological,C-0039,A-0019,,warsearch-gwar,hypothesis,,Кандидат: единственный Павленко из Хатнее; родство не установлено.
+R-0026,P-0026,relative,P-0003,biological,C-0040,A-0019,,warsearch-gwar,hypothesis,,Кандидат: тот же уезд и отчество Яковлевич; родство не установлено.

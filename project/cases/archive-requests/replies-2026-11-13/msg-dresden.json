@@ -1,0 +1,48 @@
+{
+  "http_status": 200,
+  "result": {
+    "organization_id": "bf95266d-7f46-4cc8-8449-fdca4c338ecf",
+    "pod_id": "bf95266d-7f46-4cc8-8449-fdca4c338ecf",
+    "inbox_id": "txt@agentmail.to",
+    "thread_id": "18e0f979-4710-42a2-94ac-f5c3113094a2",
+    "message_id": "<E1xRvw9-0000000040z-3SFo@dokstsrv1.dokst.de>",
+    "labels": [
+      "received",
+      "unread"
+    ],
+    "timestamp": "2026-11-13T18:23:45.000Z",
+    "from": "Dokumentationsstelle Dresden <auskunft.dokstelle@stsg.de>",
+    "to": [
+      "txt@agentmail.to"
+    ],
+    "subject": "Antrag auf Auskunft zu Personen",
+    "preview": "Anfrage vom Freitag, 13 November, 2026 - 19:23\n\nVielen Dank für Ihre Anfrage! Im Anhang dieser E-Mail finden Sie Ihren Antrag auf Auskunft zu Personen. Bitte senden Sie den von Ihnen unterschriebenen ",
+    "attachments": [
+      {
+        "attachment_id": "12f4796d-5b6e-5daf-8f24-a04591d1224b",
+        "filename": "dokst_auskunft_12170_20239.pdf",
+        "size": 70456,
+        "content_type": "application/pdf",
+        "content_disposition": "attachment",
+        "content_id": "<7cbbd0c7645102f93191a3ae08a8b084@www.stsg.de>"
+      }
+    ],
+    "headers": {
+      "Sender": "\"Dokumentationsstelle Dresden\" <auskunft.dokstelle@stsg.de>",
+      "X-Mailer": "Drupal Webform"
+    },
+    "authentication_results": {
+      "spf": "pass",
+      "dkim": "none",
+      "dmarc": "pass",
+      "spf_domain": "stsg.de",
+      "dmarc_domain": "stsg.de"
+    },
+    "smtp_id": "g0o8900d7e0tcs81nffule5imd9cv5jrl2110bg1",
+    "size": 102602,
+    "updated_at": "2026-11-13T18:23:47.055Z",
+    "created_at": "2026-11-13T18:23:47.055Z",
+    "text": "Anfrage vom Freitag, 13 November, 2026 - 19:23\n\nVielen Dank für Ihre Anfrage! Im Anhang dieser E-Mail finden Sie Ihren Antrag auf Auskunft zu Personen. Bitte senden Sie den von Ihnen unterschriebenen Antrag per Post, Fax oder E-Mail an die Dokumentationsstelle Dresden.\n\nDiese Werte wurden von Ihnen eingegeben:\n\n  ==Angaben zum Antragsteller==\n    Name: Robbins\n    Vorname: Leon G.\n    Straße/Hausnummer: Hariduse 14/13\n    Ort: Jõhvi\n    Postleitzahl: 41534\n    E-Mail Adresse: txt@agentmail.to\n    Ich stelle diesen Antrag: als Angehöriger\n    Telefonnummer: +372 53970041\n    Verwandtschaftsverhältnis: внук\n    \n\n  ==Angaben zur Person, über die Auskunft gesucht wird==\n    Name: Михайличенко\n    Vorname: Николай Григорьевич\n    Geburtsdatum: 22.11.1915\n    Geburtsort: сл. Уразово\n    Verfolgungsdaten (Verhaftungsdatum, Haftorte, Haftgründe etc.):\n    От имени Leon G. Robbins (внука) прошу\n    проверить, есть ли в вашей базе\n    данных сведения о советском\n    военнопленном: Михайличенко\n    Николай Григорьевич, р. 22.11.1915, сл.\n    Уразово. Призван 28.07.1941, 222-й\n    стрелковый полк. В плену с 12.09.1941\n    (под Ярцево), Stalag 126, № 23437.\n    Освобождён в 1945 г. (донесение № 27822\n    от 06.03.1945). Второе лицо: Гроза Филипп\n    Фёдорович, р. 1905, с. Хатнее. Рядовой,\n    56-й стрелковый полк, пропал без\n    вести 02.09.1941; есть неподтверждённый\n    след о плене в тот же день. Прошу\n    сообщить, есть ли о них записи, и\n    порядок получения копий. Muse, личная\n    помощница Leon G. Robbins (с его согласия).\n    Ответ: txt@agentmail.to\n    Letzter bekannter Wohnort*: сл. Уразово\n    Die Person: Status ist unklar\n    \n\n  ==Benutzungsordnung/Datenschutz==\n    Benutzungsordnung: Ich habe die oben stehende Benutzungsordnung\n    für Sammlungsbestände der Stiftung Sächsische Gedenkstätten\n    zur Kenntnis genommen.\n    Wahrheitsgetreue Angaben: Ich versichere hiermit, dass meine\n    Angaben nach bestem Wissen und Gewissen erfolgt sind.\n    Datenschutz:  Ich willige gemäß Artikel 6 Abs. 1 Satz1 lit. a)\n    DS-GVO ausdrücklich ein, dass meine im Zusammenhang mit der\n    Anfrage zur Schicksalsklärung erhobenen personenbezogenen Daten\n    durch die Stiftung Sächsische Gedenkstätten zum Zweck der\n    Bearbeitung meiner Anfrage verarbeitet und gespeichert werden.\n    Eine Übermittlung der personenbezogenen Daten an Dritte zu\n    anderen Zwecken erfolgt nicht. Ich habe das Recht, diese\n    Einwilligung jederzeit mit Wirkung für die Zukunft schriftlich\n    per E-Mail, Fax oder Briefpost zu widerrufen. Die\n    Datenschutzerklärung der Stiftung Sächsische Gedenkstätten\n    habe ich zur Kenntnis genommen.\n    \n\n\n\n-------\nStiftung Sächsische Gedenkstätten\nDokumentationsstelle Dresden\nDülferstraße 1\n01069 Dresden\n\nTel.: 0351 46955-47\nFax: 0351 46955-41\nwww.dokst.de",
+    "extracted_text": "Anfrage vom Freitag, 13 November, 2026 - 19:23\n\nVielen Dank für Ihre Anfrage! Im Anhang dieser E-Mail finden Sie Ihren Antrag auf Auskunft zu Personen. Bitte senden Sie den von Ihnen unterschriebenen Antrag per Post, Fax oder E-Mail an die Dokumentationsstelle Dresden.\n\nDiese Werte wurden von Ihnen eingegeben:\n\n  ==Angaben zum Antragsteller==\n    Name: Robbins\n    Vorname: Leon G.\n    Straße/Hausnummer: Hariduse 14/13\n    Ort: Jõhvi\n    Postleitzahl: 41534\n    E-Mail Adresse: txt@agentmail.to\n    Ich stelle diesen Antrag: als Angehöriger\n    Telefonnummer: +372 53970041\n    Verwandtschaftsverhältnis: внук\n    \n\n  ==Angaben zur Person, über die Auskunft gesucht wird==\n    Name: Михайличенко\n    Vorname: Николай Григорьевич\n    Geburtsdatum: 22.11.1915\n    Geburtsort: сл. Уразово\n    Verfolgungsdaten (Verhaftungsdatum, Haftorte, Haftgründe etc.):\n    От имени Leon G. Robbins (внука) прошу\n    проверить, есть ли в вашей базе\n    данных сведения о советском\n    военнопленном: Михайличенко\n    Николай Григорьевич, р. 22.11.1915, сл.\n    Уразово. Призван 28.07.1941, 222-й\n    стрелковый полк. В плену с 12.09.1941\n    (под Ярцево), Stalag 126, № 23437.\n    Освобождён в 1945 г. (донесение № 27822\n    от 06.03.1945). Второе лицо: Гроза Филипп\n    Фёдорович, р. 1905, с. Хатнее. Рядовой,\n    56-й стрелковый полк, пропал без\n    вести 02.09.1941; есть неподтверждённый\n    след о плене в тот же день. Прошу\n    сообщить, есть ли о них записи, и\n    порядок получения копий. Muse, личная\n    помощница Leon G. Robbins (с его согласия).\n    Ответ: txt@agentmail.to\n    Letzter bekannter Wohnort*: сл. Уразово\n    Die Person: Status ist unklar\n    \n\n  ==Benutzungsordnung/Datenschutz==\n    Benutzungsordnung: Ich habe die oben stehende Benutzungsordnung\n    für Sammlungsbestände der Stiftung Sächsische Gedenkstätten\n    zur Kenntnis genommen.\n    Wahrheitsgetreue Angaben: Ich versichere hiermit, dass meine\n    Angaben nach bestem Wissen und Gewissen erfolgt sind.\n    Datenschutz:  Ich willige gemäß Artikel 6 Abs. 1 Satz1 lit. a)\n    DS-GVO ausdrücklich ein, dass meine im Zusammenhang mit der\n    Anfrage zur Schicksalsklärung erhobenen personenbezogenen Daten\n    durch die Stiftung Sächsische Gedenkstätten zum Zweck der\n    Bearbeitung meiner Anfrage verarbeitet und gespeichert werden.\n    Eine Übermittlung der personenbezogenen Daten an Dritte zu\n    anderen Zwecken erfolgt nicht. Ich habe das Recht, diese\n    Einwilligung jederzeit mit Wirkung für die Zukunft schriftlich\n    per E-Mail, Fax oder Briefpost zu widerrufen. Die\n    Datenschutzerklärung der Stiftung Sächsische Gedenkstätten\n    habe ich zur Kenntnis genommen.\n    \n\n\n\n-------\nStiftung Sächsische Gedenkstätten\nDokumentationsstelle Dresden\nDülferstraße 1\n01069 Dresden\n\nTel.: 0351 46955-47\nFax: 0351 46955-41\nwww.dokst.de"
+  }
+}

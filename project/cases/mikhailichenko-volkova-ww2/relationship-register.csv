@@ -1,0 +1,43 @@
+relationship_id,person_a_id,relationship_type,person_b_id,biological_legal_household,claim_ids,supporting_artifact_ids,contradicting_artifact_ids,independence_groups,status,confidence,rationale
+R-0001,P-0004,father,P-0001,biological,C-0032,A-0002,,family-photos,single-source,,Опознан Halb на фото A-0002 как отец Николая.
+R-0002,P-0004,father,P-0003,biological,C-0003,A-0005,,gravestone,hypothesis,,Отчество Григорьевич у Тимофея.
+R-0003,P-0001,brother,P-0003,biological,C-0036,A-0005,,gravestone,single-source,,Слово Halb 13.11.2026; надгробие A-0005.
+R-0004,P-0005,mother,P-0002,biological,C-0007,A-0008,,redarmy-book-volkova,single-source,,"Книжка, п. 8."
+R-0005,P-0004,father,P-0008,biological,C-0018,A-0022,,pamyat-naroda-album,hypothesis,,Отчество Григорьевич у Петра.
+R-0006,P-0001,brother,P-0008,biological,C-0018,A-0022;A-0004,,pamyat-naroda-album,single-source,,Общее отчество и село; Пётр — брат из дерева Коваленко.
+R-0007,P-0002,mother,P-0009,biological,C-0020,,,,single-source,,Слово Halb 13.11.2026.
+R-0008,P-0001,father,P-0010,biological,C-0031,,,,single-source,,Дерево MyHeritage: Леонид — сын Николая.
+R-0009,P-0010,husband,P-0009,biological,C-0030,A-0026,,family-photo,single-source,,"Супруги на фото A-0026; Леонид — отец Вадима, Наталья — мать Вадима."
+R-0010,P-0009,mother,P-0016,biological,C-0030,A-0026,,family-photo,single-source,,Слово Halb: Наталья — его мать.
+R-0011,P-0010,father,P-0016,biological,C-0030,A-0026,,family-photo,single-source,,Слово Halb: Леонид — его отец.
+R-0012,P-0002,mother,P-0011,biological,C-0024,A-0026,,family-photo,single-source,,Следует из C-0023.
+R-0013,P-0011,brother,P-0009,biological,C-0023,A-0026,,family-photo,single-source,,Сводный брат по матери.
+R-0014,P-0011,husband,P-0012,biological,C-0025,A-0026,,family-photo,single-source,,Слово Halb.
+R-0015,P-0011,father,P-0013,biological,C-0026,A-0026,,family-photo,single-source,,Слово Halb: дочь Сергея и Надежды.
+R-0016,P-0012,mother,P-0013,biological,C-0026,A-0026,,family-photo,single-source,,Слово Halb.
+R-0017,P-0014,father,P-0011,biological,C-0027,,,,hypothesis,,Только из отчества сына.
+R-0018,P-0015,father,P-0009,biological,C-0028,,,,single-source,,Дерево MyHeritage.
+R-0019,P-0002,grandmother,P-0016,biological,C-0020,A-0026,,family-photo,single-source,,Слово Halb: Елена — его бабушка по матери; фото A-0026.
+R-0020,P-0017,mother,P-0001,biological,C-0033,A-0002,,family-photos,single-source,,Опознана Halb на фото A-0002 как мать Николая.
+R-0021,P-0004,husband,P-0017,biological,C-0032;C-0033,A-0002,,family-photos,single-source,,Родители Николая на фото A-0002.
+R-0022,P-0018,brother,P-0001,biological,C-0037,A-0006,,family-photos,single-source,,Слово Halb 13.11.2026; фото A-0006.
+R-0023,P-0004,father,P-0018,biological,C-0038,A-0006,,family-photos,single-source,,Слово Halb 13.11.2026.
+R-0024,P-0017,mother,P-0018,biological,C-0038,A-0006,,family-photos,single-source,,Слово Halb 13.11.2026.
+R-0025,P-0019,brother,P-0001,biological,C-0041,A-0029,,pamyat-naroda-album,hypothesis,,Кандидат: то же отчество и село; родство не установлено.
+R-0026,P-0020,brother,P-0001,biological,C-0042,A-0029,,pamyat-naroda-album,hypothesis,,Кандидат: то же отчество и село; родство не установлено.
+R-0027,P-0021,relative,P-0017,biological,C-0044,A-0030,,pamyat-naroda-album,hypothesis,,"Кандидат: тот же уезд, та же фамилия; родство не установлено."
+R-0028,P-0022,relative,P-0004,biological,C-0048,A-0031,,book-of-memory-belgorod,hypothesis,,"Кандидат: то же село и фамилия, отчество Фёдорович совпадает с именем отца Григория; родство не установлено."
+R-0029,P-0023,brother,P-0017,biological,C-0051,A-0033,,pamyat-naroda-album,hypothesis,,"Кандидат: то же село и фамилия, отчество Григорьевич; родство не установлено."
+R-0030,P-0024,relative,P-0004,biological,C-0056,A-0040,,warsearch-gwar,hypothesis,,Кандидат: та же волость (Уразовская) и фамилия; родство не установлено.
+R-0031,P-0025,relative,P-0004,biological,C-0057,A-0040,,warsearch-gwar,hypothesis,,Кандидат: то же село (Уразовское) и фамилия; родство не установлено.
+R-0032,P-0026,relative,P-0004,biological,C-0058,A-0040,,warsearch-gwar,hypothesis,,Кандидат: та же волость (Уразовская) и фамилия; родство не установлено.
+R-0033,P-0027,relative,P-0004,biological,C-0059,A-0040,,warsearch-gwar,hypothesis,,Кандидат: та же волость (Уразовская) и фамилия; родство не установлено.
+R-0034,P-0028,relative,P-0004,biological,C-0060,A-0040,,warsearch-gwar,hypothesis,,"Кандидат: то же имя, волость и фамилия; тождество лиц не доказано."
+R-0035,P-0029,relative,P-0004,biological,C-0061,A-0040,,warsearch-gwar,hypothesis,,Кандидат: тот же уезд (Валуйский) и фамилия; родство не установлено.
+R-0036,P-0030,relative,P-0004,biological,C-0062,A-0040,,warsearch-gwar,hypothesis,,Кандидат: тот же уезд (Валуйский) и фамилия; родство не установлено.
+R-0037,P-0031,relative,P-0001,biological,C-0065,A-0040,,warsearch-gwar,hypothesis,,"Кандидат: то же отчество, волость и фамилия; поколение старше Николая; родство не установлено."
+R-0038,P-0032,relative,P-0001,biological,C-0066,A-0040,,warsearch-gwar,hypothesis,,"Кандидат: то же отчество, волость и фамилия; пропал без вести в 1915 г.; родство не установлено. Осторожно: тёзка подтверждённого брата Петра (р. 1912, P-0008)."
+R-0039,P-0033,relative,P-0015,biological,C-0067,A-0040,,warsearch-gwar,hypothesis,,Кандидат: то же имя и фамилия; черниговское скопление Бовда; родство не установлено. Поколение старше P-0015.
+R-0040,P-0034,relative,P-0017,biological,C-0068,A-0029,,pamyat-naroda-album,hypothesis,,Кандидат: то же село и фамилия; родство не установлено.
+R-0041,P-0035,relative,P-0017,biological,C-0069,A-0029,,pamyat-naroda-album,hypothesis,,Кандидат: то же село и фамилия; родство не установлено.
+R-0042,P-0036,relative,P-0017,biological,C-0070,A-0029,,pamyat-naroda-album,hypothesis,,Кандидат: то же село и фамилия; родство не установлено.

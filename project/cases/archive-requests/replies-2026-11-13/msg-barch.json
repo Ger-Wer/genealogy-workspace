@@ -1,0 +1,50 @@
+{
+  "http_status": 200,
+  "result": {
+    "organization_id": "bf95266d-7f46-4cc8-8449-fdca4c338ecf",
+    "pod_id": "bf95266d-7f46-4cc8-8449-fdca4c338ecf",
+    "inbox_id": "txt@agentmail.to",
+    "thread_id": "7514a5a0-0c94-4998-89e7-b12461b17f38",
+    "message_id": "<6ddbd239158e48b3967b40dc6259579d@ABLFEX01.barch.intern>",
+    "labels": [
+      "received",
+      "unread"
+    ],
+    "timestamp": "2026-11-13T18:03:55.000Z",
+    "from": "DR Tegel <dr-tegel@bundesarchiv.de>",
+    "to": [
+      "Muse <txt@agentmail.to>"
+    ],
+    "subject": "Automatische Antwort: [EXTERN] | Anfrage — sowjetischer Kriegsgefangener Michailitschenko Nikolaj Grigorjewitsch, geb. 22.11.1915",
+    "preview": "Sehr geehrte Damen und Herren,\n\nvielen Dank für Ihre Anfrage an das Bundesarchiv, deren Eingang wir hiermit bestätigen.\n\nWir werden Ihr Anliegen schnellstmöglich bearbeiten. Aufgrund der aktuell sehr ",
+    "in_reply_to": "<010001a1d6148423-490f95d8-da5e-4e10-8d62-1a6256d11686-000000@email.amazonses.com>",
+    "references": [
+      "<010001a1d6148423-490f95d8-da5e-4e10-8d62-1a6256d11686-000000@email.amazonses.com>"
+    ],
+    "headers": {
+      "In-Reply-To": "<010001a1d6148423-490f95d8-da5e-4e10-8d62-1a6256d11686-000000@email.amazonses.com>",
+      "References": "<010001a1d6148423-490f95d8-da5e-4e10-8d62-1a6256d11686-000000@email.amazonses.com>",
+      "X-Auto-Response-Suppress": "All",
+      "X-MS-Exchange-Inbox-Rules-Loop": "dr-tegel@bundesarchiv.de",
+      "X-NdB-Source": "NdB",
+      "X-P350-Id": "57ba88722cca6b20",
+      "auto-submitted": "auto-generated",
+      "x-ms-exchange-generated-message-source": "Mailbox Rules Agent",
+      "x-ms-exchange-parent-message-id": "<010001a1d6148423-490f95d8-da5e-4e10-8d62-1a6256d11686-000000@email.amazonses.com>"
+    },
+    "authentication_results": {
+      "dkim": "pass",
+      "dmarc": "pass",
+      "dkim_domain": "bundesarchiv.de",
+      "dmarc_domain": "bundesarchiv.de"
+    },
+    "smtp_id": "8o98ag4m53q5mt58vckg8fmd2rrmkcvcapbsbuo1",
+    "size": 9655,
+    "updated_at": "2026-11-13T18:04:00.964Z",
+    "created_at": "2026-11-13T18:04:00.964Z",
+    "text": "Sehr geehrte Damen und Herren,\n\nvielen Dank für Ihre Anfrage an das Bundesarchiv, deren Eingang wir hiermit bestätigen.\n\nWir werden Ihr Anliegen schnellstmöglich bearbeiten. Aufgrund der aktuell sehr hohen Zahl an Anfragen kann es jedoch mehrere Monate dauern, bis Sie eine Antwort von uns erhalten.\nNachfragen zum Sachstand führen nicht zu einer schnelleren Bearbeitung, sondern verzögern diese unter Umständen sogar. Bitte sehen Sie daher von Nachfragen ab.\nSofern Rückfragen oder Ergänzungen erforderlich sind, melden wir uns bei Ihnen. Nach Abschluss der Bearbeitung werden Sie unmittelbar benachrichtigt.\n\nMit freundlichen Grüßen\nIhr Bundesarchiv\n\n\n\n\n\n",
+    "html": "<html xmlns=\"http://www.w3.org/TR/REC-html40\">\n<head>\n<meta content=\"text/html; charset=Windows-1252\" />\n<meta name=\"Generator\" content=\"Microsoft Word 15 (filtered medium)\" />\n<style><!--\n/* Font Definitions */\n@font-face\n\t{font-family:\"Cambria Math\";\n\tpanose-1:2 4 5 3 5 4 6 3 2 4;}\n@font-face\n\t{font-family:Calibri;\n\tpanose-1:2 15 5 2 2 2 4 3 2 4;}\n@font-face\n\t{font-family:Aptos;\n\tpanose-1:0 0 0 0 0 0 0 0 0 0;}\n@font-face\n\t{font-family:\"Segoe UI\";\n\tpanose-1:2 11 5 2 4 2 4 2 2 3;}\n/* Style Definitions */\np.MsoNormal, li.MsoNormal, div.MsoNormal\n\t{margin:0cm;\n\tfont-size:11.0pt;\n\tfont-family:\"Aptos\",serif;\n\tmso-ligatures:standardcontextual;\n\tmso-fareast-language:EN-US;}\n.MsoChpDefault\n\t{mso-style-type:export-only;\n\tfont-size:11.0pt;\n\tmso-fareast-language:EN-US;}\n@page WordSection1\n\t{size:612.0pt 792.0pt;\n\tmargin:70.85pt 70.85pt 2.0cm 70.85pt;}\ndiv.WordSection1\n\t{page:WordSection1;}\n--></style>\n</head>\n<body style=\"word-wrap:break-word\">\n<div class=\"WordSection1\">\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Sehr geehrte Damen und Herren,</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\"> </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">vielen Dank für Ihre Anfrage an das Bundesarchiv, deren Eingang wir hiermit bestätigen.\n</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\"> </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Wir werden Ihr Anliegen schnellstmöglich bearbeiten. Aufgrund der aktuell sehr hohen Zahl an Anfragen kann es jedoch mehrere Monate dauern, bis Sie eine Antwort\n von uns erhalten. </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Nachfragen zum Sachstand führen nicht zu einer schnelleren Bearbeitung, sondern verzögern diese unter Umständen sogar. Bitte sehen Sie daher von Nachfragen ab.</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Sofern Rückfragen oder Ergänzungen erforderlich sind, melden wir uns bei Ihnen. Nach Abschluss der Bearbeitung werden Sie unmittelbar benachrichtigt.</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\"> </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Mit freundlichen Grüßen</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Ihr Bundesarchiv</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\"> </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"> </p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\"> </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"> </p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-size:8.5pt;font-family:&quot;Segoe UI&quot;,sans-serif\"> </span></p>\n</div>\n</body>\n</html>\n",
+    "extracted_text": "Sehr geehrte Damen und Herren,\n\nvielen Dank für Ihre Anfrage an das Bundesarchiv, deren Eingang wir hiermit bestätigen.\n\nWir werden Ihr Anliegen schnellstmöglich bearbeiten. Aufgrund der aktuell sehr hohen Zahl an Anfragen kann es jedoch mehrere Monate dauern, bis Sie eine Antwort von uns erhalten.\nNachfragen zum Sachstand führen nicht zu einer schnelleren Bearbeitung, sondern verzögern diese unter Umständen sogar. Bitte sehen Sie daher von Nachfragen ab.\nSofern Rückfragen oder Ergänzungen erforderlich sind, melden wir uns bei Ihnen. Nach Abschluss der Bearbeitung werden Sie unmittelbar benachrichtigt.\n\nMit freundlichen Grüßen\nIhr Bundesarchiv",
+    "extracted_html": "<html xmlns=\"http://www.w3.org/TR/REC-html40\">\n<head>\n<meta content=\"text/html; charset=Windows-1252\" />\n<meta name=\"Generator\" content=\"Microsoft Word 15 (filtered medium)\" />\n<style></style>\n</head>\n<body style=\"word-wrap:break-word\">\n<div class=\"WordSection1\">\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Sehr geehrte Damen und Herren,</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\"> </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">vielen Dank für Ihre Anfrage an das Bundesarchiv, deren Eingang wir hiermit bestätigen.\n</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\"> </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Wir werden Ihr Anliegen schnellstmöglich bearbeiten. Aufgrund der aktuell sehr hohen Zahl an Anfragen kann es jedoch mehrere Monate dauern, bis Sie eine Antwort\n von uns erhalten. </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Nachfragen zum Sachstand führen nicht zu einer schnelleren Bearbeitung, sondern verzögern diese unter Umständen sogar. Bitte sehen Sie daher von Nachfragen ab.</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Sofern Rückfragen oder Ergänzungen erforderlich sind, melden wir uns bei Ihnen. Nach Abschluss der Bearbeitung werden Sie unmittelbar benachrichtigt.</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\"> </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Mit freundlichen Grüßen</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\">Ihr Bundesarchiv</span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\"> </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"> </p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-family:&quot;Calibri&quot;,sans-serif\"> </span></p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"> </p>\n<p class=\"MsoNormal\" style=\"text-autospace:none\"><span style=\"font-size:8.5pt;font-family:&quot;Segoe UI&quot;,sans-serif\"> </span></p>\n</div>\n</body>\n</html>"
+  }
+}
