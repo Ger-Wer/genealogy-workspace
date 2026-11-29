@@ -1,7 +1,7 @@
 # MASTER-DOSSIER: Единое досье генеалогического проекта
 
-- **Дата актуализации:** 2026-11-29 (по итогам `M-001..M-009` и `R-001..R-016`)
-- **Кейсы:** `M:` = `mikhailichenko-volkova-ww2` (39 персон) | `T:` = `tetiana-maternal-grandfather` (26 персон)
+- **Дата актуализации:** 2026-11-29 (по итогам `M-001..M-009` и `R-001..R-018`)
+- **Кейсы:** `M:` = `mikhailichenko-volkova-ww2` (40 персон) | `T:` = `tetiana-maternal-grandfather` (30 персон)
 - **Связанные реестры:** `project/ops/STATE.md` | `project/ops/archive-requests.csv`
 
 ---
