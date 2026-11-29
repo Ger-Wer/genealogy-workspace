@@ -1,0 +1,1180 @@
+{
+  "DALuO_126_Georgievskaya_Lugansk": [
+    {
+      "id": "a1be0f44-25ab-4833-b5d2-18eb9886e120",
+      "code": "103",
+      "full_code": "ДАЛуО-126-1-103",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "a1be0f44-25ab-4833-b5d2-18eb9886e120",
+          "file_id": "a1be0f44-25ab-4833-b5d2-18eb9886e120",
+          "end_year": 1915,
+          "start_year": 1915
+        }
+      ]
+    },
+    {
+      "id": "804daa8e-66ce-46a5-b9e5-860645c47272",
+      "code": "112",
+      "full_code": "ДАЛуО-126-1-112",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "804daa8e-66ce-46a5-b9e5-860645c47272",
+          "file_id": "804daa8e-66ce-46a5-b9e5-860645c47272",
+          "end_year": 1916,
+          "start_year": 1916
+        }
+      ]
+    },
+    {
+      "id": "bb727fe3-c51e-4d8c-b7b4-73b2025c985a",
+      "code": "117",
+      "full_code": "ДАЛуО-126-1-117",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "bb727fe3-c51e-4d8c-b7b4-73b2025c985a",
+          "file_id": "bb727fe3-c51e-4d8c-b7b4-73b2025c985a",
+          "end_year": 1918,
+          "start_year": 1917
+        }
+      ]
+    },
+    {
+      "id": "fed99282-bd12-4f0c-a63e-6206779e45bb",
+      "code": "130",
+      "full_code": "ДАЛуО-126-1-130",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "смерть"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "fed99282-bd12-4f0c-a63e-6206779e45bb",
+          "file_id": "fed99282-bd12-4f0c-a63e-6206779e45bb",
+          "end_year": 1919,
+          "start_year": 1919
+        }
+      ]
+    },
+    {
+      "id": "9afa7d1b-4fbb-4dc8-b229-aa6977f016b9",
+      "code": "14",
+      "full_code": "ДАЛуО-126-1-14",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "9afa7d1b-4fbb-4dc8-b229-aa6977f016b9",
+          "file_id": "9afa7d1b-4fbb-4dc8-b229-aa6977f016b9",
+          "end_year": 1897,
+          "start_year": 1897
+        }
+      ]
+    },
+    {
+      "id": "e9ffd82c-ee65-4ee2-91ae-eb1b24c775ed",
+      "code": "14А",
+      "full_code": "ДАЛуО-126-1-14А",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "e9ffd82c-ee65-4ee2-91ae-eb1b24c775ed",
+          "file_id": "e9ffd82c-ee65-4ee2-91ae-eb1b24c775ed",
+          "end_year": 1881,
+          "start_year": 1878
+        }
+      ]
+    },
+    {
+      "id": "9bd75182-a15a-4465-a39b-7ef60f82c205",
+      "code": "14Б",
+      "full_code": "ДАЛуО-126-1-14Б",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "9bd75182-a15a-4465-a39b-7ef60f82c205",
+          "file_id": "9bd75182-a15a-4465-a39b-7ef60f82c205",
+          "end_year": 1882,
+          "start_year": 1882
+        }
+      ]
+    },
+    {
+      "id": "c8ed1ea9-4065-49f1-b388-7f4f666dfef3",
+      "code": "14В",
+      "full_code": "ДАЛуО-126-1-14В",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "c8ed1ea9-4065-49f1-b388-7f4f666dfef3",
+          "file_id": "c8ed1ea9-4065-49f1-b388-7f4f666dfef3",
+          "end_year": 1883,
+          "start_year": 1883
+        }
+      ]
+    },
+    {
+      "id": "082de6d1-9418-45fb-a34a-8ca1f30190d9",
+      "code": "14Г",
+      "full_code": "ДАЛуО-126-1-14Г",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "082de6d1-9418-45fb-a34a-8ca1f30190d9",
+          "file_id": "082de6d1-9418-45fb-a34a-8ca1f30190d9",
+          "end_year": 1884,
+          "start_year": 1884
+        }
+      ]
+    },
+    {
+      "id": "71731221-97a2-4595-8be8-f036b676c65f",
+      "code": "14Д",
+      "full_code": "ДАЛуО-126-1-14Д",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "71731221-97a2-4595-8be8-f036b676c65f",
+          "file_id": "71731221-97a2-4595-8be8-f036b676c65f",
+          "end_year": 1885,
+          "start_year": 1885
+        }
+      ]
+    },
+    {
+      "id": "02aa02a9-91b9-406b-8b87-e4a5d3ce97d8",
+      "code": "14Е",
+      "full_code": "ДАЛуО-126-1-14Е",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "02aa02a9-91b9-406b-8b87-e4a5d3ce97d8",
+          "file_id": "02aa02a9-91b9-406b-8b87-e4a5d3ce97d8",
+          "end_year": 1886,
+          "start_year": 1886
+        }
+      ]
+    },
+    {
+      "id": "da625138-3977-4552-82cd-43688835881c",
+      "code": "14Ж",
+      "full_code": "ДАЛуО-126-1-14Ж",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "da625138-3977-4552-82cd-43688835881c",
+          "file_id": "da625138-3977-4552-82cd-43688835881c",
+          "end_year": 1887,
+          "start_year": 1887
+        }
+      ]
+    },
+    {
+      "id": "00972606-65ca-44a8-a384-f69194bbaed7",
+      "code": "15А",
+      "full_code": "ДАЛуО-126-1-15А",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "00972606-65ca-44a8-a384-f69194bbaed7",
+          "file_id": "00972606-65ca-44a8-a384-f69194bbaed7",
+          "end_year": 1889,
+          "start_year": 1888
+        }
+      ]
+    },
+    {
+      "id": "f5f5d533-934a-45e6-b88f-0f0a18fb1427",
+      "code": "15Б",
+      "full_code": "ДАЛуО-126-1-15Б",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "f5f5d533-934a-45e6-b88f-0f0a18fb1427",
+          "file_id": "f5f5d533-934a-45e6-b88f-0f0a18fb1427",
+          "end_year": 1892,
+          "start_year": 1890
+        }
+      ]
+    },
+    {
+      "id": "cc9bee54-6c72-4d27-abe8-2f4a94f00394",
+      "code": "15В",
+      "full_code": "ДАЛуО-126-1-15В",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "cc9bee54-6c72-4d27-abe8-2f4a94f00394",
+          "file_id": "cc9bee54-6c72-4d27-abe8-2f4a94f00394",
+          "end_year": 1893,
+          "start_year": 1893
+        }
+      ]
+    },
+    {
+      "id": "9be4ca79-a8f4-4c8b-ae84-95d9c9b0aefc",
+      "code": "16",
+      "full_code": "ДАЛуО-126-1-16",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "9be4ca79-a8f4-4c8b-ae84-95d9c9b0aefc",
+          "file_id": "9be4ca79-a8f4-4c8b-ae84-95d9c9b0aefc",
+          "end_year": 1898,
+          "start_year": 1898
+        }
+      ]
+    },
+    {
+      "id": "9b5a3477-7458-4c7b-a702-986354b43068",
+      "code": "16А",
+      "full_code": "ДАЛуО-126-1-16А",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "9b5a3477-7458-4c7b-a702-986354b43068",
+          "file_id": "9b5a3477-7458-4c7b-a702-986354b43068",
+          "end_year": 1832,
+          "start_year": 1810
+        }
+      ]
+    },
+    {
+      "id": "f28c1860-8d5c-4aad-aeb4-580b27871331",
+      "code": "16Б",
+      "full_code": "ДАЛуО-126-1-16Б",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "f28c1860-8d5c-4aad-aeb4-580b27871331",
+          "file_id": "f28c1860-8d5c-4aad-aeb4-580b27871331",
+          "end_year": 1836,
+          "start_year": 1831
+        },
+        {
+          "case_id": "f28c1860-8d5c-4aad-aeb4-580b27871331",
+          "file_id": "f28c1860-8d5c-4aad-aeb4-580b27871331",
+          "end_year": 1838,
+          "start_year": 1838
+        }
+      ]
+    },
+    {
+      "id": "76c51b83-dba1-4320-93a9-43433140afab",
+      "code": "19",
+      "full_code": "ДАЛуО-126-1-19",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "76c51b83-dba1-4320-93a9-43433140afab",
+          "file_id": "76c51b83-dba1-4320-93a9-43433140afab",
+          "end_year": 1900,
+          "start_year": 1899
+        }
+      ]
+    },
+    {
+      "id": "08405fc2-07a9-4429-be94-d49ce38318a9",
+      "code": "31",
+      "full_code": "ДАЛуО-126-1-31",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "08405fc2-07a9-4429-be94-d49ce38318a9",
+          "file_id": "08405fc2-07a9-4429-be94-d49ce38318a9",
+          "end_year": 1901,
+          "start_year": 1901
+        }
+      ]
+    },
+    {
+      "id": "a39a832f-84d8-4f8b-a8ee-3567322e9e07",
+      "code": "36",
+      "full_code": "ДАЛуО-126-1-36",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "a39a832f-84d8-4f8b-a8ee-3567322e9e07",
+          "file_id": "a39a832f-84d8-4f8b-a8ee-3567322e9e07",
+          "end_year": 1902,
+          "start_year": 1902
+        }
+      ]
+    },
+    {
+      "id": "9217ae5e-d9b3-43e6-85f5-ae59d01ed5f8",
+      "code": "3А",
+      "full_code": "ДАЛуО-126-1-3А",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "9217ae5e-d9b3-43e6-85f5-ae59d01ed5f8",
+          "file_id": "9217ae5e-d9b3-43e6-85f5-ae59d01ed5f8",
+          "end_year": 1841,
+          "start_year": 1840
+        },
+        {
+          "case_id": "9217ae5e-d9b3-43e6-85f5-ae59d01ed5f8",
+          "file_id": "9217ae5e-d9b3-43e6-85f5-ae59d01ed5f8",
+          "end_year": 1872,
+          "start_year": 1872
+        }
+      ]
+    },
+    {
+      "id": "c4e75a1e-74ca-42a5-b4ff-774f4def1f58",
+      "code": "4",
+      "full_code": "ДАЛуО-126-1-4",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "c4e75a1e-74ca-42a5-b4ff-774f4def1f58",
+          "file_id": "c4e75a1e-74ca-42a5-b4ff-774f4def1f58",
+          "end_year": 1894,
+          "start_year": 1894
+        }
+      ]
+    },
+    {
+      "id": "f5d3b851-fa77-4bbc-88d1-ca38feacac01",
+      "code": "42",
+      "full_code": "ДАЛуО-126-1-42",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "f5d3b851-fa77-4bbc-88d1-ca38feacac01",
+          "file_id": "f5d3b851-fa77-4bbc-88d1-ca38feacac01",
+          "end_year": 1903,
+          "start_year": 1903
+        }
+      ]
+    },
+    {
+      "id": "9316ae71-c50c-4621-96c2-555c8475c2ff",
+      "code": "46",
+      "full_code": "ДАЛуО-126-1-46",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "9316ae71-c50c-4621-96c2-555c8475c2ff",
+          "file_id": "9316ae71-c50c-4621-96c2-555c8475c2ff",
+          "end_year": 1904,
+          "start_year": 1904
+        }
+      ]
+    },
+    {
+      "id": "36f6de8b-7685-4a0b-9f86-b467b425855e",
+      "code": "4А",
+      "full_code": "ДАЛуО-126-1-4А",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "36f6de8b-7685-4a0b-9f86-b467b425855e",
+          "file_id": "36f6de8b-7685-4a0b-9f86-b467b425855e",
+          "end_year": 1851,
+          "start_year": 1845
+        }
+      ]
+    },
+    {
+      "id": "727c78c1-1aa9-4afb-8b91-9673383764a1",
+      "code": "4Б",
+      "full_code": "ДАЛуО-126-1-4Б",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "727c78c1-1aa9-4afb-8b91-9673383764a1",
+          "file_id": "727c78c1-1aa9-4afb-8b91-9673383764a1",
+          "end_year": 1853,
+          "start_year": 1853
+        },
+        {
+          "case_id": "727c78c1-1aa9-4afb-8b91-9673383764a1",
+          "file_id": "727c78c1-1aa9-4afb-8b91-9673383764a1",
+          "end_year": 1856,
+          "start_year": 1855
+        }
+      ]
+    },
+    {
+      "id": "45d13821-45c4-428a-b3d2-b2d0b6684a72",
+      "code": "4В",
+      "full_code": "ДАЛуО-126-1-4В",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "45d13821-45c4-428a-b3d2-b2d0b6684a72",
+          "file_id": "45d13821-45c4-428a-b3d2-b2d0b6684a72",
+          "end_year": 1855,
+          "start_year": 1854
+        }
+      ]
+    },
+    {
+      "id": "aa06def5-b225-4579-b230-c0b5f0a6bc9a",
+      "code": "4Г",
+      "full_code": "ДАЛуО-126-1-4Г",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "aa06def5-b225-4579-b230-c0b5f0a6bc9a",
+          "file_id": "aa06def5-b225-4579-b230-c0b5f0a6bc9a",
+          "end_year": 1831,
+          "start_year": 1831
+        },
+        {
+          "case_id": "aa06def5-b225-4579-b230-c0b5f0a6bc9a",
+          "file_id": "aa06def5-b225-4579-b230-c0b5f0a6bc9a",
+          "end_year": 1860,
+          "start_year": 1859
+        }
+      ]
+    },
+    {
+      "id": "7d9f2300-21ad-4aa5-8009-b32a79064360",
+      "code": "4Д",
+      "full_code": "ДАЛуО-126-1-4Д",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "7d9f2300-21ad-4aa5-8009-b32a79064360",
+          "file_id": "7d9f2300-21ad-4aa5-8009-b32a79064360",
+          "end_year": 1861,
+          "start_year": 1861
+        }
+      ]
+    },
+    {
+      "id": "5251a985-e8f1-4146-b580-7c4624846a88",
+      "code": "4Е",
+      "full_code": "ДАЛуО-126-1-4Е",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "5251a985-e8f1-4146-b580-7c4624846a88",
+          "file_id": "5251a985-e8f1-4146-b580-7c4624846a88",
+          "end_year": 1856,
+          "start_year": 1855
+        },
+        {
+          "case_id": "5251a985-e8f1-4146-b580-7c4624846a88",
+          "file_id": "5251a985-e8f1-4146-b580-7c4624846a88",
+          "end_year": 1858,
+          "start_year": 1858
+        },
+        {
+          "case_id": "5251a985-e8f1-4146-b580-7c4624846a88",
+          "file_id": "5251a985-e8f1-4146-b580-7c4624846a88",
+          "end_year": 1863,
+          "start_year": 1863
+        }
+      ]
+    },
+    {
+      "id": "8c17eff9-b0e1-4620-95f4-455500d00be1",
+      "code": "4Ж",
+      "full_code": "ДАЛуО-126-1-4Ж",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "8c17eff9-b0e1-4620-95f4-455500d00be1",
+          "file_id": "8c17eff9-b0e1-4620-95f4-455500d00be1",
+          "end_year": 1877,
+          "start_year": 1875
+        }
+      ]
+    },
+    {
+      "id": "3f2807c8-97da-48e4-881e-d22b2fd813be",
+      "code": "52",
+      "full_code": "ДАЛуО-126-1-52",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ; Синагога, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "3f2807c8-97da-48e4-881e-d22b2fd813be",
+          "file_id": "3f2807c8-97da-48e4-881e-d22b2fd813be",
+          "end_year": 1905,
+          "start_year": 1905
+        }
+      ]
+    },
+    {
+      "id": "784724a9-2127-4e6c-8229-0324efc3d635",
+      "code": "57",
+      "full_code": "ДАЛуО-126-1-57",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "784724a9-2127-4e6c-8229-0324efc3d635",
+          "file_id": "784724a9-2127-4e6c-8229-0324efc3d635",
+          "end_year": 1906,
+          "start_year": 1906
+        }
+      ]
+    },
+    {
+      "id": "ef7d8a12-ae7c-48e1-a701-769e71295756",
+      "code": "62",
+      "full_code": "ДАЛуО-126-1-62",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "ef7d8a12-ae7c-48e1-a701-769e71295756",
+          "file_id": "ef7d8a12-ae7c-48e1-a701-769e71295756",
+          "end_year": 1907,
+          "start_year": 1907
+        }
+      ]
+    },
+    {
+      "id": "18fa3456-c442-4b89-85b1-831d0136e50d",
+      "code": "69",
+      "full_code": "ДАЛуО-126-1-69",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "18fa3456-c442-4b89-85b1-831d0136e50d",
+          "file_id": "18fa3456-c442-4b89-85b1-831d0136e50d",
+          "end_year": 1908,
+          "start_year": 1908
+        }
+      ]
+    },
+    {
+      "id": "996418c1-bb49-4afc-91aa-8363910e232f",
+      "code": "7",
+      "full_code": "ДАЛуО-126-1-7",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "996418c1-bb49-4afc-91aa-8363910e232f",
+          "file_id": "996418c1-bb49-4afc-91aa-8363910e232f",
+          "end_year": 1895,
+          "start_year": 1895
+        }
+      ]
+    },
+    {
+      "id": "f8ea986e-cbdb-4ed8-a760-06ad3b01ed15",
+      "code": "72",
+      "full_code": "ДАЛуО-126-1-72",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "f8ea986e-cbdb-4ed8-a760-06ad3b01ed15",
+          "file_id": "f8ea986e-cbdb-4ed8-a760-06ad3b01ed15",
+          "end_year": 1909,
+          "start_year": 1909
+        }
+      ]
+    },
+    {
+      "id": "37aee23d-ccc5-4d0d-ab1e-f9a9c3312a00",
+      "code": "79",
+      "full_code": "ДАЛуО-126-1-79",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "37aee23d-ccc5-4d0d-ab1e-f9a9c3312a00",
+          "file_id": "37aee23d-ccc5-4d0d-ab1e-f9a9c3312a00",
+          "end_year": 1910,
+          "start_year": 1910
+        }
+      ]
+    },
+    {
+      "id": "1c314db3-5a51-4fb7-aee7-46ab4c2bfddb",
+      "code": "83",
+      "full_code": "ДАЛуО-126-1-83",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "1c314db3-5a51-4fb7-aee7-46ab4c2bfddb",
+          "file_id": "1c314db3-5a51-4fb7-aee7-46ab4c2bfddb",
+          "end_year": 1911,
+          "start_year": 1911
+        }
+      ]
+    },
+    {
+      "id": "b0f162f3-74cb-4a2a-9107-ea45ad89ecc1",
+      "code": "88",
+      "full_code": "ДАЛуО-126-1-88",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "b0f162f3-74cb-4a2a-9107-ea45ad89ecc1",
+          "file_id": "b0f162f3-74cb-4a2a-9107-ea45ad89ecc1",
+          "end_year": 1912,
+          "start_year": 1912
+        }
+      ]
+    },
+    {
+      "id": "7b2050ba-85fe-442d-a580-c705ccca2628",
+      "code": "9",
+      "full_code": "ДАЛуО-126-1-9",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "7b2050ba-85fe-442d-a580-c705ccca2628",
+          "file_id": "7b2050ba-85fe-442d-a580-c705ccca2628",
+          "end_year": 1896,
+          "start_year": 1896
+        }
+      ]
+    },
+    {
+      "id": "5743d4c6-3647-43fd-b43d-daa7030e2ac0",
+      "code": "93",
+      "full_code": "ДАЛуО-126-1-93",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "5743d4c6-3647-43fd-b43d-daa7030e2ac0",
+          "file_id": "5743d4c6-3647-43fd-b43d-daa7030e2ac0",
+          "end_year": 1913,
+          "start_year": 1913
+        }
+      ]
+    },
+    {
+      "id": "45b5ed47-1afe-43f5-9921-40e1f1f7aac7",
+      "code": "98",
+      "full_code": "ДАЛуО-126-1-98",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "description_id": "95c0eb09-6f70-47bb-aab1-8de78cdc78fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "45b5ed47-1afe-43f5-9921-40e1f1f7aac7",
+          "file_id": "45b5ed47-1afe-43f5-9921-40e1f1f7aac7",
+          "end_year": 1914,
+          "start_year": 1914
+        }
+      ]
+    },
+    {
+      "id": "5aee126d-e3de-4684-948c-1a05ae1babb8",
+      "code": "14Б",
+      "full_code": "ДАЛуО-338-1-14Б",
+      "updated_at": null,
+      "title": "Метрична книга. Георгіївська церква, м. Луганськ",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "шлюб"
+      ],
+      "inventory_id": "1ccfb3ab-9c2b-4abd-b04a-d33fec5c840a",
+      "description_id": "1ccfb3ab-9c2b-4abd-b04a-d33fec5c840a",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "5aee126d-e3de-4684-948c-1a05ae1babb8",
+          "file_id": "5aee126d-e3de-4684-948c-1a05ae1babb8",
+          "end_year": 1882,
+          "start_year": 1882
+        }
+      ]
+    }
+  ],
+  "DALuO_62_Revision_Vergunka": [
+    {
+      "id": "ad0844c3-34c8-4537-8936-5f123ad5baa4",
+      "code": "12",
+      "full_code": "ДАЛуО-62-1-12",
+      "updated_at": null,
+      "title": "Ревізька казка села Вергунка",
+      "info": null,
+      "tags": [],
+      "inventory_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "description_id": "9443842c-f278-463c-b84f-0da885590e1a",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "ad0844c3-34c8-4537-8936-5f123ad5baa4",
+          "file_id": "ad0844c3-34c8-4537-8936-5f123ad5baa4",
+          "end_year": 1858,
+          "start_year": 1858
+        }
+      ]
+    }
+  ]
+}
