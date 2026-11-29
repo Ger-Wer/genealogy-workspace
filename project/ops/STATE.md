@@ -3,7 +3,7 @@
 **Дата обновления:** 2026-11-29  
 **Репозиторий:** `https://github.com/Ger-Wer/genealogy-workspace` | **Ветка:** `main`  
 **Трекер запросов:** `project/ops/archive-requests.csv`  
-**Последние отчёты:** `project/ops/reports/R-001-audit.md`, `R-002-sync-and-leads.md`, `R-003-leads-and-chronology.md`, `R-004-dna-cleanup-and-online-plan.md`, `R-005-online-search-wave1.md`, `R-006-volkov-reabit-and-dgs.md`, `R-007-targets-olkhovatka-vergunka.md`, `R-008-parishes-and-wikisource.md`, `R-009-khatnee-bovda-kovalenko-audit.md`, `R-010-dakho-fix-and-drafts-audit.md`, `R-011-qa-gwar-volkov-and-gedcom.md`, `R-012-bovda-gedcom-and-zleev.md`, `R-013-zleev-parish-and-veselovskoe.md` (ERRATA), `R-014-r013-audit-and-m007b-sync.md`, `R-015-zleev-1875-1900-and-sync.md`, `R-016-dossier-revisions-and-soviet-leads.md`, `R-017-tribunal-audit-and-gwar-mining.md`, `R-018-csv-readme-myheritage-sync.md`, `R-019-pii-validator-bovda-tsamo-and-wave1.md`  
+**Последние отчёты:** `project/ops/reports/R-001-audit.md`, `R-002-sync-and-leads.md`, `R-003-leads-and-chronology.md`, `R-004-dna-cleanup-and-online-plan.md`, `R-005-online-search-wave1.md`, `R-006-volkov-reabit-and-dgs.md`, `R-007-targets-olkhovatka-vergunka.md`, `R-008-parishes-and-wikisource.md`, `R-009-khatnee-bovda-kovalenko-audit.md`, `R-010-dakho-fix-and-drafts-audit.md`, `R-011-qa-gwar-volkov-and-gedcom.md`, `R-012-bovda-gedcom-and-zleev.md`, `R-013-zleev-parish-and-veselovskoe.md` (ERRATA), `R-014-r013-audit-and-m007b-sync.md`, `R-015-zleev-1875-1900-and-sync.md`, `R-016-dossier-revisions-and-soviet-leads.md`, `R-017-tribunal-audit-and-gwar-mining.md`, `R-018-csv-readme-myheritage-sync.md`, `R-019-pii-validator-bovda-tsamo-and-wave1.md`, `R-020-reabit-chernihiv-kharkiv-openlist.md`  
 **Единое досье:** `project/ops/MASTER-DOSSIER.md`  
 
 ---
@@ -12,8 +12,8 @@
 
 | Кейс | Person | Relationship | Artifact | Claims | Search-Log | Статус валидатора |
 |---|---|---|---|---|---|---|
-| `mikhailichenko-volkova-ww2` | 40 | 47 | 44 | 73 | 33 | **PASS (OK)** |
-| `tetiana-maternal-grandfather` | 30 | 30 | 20 | 45 | 22 | **PASS (OK)** |
+| `mikhailichenko-volkova-ww2` | 40 | 47 | 44 | 73 | 34 | **PASS (OK)** |
+| `tetiana-maternal-grandfather` | 30 | 30 | 20 | 45 | 23 | **PASS (OK)** |
 
 *Примечание: в `tetiana/claims` зафиксирован белый пропуск C-0003 (всего 40 строк при макс. C-0041).*
 
