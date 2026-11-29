@@ -1,0 +1,1427 @@
+{
+  "ДАЧгО_Великий Зліїв": [],
+  "ДАЧгО_Зліїв": [],
+  "ДАЧгО_Пересаж": [],
+  "ДАЧгО_Петрушин": [
+    {
+      "id": "255785d8-7ce0-4bb5-a7ac-e8571f09b730",
+      "code": "68",
+      "full_code": "ДАЧгО-127-64А-68",
+      "updated_at": null,
+      "title": "\"Про безпатентну торгівлю вином євреєм Давидом Столкачем у селі Петрушин\"",
+      "info": null,
+      "tags": [],
+      "inventory_id": "41fe7446-0514-4902-8c76-9c9ef1fda6fc",
+      "description_id": "41fe7446-0514-4902-8c76-9c9ef1fda6fc",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "7d13fd8e-8225-449d-8341-27367c9ef176",
+      "code": "8",
+      "full_code": "ДАЧгО-185-3-8",
+      "updated_at": null,
+      "title": "Справа про розгляд скарги козака села Петрушина Барбаша Петра на рішення Холявинського волосного суду у справі з козаком Барбашем Яковом про привласнення жита",
+      "info": null,
+      "tags": [],
+      "inventory_id": "d9eb0756-dc30-4ff0-ad68-85be59166a37",
+      "description_id": "d9eb0756-dc30-4ff0-ad68-85be59166a37",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "5518fefb-b334-4b80-b62f-38f9cac88855",
+      "code": "1232",
+      "full_code": "ДАЧгО-679-10-1232",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Різдва Богородиці, с. Петрушин Чернігівського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "5518fefb-b334-4b80-b62f-38f9cac88855",
+          "file_id": "5518fefb-b334-4b80-b62f-38f9cac88855",
+          "end_year": 1929,
+          "start_year": 1804
+        }
+      ]
+    },
+    {
+      "id": "031ff1da-e7eb-4474-8d32-540e25b4ef11",
+      "code": "1233",
+      "full_code": "ДАЧгО-679-10-1233",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Різдва Богородиці, с. Петрушин Чернігівського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "031ff1da-e7eb-4474-8d32-540e25b4ef11",
+          "file_id": "031ff1da-e7eb-4474-8d32-540e25b4ef11",
+          "end_year": 1929,
+          "start_year": 1804
+        }
+      ]
+    },
+    {
+      "id": "3e14bd03-6a85-4013-8c29-696af72f2666",
+      "code": "1669",
+      "full_code": "ДАЧгО-679-10-1669",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Різдва Богородиці, с. Петрушин Чернігівського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "3e14bd03-6a85-4013-8c29-696af72f2666",
+          "file_id": "3e14bd03-6a85-4013-8c29-696af72f2666",
+          "end_year": 1929,
+          "start_year": 1804
+        }
+      ]
+    },
+    {
+      "id": "e7ae8548-af0d-427d-849c-38689d0ae14a",
+      "code": "1688",
+      "full_code": "ДАЧгО-679-10-1688",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Різдва Богородиці, с. Петрушин Чернігівського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "e7ae8548-af0d-427d-849c-38689d0ae14a",
+          "file_id": "e7ae8548-af0d-427d-849c-38689d0ae14a",
+          "end_year": 1929,
+          "start_year": 1804
+        }
+      ]
+    },
+    {
+      "id": "0b66464e-2b82-41d6-b223-e70e0c09cba8",
+      "code": "1723",
+      "full_code": "ДАЧгО-679-10-1723",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Різдва Богородиці, с. Петрушин Чернігівського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "0b66464e-2b82-41d6-b223-e70e0c09cba8",
+          "file_id": "0b66464e-2b82-41d6-b223-e70e0c09cba8",
+          "end_year": 1929,
+          "start_year": 1804
+        }
+      ]
+    },
+    {
+      "id": "50bd1854-e3d5-49a2-9be0-792562828c43",
+      "code": "17231",
+      "full_code": "ДАЧгО-679-10-17231",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Різдва Богородиці, с. Петрушин Чернігівського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "50bd1854-e3d5-49a2-9be0-792562828c43",
+          "file_id": "50bd1854-e3d5-49a2-9be0-792562828c43",
+          "end_year": 1919,
+          "start_year": 1919
+        }
+      ]
+    },
+    {
+      "id": "3a43fd8f-b2b8-420f-af12-74c688edf83e",
+      "code": "17232",
+      "full_code": "ДАЧгО-679-10-17232",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Різдва Богородиці, с. Петрушин Чернігівського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "3a43fd8f-b2b8-420f-af12-74c688edf83e",
+          "file_id": "3a43fd8f-b2b8-420f-af12-74c688edf83e",
+          "end_year": 1919,
+          "start_year": 1918
+        }
+      ]
+    },
+    {
+      "id": "4fa2b140-54ca-4a99-8d98-a96fb4418e21",
+      "code": "213",
+      "full_code": "ДАЧгО-679-4-213",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Різдва Богородиці, с. Петрушин Роїщенської (Роїської) сотні",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "8b78d5a1-1858-42b0-92ba-aa3d95d4fc92",
+      "description_id": "8b78d5a1-1858-42b0-92ba-aa3d95d4fc92",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "4fa2b140-54ca-4a99-8d98-a96fb4418e21",
+          "file_id": "4fa2b140-54ca-4a99-8d98-a96fb4418e21",
+          "end_year": 1769,
+          "start_year": 1769
+        }
+      ]
+    },
+    {
+      "id": "26520565-6cf0-449d-ab4b-c0acccd32efa",
+      "code": "458",
+      "full_code": "ДАЧгО-Р69-1-458",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім'я Різдва Богородиці, с. Петрушин Чернігівського району",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "сповідальні відомості"
+      ],
+      "inventory_id": "6499f3e6-21ca-4930-9413-4f38c09dfeaf",
+      "description_id": "6499f3e6-21ca-4930-9413-4f38c09dfeaf",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "26520565-6cf0-449d-ab4b-c0acccd32efa",
+          "file_id": "26520565-6cf0-449d-ab4b-c0acccd32efa",
+          "end_year": 1926,
+          "start_year": 1926
+        }
+      ]
+    },
+    {
+      "id": "5185bd31-6d84-49ba-bc69-e382517d7661",
+      "code": "Н458",
+      "full_code": "ДАЧгО-Р69-1-Н458",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім'я Різдва Богородиці, с. Петрушин Чернігівського району",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "сповідальні відомості"
+      ],
+      "inventory_id": "6499f3e6-21ca-4930-9413-4f38c09dfeaf",
+      "description_id": "6499f3e6-21ca-4930-9413-4f38c09dfeaf",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "5185bd31-6d84-49ba-bc69-e382517d7661",
+          "file_id": "5185bd31-6d84-49ba-bc69-e382517d7661",
+          "end_year": 1929,
+          "start_year": 1929
+        }
+      ]
+    }
+  ],
+  "ALL_Р-9005": [],
+  "ДАЧгО_Р-9005": [],
+  "ДАЧгО_Ріпки": [
+    {
+      "id": "c9ee72f7-e693-4ae0-a4dd-6fea79f6fde2",
+      "code": "1244",
+      "full_code": "ДАЧгО-679-10-1244",
+      "updated_at": null,
+      "title": "Метричні книги записи народжень євреїв м. Ріпка, Чернігів, Березна, Ніжин",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "c9ee72f7-e693-4ae0-a4dd-6fea79f6fde2",
+          "file_id": "c9ee72f7-e693-4ae0-a4dd-6fea79f6fde2",
+          "end_year": 1877,
+          "start_year": 1877
+        },
+        {
+          "case_id": "c9ee72f7-e693-4ae0-a4dd-6fea79f6fde2",
+          "file_id": "c9ee72f7-e693-4ae0-a4dd-6fea79f6fde2",
+          "end_year": 1929,
+          "start_year": 1804
+        }
+      ]
+    },
+    {
+      "id": "c86fe0b1-cad8-4896-8615-c95dfb968ebf",
+      "code": "1246",
+      "full_code": "ДАЧгО-679-10-1246",
+      "updated_at": null,
+      "title": "Метричні книги записи смертей євреїв м. Чернігів, Березна, Ніжин, Ріпка, Городня, Конотоп",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "смерть",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "c86fe0b1-cad8-4896-8615-c95dfb968ebf",
+          "file_id": "c86fe0b1-cad8-4896-8615-c95dfb968ebf",
+          "end_year": 1875,
+          "start_year": 1875
+        },
+        {
+          "case_id": "c86fe0b1-cad8-4896-8615-c95dfb968ebf",
+          "file_id": "c86fe0b1-cad8-4896-8615-c95dfb968ebf",
+          "end_year": 1929,
+          "start_year": 1804
+        }
+      ]
+    },
+    {
+      "id": "452200f4-228a-4155-8e8a-a4117e0aef56",
+      "code": "1250",
+      "full_code": "ДАЧгО-679-10-1250",
+      "updated_at": null,
+      "title": "Метричні книги записи народжень євреїв м. Чернігів, Ніжин, Ріпки",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "452200f4-228a-4155-8e8a-a4117e0aef56",
+          "file_id": "452200f4-228a-4155-8e8a-a4117e0aef56",
+          "end_year": 1929,
+          "start_year": 1804
+        }
+      ]
+    },
+    {
+      "id": "32c26d42-767c-4cac-b7fa-6eea3fbe57db",
+      "code": "1252",
+      "full_code": "ДАЧгО-679-10-1252",
+      "updated_at": null,
+      "title": "Метричні книги записи народження євреїв міст Чернігова та повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "32c26d42-767c-4cac-b7fa-6eea3fbe57db",
+          "file_id": "32c26d42-767c-4cac-b7fa-6eea3fbe57db",
+          "end_year": 1882,
+          "start_year": 1880
+        },
+        {
+          "case_id": "32c26d42-767c-4cac-b7fa-6eea3fbe57db",
+          "file_id": "32c26d42-767c-4cac-b7fa-6eea3fbe57db",
+          "end_year": 1929,
+          "start_year": 1804
+        }
+      ]
+    },
+    {
+      "id": "27412ce4-ce0e-4bb7-847f-41322ad571a7",
+      "code": "1986",
+      "full_code": "ДАЧгО-679-10-1986",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Апостолів Петра та Павла, м-ко Ріпки Городнянського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "27412ce4-ce0e-4bb7-847f-41322ad571a7",
+          "file_id": "27412ce4-ce0e-4bb7-847f-41322ad571a7",
+          "end_year": 1880,
+          "start_year": 1875
+        }
+      ]
+    },
+    {
+      "id": "f6163978-ce85-4121-b194-f4176fe6f1cf",
+      "code": "1995",
+      "full_code": "ДАЧгО-679-10-1995",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Апостолів Петра та Павла, м-ко Ріпки Городнянського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "f6163978-ce85-4121-b194-f4176fe6f1cf",
+          "file_id": "f6163978-ce85-4121-b194-f4176fe6f1cf",
+          "end_year": 1885,
+          "start_year": 1881
+        }
+      ]
+    },
+    {
+      "id": "99a6962e-9d88-49a4-8379-dcf9680e0135",
+      "code": "2008",
+      "full_code": "ДАЧгО-679-10-2008",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Апостолів Петра та Павла, м-ко Ріпки Городнянського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "99a6962e-9d88-49a4-8379-dcf9680e0135",
+          "file_id": "99a6962e-9d88-49a4-8379-dcf9680e0135",
+          "end_year": 1890,
+          "start_year": 1886
+        }
+      ]
+    },
+    {
+      "id": "98ccb323-4b8e-4439-b83a-e6154a415759",
+      "code": "2022",
+      "full_code": "ДАЧгО-679-10-2022",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Апостолів Петра та Павла, м-ко Ріпки Городнянського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "98ccb323-4b8e-4439-b83a-e6154a415759",
+          "file_id": "98ccb323-4b8e-4439-b83a-e6154a415759",
+          "end_year": 1896,
+          "start_year": 1891
+        }
+      ]
+    },
+    {
+      "id": "6e00fac5-5e70-4349-90fb-b98bad88d8e2",
+      "code": "2039",
+      "full_code": "ДАЧгО-679-10-2039",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Апостолів Петра та Павла, м-ко Ріпки Городнянського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "6e00fac5-5e70-4349-90fb-b98bad88d8e2",
+          "file_id": "6e00fac5-5e70-4349-90fb-b98bad88d8e2",
+          "end_year": 1901,
+          "start_year": 1897
+        }
+      ]
+    },
+    {
+      "id": "c5e2802f-84d3-4087-bf52-1c32f775385b",
+      "code": "2050",
+      "full_code": "ДАЧгО-679-10-2050",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Апостолів Петра та Павла, м-ко Ріпки Городнянського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "c5e2802f-84d3-4087-bf52-1c32f775385b",
+          "file_id": "c5e2802f-84d3-4087-bf52-1c32f775385b",
+          "end_year": 1906,
+          "start_year": 1902
+        }
+      ]
+    },
+    {
+      "id": "449790c3-66ee-463e-8b15-6c60cc0cf783",
+      "code": "2066",
+      "full_code": "ДАЧгО-679-10-2066",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Апостолів Петра та Павла, м-ко Ріпки Городнянського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "description_id": "2968ca91-41ee-487a-825f-731009685e21",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "449790c3-66ee-463e-8b15-6c60cc0cf783",
+          "file_id": "449790c3-66ee-463e-8b15-6c60cc0cf783",
+          "end_year": 1911,
+          "start_year": 1907
+        }
+      ]
+    },
+    {
+      "id": "44110ad5-a278-404d-9a3e-9621bd51c599",
+      "code": "42",
+      "full_code": "ДАЧгО-679-1-42",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Апостолів Петра та Павла, м-ко Ріпки Городнянського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "смерть"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "44110ad5-a278-404d-9a3e-9621bd51c599",
+          "file_id": "44110ad5-a278-404d-9a3e-9621bd51c599",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "77e5439f-558c-4fec-9e9d-1794079652a7",
+      "code": "46",
+      "full_code": "ДАЧгО-679-1-46",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Апостолів Петра та Павла, м-ко Ріпки Городнянського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "77e5439f-558c-4fec-9e9d-1794079652a7",
+          "file_id": "77e5439f-558c-4fec-9e9d-1794079652a7",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "02fd6ccf-9fab-4c40-829c-0419aa11b2d6",
+      "code": "7",
+      "full_code": "ДАЧгО-679-1-7",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Трійці, м-ко Ріпки Роїщенської (Роїської) сотні",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "02fd6ccf-9fab-4c40-829c-0419aa11b2d6",
+          "file_id": "02fd6ccf-9fab-4c40-829c-0419aa11b2d6",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "b9838d29-98dd-46db-a540-5a38d27937d4",
+      "code": "5136",
+      "full_code": "ДАЧгО-679-2-5136",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Апостолів Петра та Павла, м-ко Ріпки Городнянського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "736c2824-9b47-477d-b26e-e0cb02794fde",
+      "description_id": "736c2824-9b47-477d-b26e-e0cb02794fde",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "b9838d29-98dd-46db-a540-5a38d27937d4",
+          "file_id": "b9838d29-98dd-46db-a540-5a38d27937d4",
+          "end_year": 1900,
+          "start_year": 1800
+        }
+      ]
+    },
+    {
+      "id": "70eae02a-7ae8-4739-896b-d4559d66dccd",
+      "code": "461",
+      "full_code": "ДАЧгО-679-4-461",
+      "updated_at": null,
+      "title": "Метрична книга. Церква в ім’я Св. Трійці, м-ко Ріпки Городнянського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення",
+        "смерть"
+      ],
+      "inventory_id": "8b78d5a1-1858-42b0-92ba-aa3d95d4fc92",
+      "description_id": "8b78d5a1-1858-42b0-92ba-aa3d95d4fc92",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "70eae02a-7ae8-4739-896b-d4559d66dccd",
+          "file_id": "70eae02a-7ae8-4739-896b-d4559d66dccd",
+          "end_year": 1790,
+          "start_year": 1790
+        },
+        {
+          "case_id": "70eae02a-7ae8-4739-896b-d4559d66dccd",
+          "file_id": "70eae02a-7ae8-4739-896b-d4559d66dccd",
+          "end_year": 1838,
+          "start_year": 1838
+        }
+      ]
+    },
+    {
+      "id": "dba2eb35-87fa-41b5-bbc2-82f61242279e",
+      "code": "1",
+      "full_code": "ДАЧгО-Р9005-1-1",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "dba2eb35-87fa-41b5-bbc2-82f61242279e",
+          "file_id": "dba2eb35-87fa-41b5-bbc2-82f61242279e",
+          "end_year": 1927,
+          "start_year": 1923
+        }
+      ]
+    },
+    {
+      "id": "3f0e5f7c-05a1-4f82-b3e1-a8e46883eab5",
+      "code": "10",
+      "full_code": "ДАЧгО-Р9005-1-10",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження, смерть, укладення і розірвання шлюбу. т.7",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "3f0e5f7c-05a1-4f82-b3e1-a8e46883eab5",
+          "file_id": "3f0e5f7c-05a1-4f82-b3e1-a8e46883eab5",
+          "end_year": 1927,
+          "start_year": 1924
+        }
+      ]
+    },
+    {
+      "id": "1af181f7-1cd2-4237-938f-156d591ae35b",
+      "code": "100",
+      "full_code": "ДАЧгО-Р9005-1-100",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про смерть. т.1",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "1af181f7-1cd2-4237-938f-156d591ae35b",
+          "file_id": "1af181f7-1cd2-4237-938f-156d591ae35b",
+          "end_year": 1938,
+          "start_year": 1937
+        }
+      ]
+    },
+    {
+      "id": "308e454f-2bd5-4517-9448-88ac12e5cad4",
+      "code": "101",
+      "full_code": "ДАЧгО-Р9005-1-101",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про смерть. т.2",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "308e454f-2bd5-4517-9448-88ac12e5cad4",
+          "file_id": "308e454f-2bd5-4517-9448-88ac12e5cad4",
+          "end_year": 1938,
+          "start_year": 1938
+        }
+      ]
+    },
+    {
+      "id": "69d97382-3d2e-49ac-bcf5-570a2df6eb82",
+      "code": "102",
+      "full_code": "ДАЧгО-Р9005-1-102",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про смерть. т.3",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "69d97382-3d2e-49ac-bcf5-570a2df6eb82",
+          "file_id": "69d97382-3d2e-49ac-bcf5-570a2df6eb82",
+          "end_year": 1938,
+          "start_year": 1938
+        }
+      ]
+    },
+    {
+      "id": "394ff2ec-0e8a-4ced-a6ed-8a60818a5c6f",
+      "code": "103",
+      "full_code": "ДАЧгО-Р9005-1-103",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про смерть. т.4",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "394ff2ec-0e8a-4ced-a6ed-8a60818a5c6f",
+          "file_id": "394ff2ec-0e8a-4ced-a6ed-8a60818a5c6f",
+          "end_year": 1938,
+          "start_year": 1938
+        }
+      ]
+    },
+    {
+      "id": "dd1fc76e-e19c-4f48-baee-ef671157577c",
+      "code": "104",
+      "full_code": "ДАЧгО-Р9005-1-104",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про шлюб. т.1",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "dd1fc76e-e19c-4f48-baee-ef671157577c",
+          "file_id": "dd1fc76e-e19c-4f48-baee-ef671157577c",
+          "end_year": 1939,
+          "start_year": 1938
+        }
+      ]
+    },
+    {
+      "id": "28d80225-0e06-4423-92e1-3533eb4753cc",
+      "code": "105",
+      "full_code": "ДАЧгО-Р9005-1-105",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про шлюб. т.2",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "28d80225-0e06-4423-92e1-3533eb4753cc",
+          "file_id": "28d80225-0e06-4423-92e1-3533eb4753cc",
+          "end_year": 1938,
+          "start_year": 1938
+        }
+      ]
+    },
+    {
+      "id": "bd3d664a-0771-4e23-8834-0a869196ef17",
+      "code": "106",
+      "full_code": "ДАЧгО-Р9005-1-106",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження, шлюб, розірвання шлюбу",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "bd3d664a-0771-4e23-8834-0a869196ef17",
+          "file_id": "bd3d664a-0771-4e23-8834-0a869196ef17",
+          "end_year": 1939,
+          "start_year": 1936
+        }
+      ]
+    },
+    {
+      "id": "c78619f3-8ade-4c6e-955a-c83c4f2780c7",
+      "code": "107",
+      "full_code": "ДАЧгО-Р9005-1-107",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "c78619f3-8ade-4c6e-955a-c83c4f2780c7",
+          "file_id": "c78619f3-8ade-4c6e-955a-c83c4f2780c7",
+          "end_year": 1939,
+          "start_year": 1937
+        }
+      ]
+    },
+    {
+      "id": "06e39983-3b04-4431-9ecf-564f2a3e59c0",
+      "code": "108",
+      "full_code": "ДАЧгО-Р9005-1-108",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження, шлюб, смерть, розірвання шлюбу",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "06e39983-3b04-4431-9ecf-564f2a3e59c0",
+          "file_id": "06e39983-3b04-4431-9ecf-564f2a3e59c0",
+          "end_year": 1939,
+          "start_year": 1937
+        }
+      ]
+    },
+    {
+      "id": "87199b63-e416-46ac-8cc4-92658952c5ec",
+      "code": "109",
+      "full_code": "ДАЧгО-Р9005-1-109",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про смерть",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "87199b63-e416-46ac-8cc4-92658952c5ec",
+          "file_id": "87199b63-e416-46ac-8cc4-92658952c5ec",
+          "end_year": 1939,
+          "start_year": 1937
+        }
+      ]
+    },
+    {
+      "id": "ada4389f-a21a-4872-a80b-836002e31877",
+      "code": "11",
+      "full_code": "ДАЧгО-Р9005-1-11",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження, смерть, укладення і розірвання шлюбу. т.8",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "ada4389f-a21a-4872-a80b-836002e31877",
+          "file_id": "ada4389f-a21a-4872-a80b-836002e31877",
+          "end_year": 1924,
+          "start_year": 1924
+        }
+      ]
+    },
+    {
+      "id": "a69e38e1-e66a-4ba9-aa86-6f50e40f38c6",
+      "code": "110",
+      "full_code": "ДАЧгО-Р9005-1-110",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про шлюб",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "a69e38e1-e66a-4ba9-aa86-6f50e40f38c6",
+          "file_id": "a69e38e1-e66a-4ba9-aa86-6f50e40f38c6",
+          "end_year": 1939,
+          "start_year": 1937
+        }
+      ]
+    },
+    {
+      "id": "9f08d7c9-92f8-42df-b053-829447308c56",
+      "code": "111",
+      "full_code": "ДАЧгО-Р9005-1-111",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження. т.1",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "9f08d7c9-92f8-42df-b053-829447308c56",
+          "file_id": "9f08d7c9-92f8-42df-b053-829447308c56",
+          "end_year": 1939,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "701d039f-79d7-4d5b-b479-b18fb7336dc1",
+      "code": "112",
+      "full_code": "ДАЧгО-Р9005-1-112",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження. т.2",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "701d039f-79d7-4d5b-b479-b18fb7336dc1",
+          "file_id": "701d039f-79d7-4d5b-b479-b18fb7336dc1",
+          "end_year": 1939,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "4c99826b-1779-46d6-97cf-aee0c43e6b00",
+      "code": "113",
+      "full_code": "ДАЧгО-Р9005-1-113",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження. т.3",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "4c99826b-1779-46d6-97cf-aee0c43e6b00",
+          "file_id": "4c99826b-1779-46d6-97cf-aee0c43e6b00",
+          "end_year": 1939,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "564ca10d-5d80-4097-9e09-0e0d9b79fa00",
+      "code": "114",
+      "full_code": "ДАЧгО-Р9005-1-114",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження. т.4",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "564ca10d-5d80-4097-9e09-0e0d9b79fa00",
+          "file_id": "564ca10d-5d80-4097-9e09-0e0d9b79fa00",
+          "end_year": 1939,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "68097c26-9927-45ed-b978-613765aee244",
+      "code": "115",
+      "full_code": "ДАЧгО-Р9005-1-115",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження. т.5",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "68097c26-9927-45ed-b978-613765aee244",
+          "file_id": "68097c26-9927-45ed-b978-613765aee244",
+          "end_year": 1939,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "f4198107-1f5b-4f72-a517-cbbef092f5b5",
+      "code": "116",
+      "full_code": "ДАЧгО-Р9005-1-116",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження. т.6",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "f4198107-1f5b-4f72-a517-cbbef092f5b5",
+          "file_id": "f4198107-1f5b-4f72-a517-cbbef092f5b5",
+          "end_year": 1939,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "17be8e3b-2ffb-4936-a9bc-602ce4639638",
+      "code": "117",
+      "full_code": "ДАЧгО-Р9005-1-117",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про шлюб. т.1",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "17be8e3b-2ffb-4936-a9bc-602ce4639638",
+          "file_id": "17be8e3b-2ffb-4936-a9bc-602ce4639638",
+          "end_year": 1939,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "848c481f-20a0-4125-ace3-c4e54ec5dd03",
+      "code": "118",
+      "full_code": "ДАЧгО-Р9005-1-118",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про шлюб. т.2",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "848c481f-20a0-4125-ace3-c4e54ec5dd03",
+          "file_id": "848c481f-20a0-4125-ace3-c4e54ec5dd03",
+          "end_year": 1939,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "2cc3f64c-38bf-41d4-86f8-a1c74b965232",
+      "code": "119",
+      "full_code": "ДАЧгО-Р9005-1-119",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про розірвання шлюбу",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "2cc3f64c-38bf-41d4-86f8-a1c74b965232",
+          "file_id": "2cc3f64c-38bf-41d4-86f8-a1c74b965232",
+          "end_year": 1939,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "5a0b9980-68ff-4199-903a-f90a051941ce",
+      "code": "12",
+      "full_code": "ДАЧгО-Р9005-1-12",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження, смерть, укладення і розірвання шлюбу. т.9",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "5a0b9980-68ff-4199-903a-f90a051941ce",
+          "file_id": "5a0b9980-68ff-4199-903a-f90a051941ce",
+          "end_year": 1924,
+          "start_year": 1924
+        }
+      ]
+    },
+    {
+      "id": "89f9e60e-72f7-4dca-bc21-f5b5e9702807",
+      "code": "120",
+      "full_code": "ДАЧгО-Р9005-1-120",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження. т.1",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "89f9e60e-72f7-4dca-bc21-f5b5e9702807",
+          "file_id": "89f9e60e-72f7-4dca-bc21-f5b5e9702807",
+          "end_year": 1940,
+          "start_year": 1938
+        }
+      ]
+    },
+    {
+      "id": "5fed8978-6b9a-471c-a645-a36995367bfd",
+      "code": "121",
+      "full_code": "ДАЧгО-Р9005-1-121",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження. т.2",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "5fed8978-6b9a-471c-a645-a36995367bfd",
+          "file_id": "5fed8978-6b9a-471c-a645-a36995367bfd",
+          "end_year": 1940,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "990ee184-0379-475d-a04f-82508e1ea8be",
+      "code": "122",
+      "full_code": "ДАЧгО-Р9005-1-122",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про смерть. т.1",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "990ee184-0379-475d-a04f-82508e1ea8be",
+          "file_id": "990ee184-0379-475d-a04f-82508e1ea8be",
+          "end_year": 1940,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "188ecd08-1d51-4162-b839-ed9d4eadfe42",
+      "code": "123",
+      "full_code": "ДАЧгО-Р9005-1-123",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про смерть. т.2",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "188ecd08-1d51-4162-b839-ed9d4eadfe42",
+          "file_id": "188ecd08-1d51-4162-b839-ed9d4eadfe42",
+          "end_year": 1940,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "f9fbab8a-a555-43d7-93fd-cb4f5527c455",
+      "code": "124",
+      "full_code": "ДАЧгО-Р9005-1-124",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про смерть. т.3",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "f9fbab8a-a555-43d7-93fd-cb4f5527c455",
+          "file_id": "f9fbab8a-a555-43d7-93fd-cb4f5527c455",
+          "end_year": 1940,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "8e2204ff-c716-4408-afc0-c9ec26acdc92",
+      "code": "125",
+      "full_code": "ДАЧгО-Р9005-1-125",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про смерть. т.4",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "8e2204ff-c716-4408-afc0-c9ec26acdc92",
+          "file_id": "8e2204ff-c716-4408-afc0-c9ec26acdc92",
+          "end_year": 1940,
+          "start_year": 1939
+        }
+      ]
+    },
+    {
+      "id": "1784b799-fc36-4474-8808-1167b2e9ebac",
+      "code": "126",
+      "full_code": "ДАЧгО-Р9005-1-126",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження, смерть, шлюб, розірвання шлюбу. т.1",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "1784b799-fc36-4474-8808-1167b2e9ebac",
+          "file_id": "1784b799-fc36-4474-8808-1167b2e9ebac",
+          "end_year": 1941,
+          "start_year": 1936
+        }
+      ]
+    },
+    {
+      "id": "a77a646e-8f88-4631-b915-f5dc22e20514",
+      "code": "127",
+      "full_code": "ДАЧгО-Р9005-1-127",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження, смерть, шлюб, розірвання шлюбу. т.2",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "a77a646e-8f88-4631-b915-f5dc22e20514",
+          "file_id": "a77a646e-8f88-4631-b915-f5dc22e20514",
+          "end_year": 1941,
+          "start_year": 1936
+        }
+      ]
+    },
+    {
+      "id": "7b5f9736-99c2-4a23-a3af-efa0898c8de4",
+      "code": "128",
+      "full_code": "ДАЧгО-Р9005-1-128",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження. т.1",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "7b5f9736-99c2-4a23-a3af-efa0898c8de4",
+          "file_id": "7b5f9736-99c2-4a23-a3af-efa0898c8de4",
+          "end_year": 1941,
+          "start_year": 1937
+        }
+      ]
+    },
+    {
+      "id": "601c1aa6-6727-4625-adcb-206e6c892927",
+      "code": "129",
+      "full_code": "ДАЧгО-Р9005-1-129",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Книга реєстрації актів про народження. т.2",
+      "info": null,
+      "tags": [],
+      "inventory_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "description_id": "256b30ea-f62b-4f4a-b37f-66ddaf1332e8",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "601c1aa6-6727-4625-adcb-206e6c892927",
+          "file_id": "601c1aa6-6727-4625-adcb-206e6c892927",
+          "end_year": 1941,
+          "start_year": 1937
+        }
+      ]
+    }
+  ],
+  "ДАЧгО_Губичі": [],
+  "ДАЧгО_Радуль": [
+    {
+      "id": "3108d6a2-ea91-45b6-b9b9-8e3311f14711",
+      "code": "143",
+      "full_code": "ДАЧгО-127-110А-143",
+      "updated_at": null,
+      "title": "За проханням домовласника слободи Радулі Азриля Залманова Гольдберга про надмірне обкладення його майна податками Радульським громадським управлінням",
+      "info": null,
+      "tags": [],
+      "inventory_id": "0013363b-533e-4c6d-a823-60a177450936",
+      "description_id": "0013363b-533e-4c6d-a823-60a177450936",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "55d84a7c-0d65-4929-af56-7fc304b2da5f",
+      "code": "289",
+      "full_code": "ДАЧгО-127-99А-289",
+      "updated_at": null,
+      "title": "За відношенням судового слідчого Чернігівського окружного суду по 2-й дільниці Городницького повіту з препровадженням справи про обвинувачення радульського громадського старости Андрія Іванова Сухорукова купцем Ізраїлеме Гольдсбергом у самоуправних діях під час будівництва комори та вилучення документів.",
+      "info": null,
+      "tags": [],
+      "inventory_id": "c2b71f90-0ae8-4ce0-af2e-7187ba59d2fe",
+      "description_id": "c2b71f90-0ae8-4ce0-af2e-7187ba59d2fe",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "8b5e01d9-f17e-4f05-b216-4f304de76c45",
+      "code": "819",
+      "full_code": "ДАЧгО-145-1-819",
+      "updated_at": null,
+      "title": "Про неправильне обкладання Радульського міщанина Гольдіна міським податком",
+      "info": null,
+      "tags": [],
+      "inventory_id": "a10b8963-80bf-4b1a-a327-cc36883a2da6",
+      "description_id": "a10b8963-80bf-4b1a-a327-cc36883a2da6",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "57c946fa-03f0-4cd0-93af-7581e2107df6",
+      "code": "Н187",
+      "full_code": "ДАЧгО-Р75-1-Н187",
+      "updated_at": null,
+      "title": "Метрична книга.  Церква в ім'я Покрови Богородиці єдиновірська, с-ще Радуль Любецького району51Державний архів Чернігівської області",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "сповідальні відомості"
+      ],
+      "inventory_id": "9f18dac4-d8e1-4fb5-8c83-4131a0f785fc",
+      "description_id": "9f18dac4-d8e1-4fb5-8c83-4131a0f785fc",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "57c946fa-03f0-4cd0-93af-7581e2107df6",
+          "file_id": "57c946fa-03f0-4cd0-93af-7581e2107df6",
+          "end_year": 1929,
+          "start_year": 1929
+        }
+      ]
+    }
+  ]
+}
