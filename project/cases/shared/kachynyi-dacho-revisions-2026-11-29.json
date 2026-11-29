@@ -1,0 +1,1481 @@
+{
+  "ДАЧгО_101_ревіз": [
+    {
+      "id": "60908bd5-ad23-40f2-b572-bf1dfb8fc1a4",
+      "code": "1131",
+      "full_code": "ДАЧгО-101-1-1131",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Алфавіт до ревізьких казок",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "88641d4c-4c95-4914-beb6-3326fbbf96fb",
+      "code": "1264",
+      "full_code": "ДАЧгО-101-1-1264",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізька казка грека Крахтопула Ігнатія Миколайовича",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "fa5452e4-8fc2-4a7e-a3ef-0886e02c5328",
+      "code": "1276",
+      "full_code": "ДАЧгО-101-1-1276",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки, м. Ніжин",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "61b05909-93c9-4c38-94c2-05c5620a4f00",
+      "code": "1277",
+      "full_code": "ДАЧгО-101-1-1277",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки, м. Ніжин",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "d6ce7765-e138-403e-9cf9-0b0812571035",
+      "code": "1380",
+      "full_code": "ДАЧгО-101-1-1380",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки, м. Ніжин",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "76aaf74c-83f2-4c91-b3e9-7e25a6ed1ee9",
+      "code": "1680",
+      "full_code": "ДАЧгО-101-1-1680",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки, м. Ніжин",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "a5cc5c05-364a-4c7a-9ef9-d3b79437e5e5",
+      "code": "1680А",
+      "full_code": "ДАЧгО-101-1-1680А",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки, м. Ніжин",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "c1319d34-a1e3-4309-b4cd-1c1e7d4ebbe7",
+      "code": "1680Б",
+      "full_code": "ДАЧгО-101-1-1680Б",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки, м. Ніжин",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "88607ccc-1fd5-43a1-9558-3c80ae3deb4f",
+      "code": "1681",
+      "full_code": "ДАЧгО-101-1-1681",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Повідомлення про надходження ревізьких казок та ревізькі казки греків м. Ніжин",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "fb270248-a4f9-4baa-a991-ae3e98a73c2a",
+      "code": "1851",
+      "full_code": "ДАЧгО-101-1-1851",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин, посвідчення, свідоцтва та інші документи до них",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "606fe189-5127-4805-b882-6839812d0db7",
+      "code": "1852",
+      "full_code": "ДАЧгО-101-1-1852",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин, посвідчення, свідоцтва та інші документи до них",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "26bac455-49be-4143-9f6a-840e37efefe5",
+      "code": "1853",
+      "full_code": "ДАЧгО-101-1-1853",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин, повідомлення про надходження ревізьких казок, свідоцтва, прохання та інші документи до них",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "029699dd-1d23-4299-b577-496ab8c70225",
+      "code": "1854",
+      "full_code": "ДАЧгО-101-1-1854",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин. Алфавіт до ревізьких казок",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "313a5cd5-495c-4b60-b79a-61352ae20980",
+      "code": "1855",
+      "full_code": "ДАЧгО-101-1-1855",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин, повідомлення про надходження ревізьких казок, свідоцтва про народження, прохання, метричні выписки та інші",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "862d8f18-e38f-425f-905d-776fb0e0fa96",
+      "code": "1865",
+      "full_code": "ДАЧгО-101-1-1865",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Журнал реєстрації виданих грекам квитанцій про прийняття від них ревізьких казок",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "cd04ca5e-a1a3-4e5a-9528-33fa4fdf1803",
+      "code": "1867",
+      "full_code": "ДАЧгО-101-1-1867",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин, повідомлення про надходження ревізьких казок, виписи з метричних книг, прохання та інші",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "e7b93a3e-5dae-4af6-94d5-7e41447bb553",
+      "code": "1878",
+      "full_code": "ДАЧгО-101-1-1878",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин, свідоцтва, прохання та інші документи до них",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "6ae2fa7a-e94c-4605-bd8d-38c10c0bf526",
+      "code": "1892",
+      "full_code": "ДАЧгО-101-1-1892",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "a7f3dc0f-9988-43cc-be73-9230c7544183",
+      "code": "1912",
+      "full_code": "ДАЧгО-101-1-1912",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізька казка грека Ризова Телемака Константиновича, свідоцтва, звіт про видачу паспортів грекам",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "991ddb20-b615-4be6-9b03-49c680b3aa65",
+      "code": "1924",
+      "full_code": "ДАЧгО-101-1-1924",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізька казка грека Федора Андреева Чернявского, прохання греків про видачу свідоцтв та інші",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "4456b81a-7288-43a0-b6bd-12350650ac77",
+      "code": "1932",
+      "full_code": "ДАЧгО-101-1-1932",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин, прохання, донесення, розписки, рапорти та інші (опис за 1857–1872)",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "5adc074c-b0fe-4173-b8ed-8756ea03a0ba",
+      "code": "1933",
+      "full_code": "ДАЧгО-101-1-1933",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин, донесення, повідомлення про надходження ревізьких казок та інші",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "d157e600-ae28-4260-9063-a99a95fbbf67",
+      "code": "1934",
+      "full_code": "ДАЧгО-101-1-1934",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин, донесення, повідомлення про надходження ревізьких казок та інші",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "66fce1af-6359-461c-9e30-0d02e1519895",
+      "code": "1948",
+      "full_code": "ДАЧгО-101-1-1948",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "6e586128-1e88-403c-9fce-1d5f9b3e0ec1",
+      "code": "1948А",
+      "full_code": "ДАЧгО-101-1-1948А",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин, посвідчення, прохання, укази, донесення та інші",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    },
+    {
+      "id": "806d13e3-919e-4423-b0c6-f1cb987049af",
+      "code": "1987",
+      "full_code": "ДАЧгО-101-1-1987",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізькі казки греків м. Ніжин",
+      "info": null,
+      "tags": [],
+      "inventory_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "description_id": "52f5e77d-33db-4e61-afb6-aea42a2561a9",
+      "is_online": true,
+      "years": []
+    }
+  ],
+  "ДАЧгО_ревізська_казка": [
+    {
+      "id": "4d7f3a9f-bcfe-4a6b-89de-95c1913138ff",
+      "code": "60",
+      "full_code": "ДАЧгО-132-2-60",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Ревізська казка (назва селища невідома)",
+      "info": null,
+      "tags": [],
+      "inventory_id": "7757300f-793f-4cdf-8cb1-daf96376635d",
+      "description_id": "7757300f-793f-4cdf-8cb1-daf96376635d",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "4d7f3a9f-bcfe-4a6b-89de-95c1913138ff",
+          "file_id": "4d7f3a9f-bcfe-4a6b-89de-95c1913138ff",
+          "end_year": 1832,
+          "start_year": 1832
+        }
+      ]
+    }
+  ],
+  "ДАЧгО_679_сповід": [
+    {
+      "id": "c058d623-7f4f-443f-a36a-bb237e923bd8",
+      "code": "1518",
+      "full_code": "ДАЧгО-679-1-1518",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопської сотні Ніжинського полку",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "c058d623-7f4f-443f-a36a-bb237e923bd8",
+          "file_id": "c058d623-7f4f-443f-a36a-bb237e923bd8",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "9223ac96-72be-4ea9-bc4f-54f6705c6037",
+      "code": "1519",
+      "full_code": "ДАЧгО-679-1-1519",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідна книга (частина) церкви с. Озарічі Конотопської сотні Ніжинського полку",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "9223ac96-72be-4ea9-bc4f-54f6705c6037",
+          "file_id": "9223ac96-72be-4ea9-bc4f-54f6705c6037",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "1cb02e52-7f09-49eb-8435-7871cd10d1a3",
+      "code": "1520",
+      "full_code": "ДАЧгО-679-1-1520",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Козелецької сотні Київського полку",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "1cb02e52-7f09-49eb-8435-7871cd10d1a3",
+          "file_id": "1cb02e52-7f09-49eb-8435-7871cd10d1a3",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "913b13b2-9ba9-4242-9a1d-1c57335e3905",
+      "code": "1521",
+      "full_code": "ДАЧгО-679-1-1521",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Козелецької сотні Київського полку",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "913b13b2-9ba9-4242-9a1d-1c57335e3905",
+          "file_id": "913b13b2-9ba9-4242-9a1d-1c57335e3905",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "b60c56c3-eeaf-427d-a83f-053d59a1e44e",
+      "code": "1522",
+      "full_code": "ДАЧгО-679-1-1522",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Ніжинської сотні Ніжинського полку",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "b60c56c3-eeaf-427d-a83f-053d59a1e44e",
+          "file_id": "b60c56c3-eeaf-427d-a83f-053d59a1e44e",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "0c07957b-89e9-4308-aae0-e0afa0684509",
+      "code": "1523",
+      "full_code": "ДАЧгО-679-1-1523",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Ніжинської сотні Ніжинського полку",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "0c07957b-89e9-4308-aae0-e0afa0684509",
+          "file_id": "0c07957b-89e9-4308-aae0-e0afa0684509",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "2cdaa56d-5c47-4049-a5db-e440a772adc7",
+      "code": "1524",
+      "full_code": "ДАЧгО-679-1-1524",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Ніжинської сотні Ніжинського полку",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "шлюб"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "2cdaa56d-5c47-4049-a5db-e440a772adc7",
+          "file_id": "2cdaa56d-5c47-4049-a5db-e440a772adc7",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "c629fa01-007c-4fff-b67b-5e5960aa8cc8",
+      "code": "1525",
+      "full_code": "ДАЧгО-679-1-1525",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Ніжинської сотні Ніжинського полку",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "c629fa01-007c-4fff-b67b-5e5960aa8cc8",
+          "file_id": "c629fa01-007c-4fff-b67b-5e5960aa8cc8",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "2823d285-a146-4245-96b1-f0da52a5ff33",
+      "code": "1526",
+      "full_code": "ДАЧгО-679-1-1526",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Ніжинської сотні Ніжинського полку",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "2823d285-a146-4245-96b1-f0da52a5ff33",
+          "file_id": "2823d285-a146-4245-96b1-f0da52a5ff33",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "c1fa01d1-0907-4c85-8501-d131ec129a06",
+      "code": "1527",
+      "full_code": "ДАЧгО-679-1-1527",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Прилуцької сотні Прилуцького полку",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "c1fa01d1-0907-4c85-8501-d131ec129a06",
+          "file_id": "c1fa01d1-0907-4c85-8501-d131ec129a06",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "735e7508-b845-4d63-962e-2157bdb97bc9",
+      "code": "1528",
+      "full_code": "ДАЧгО-679-1-1528",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Ніжинського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "735e7508-b845-4d63-962e-2157bdb97bc9",
+          "file_id": "735e7508-b845-4d63-962e-2157bdb97bc9",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "cdcc823c-dbe8-4551-bd84-0ed45adb5911",
+      "code": "1529",
+      "full_code": "ДАЧгО-679-1-1529",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Глухівського повіту Новгород-Сіверського намісництва",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "шлюб"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "cdcc823c-dbe8-4551-bd84-0ed45adb5911",
+          "file_id": "cdcc823c-dbe8-4551-bd84-0ed45adb5911",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "4a22f0cd-aba4-40a1-b7c0-aa473c83b8e3",
+      "code": "1530",
+      "full_code": "ДАЧгО-679-1-1530",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков м. Конотоп",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "4a22f0cd-aba4-40a1-b7c0-aa473c83b8e3",
+          "file_id": "4a22f0cd-aba4-40a1-b7c0-aa473c83b8e3",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "461ed729-9427-40c8-b379-bad24d0f1fb1",
+      "code": "1531",
+      "full_code": "ДАЧгО-679-1-1531",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського повіту Новгород-Сіверського намісництва",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "461ed729-9427-40c8-b379-bad24d0f1fb1",
+          "file_id": "461ed729-9427-40c8-b379-bad24d0f1fb1",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "2aa335d2-571e-4af3-b869-43f3c49a1e7f",
+      "code": "1532",
+      "full_code": "ДАЧгО-679-1-1532",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського повіту Новгород-Сіверського намісництва",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "2aa335d2-571e-4af3-b869-43f3c49a1e7f",
+          "file_id": "2aa335d2-571e-4af3-b869-43f3c49a1e7f",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "6e51c3ec-1966-4d16-bb69-4eb69cc31491",
+      "code": "1533",
+      "full_code": "ДАЧгО-679-1-1533",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Борзнянського, Роменського та Ніжинського повітів",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "6e51c3ec-1966-4d16-bb69-4eb69cc31491",
+          "file_id": "6e51c3ec-1966-4d16-bb69-4eb69cc31491",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "60ade2ca-57c7-40d1-9686-997b72105c0e",
+      "code": "1534",
+      "full_code": "ДАЧгО-679-1-1534",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков м. Вороніж",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "60ade2ca-57c7-40d1-9686-997b72105c0e",
+          "file_id": "60ade2ca-57c7-40d1-9686-997b72105c0e",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "6c25470c-c72f-41c1-a335-d244690a06d0",
+      "code": "1535",
+      "full_code": "ДАЧгО-679-1-1535",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Решетилівської протопопії Київської єпархії",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "6c25470c-c72f-41c1-a335-d244690a06d0",
+          "file_id": "6c25470c-c72f-41c1-a335-d244690a06d0",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "d85fb2ba-9e0e-47c2-afad-8a7fdab8d15a",
+      "code": "1536",
+      "full_code": "ДАЧгО-679-1-1536",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Переяславської сотні Переяславського полку",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "d85fb2ba-9e0e-47c2-afad-8a7fdab8d15a",
+          "file_id": "d85fb2ba-9e0e-47c2-afad-8a7fdab8d15a",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "1a8facc0-7f11-476b-b3e1-b5dd783eac50",
+      "code": "1537",
+      "full_code": "ДАЧгО-679-1-1537",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Козелецького повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "1a8facc0-7f11-476b-b3e1-b5dd783eac50",
+          "file_id": "1a8facc0-7f11-476b-b3e1-b5dd783eac50",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "d64f6847-1f2f-4ed8-8e6a-761bce6ef94d",
+      "code": "1538",
+      "full_code": "ДАЧгО-679-1-1538",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Козелецького повіту",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "d64f6847-1f2f-4ed8-8e6a-761bce6ef94d",
+          "file_id": "d64f6847-1f2f-4ed8-8e6a-761bce6ef94d",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "9f1cfa0c-37f8-417f-93ee-f9fe4c141ef4",
+      "code": "1539",
+      "full_code": "ДАЧгО-679-1-1539",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Остерського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "9f1cfa0c-37f8-417f-93ee-f9fe4c141ef4",
+          "file_id": "9f1cfa0c-37f8-417f-93ee-f9fe4c141ef4",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "568b926c-6c9b-4295-a1be-319eac6dc972",
+      "code": "1540",
+      "full_code": "ДАЧгО-679-1-1540",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги Георгіївського Лебединського монастиря Переяславського повіту Київського намісництва",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "568b926c-6c9b-4295-a1be-319eac6dc972",
+          "file_id": "568b926c-6c9b-4295-a1be-319eac6dc972",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "ead910f0-2803-46d7-a8d8-eb7ce993d156",
+      "code": "1541",
+      "full_code": "ДАЧгО-679-1-1541",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідна книга (частина) с. Бобрик Остерської протопопії",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "ead910f0-2803-46d7-a8d8-eb7ce993d156",
+          "file_id": "ead910f0-2803-46d7-a8d8-eb7ce993d156",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "7d4c8a25-1fcb-4092-bf46-b1ea20b6322f",
+      "code": "1542",
+      "full_code": "ДАЧгО-679-1-1542",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідна книга (частина) с. Клинки Почепської сотні Стародубського полку",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "7d4c8a25-1fcb-4092-bf46-b1ea20b6322f",
+          "file_id": "7d4c8a25-1fcb-4092-bf46-b1ea20b6322f",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "49fe1276-55b0-494e-8f9b-c9653d9bb76e",
+      "code": "1543",
+      "full_code": "ДАЧгО-679-1-1543",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Машівського духовного правління",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення",
+        "шлюб"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "49fe1276-55b0-494e-8f9b-c9653d9bb76e",
+          "file_id": "49fe1276-55b0-494e-8f9b-c9653d9bb76e",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "7e059162-89b2-4cdc-afb8-608cd5238ad3",
+      "code": "1564",
+      "full_code": "ДАЧгО-679-1-1564",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Частини сповідних книг за 1743, 1747, 1749, 1755, 1756 роки",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "7e059162-89b2-4cdc-afb8-608cd5238ad3",
+          "file_id": "7e059162-89b2-4cdc-afb8-608cd5238ad3",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "b2f912bc-5ab4-409c-b1b8-2622dd6c19e9",
+      "code": "1569",
+      "full_code": "ДАЧгО-679-1-1569",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Погарської сотні Стародубського полку",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "b2f912bc-5ab4-409c-b1b8-2622dd6c19e9",
+          "file_id": "b2f912bc-5ab4-409c-b1b8-2622dd6c19e9",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "3e9a72ab-fe8a-4386-a876-2bad6bf6a5e3",
+      "code": "1591",
+      "full_code": "ДАЧгО-679-1-1591",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Частини сповідних книг за 1765, 1769, 1776, 1791, 1798 роки",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "3e9a72ab-fe8a-4386-a876-2bad6bf6a5e3",
+          "file_id": "3e9a72ab-fe8a-4386-a876-2bad6bf6a5e3",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "e3c68d08-492c-4684-b3dc-31dcc637052c",
+      "code": "331",
+      "full_code": "ДАЧгО-679-1-331",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Мглинськой сотні Стародубського полку",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "e3c68d08-492c-4684-b3dc-31dcc637052c",
+          "file_id": "e3c68d08-492c-4684-b3dc-31dcc637052c",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "26d806a9-7e02-443e-a776-f661c46821d8",
+      "code": "358",
+      "full_code": "ДАЧгО-679-1-358",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Погарськой сотні Стародубського полку",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "шлюб"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "26d806a9-7e02-443e-a776-f661c46821d8",
+          "file_id": "26d806a9-7e02-443e-a776-f661c46821d8",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "26c67c87-676f-414a-ad30-3a57f77eb04b",
+      "code": "452",
+      "full_code": "ДАЧгО-679-1-452",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Городнянського, Новозибківського, Сосницького, Новгород-Сіверського повітів",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "26c67c87-676f-414a-ad30-3a57f77eb04b",
+          "file_id": "26c67c87-676f-414a-ad30-3a57f77eb04b",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "9b56b77a-860e-4ad5-a715-dd8d6963e7bc",
+      "code": "468",
+      "full_code": "ДАЧгО-679-1-468",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського повіту",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "9b56b77a-860e-4ad5-a715-dd8d6963e7bc",
+          "file_id": "9b56b77a-860e-4ad5-a715-dd8d6963e7bc",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "9c07c124-6cc1-482a-8869-ad2fec623b29",
+      "code": "469",
+      "full_code": "ДАЧгО-679-1-469",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "9c07c124-6cc1-482a-8869-ad2fec623b29",
+          "file_id": "9c07c124-6cc1-482a-8869-ad2fec623b29",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "445e3ef5-7791-41f5-9993-29d4383714b5",
+      "code": "470",
+      "full_code": "ДАЧгО-679-1-470",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "445e3ef5-7791-41f5-9993-29d4383714b5",
+          "file_id": "445e3ef5-7791-41f5-9993-29d4383714b5",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "c1f3e740-ebe5-4376-851b-df8619151d0b",
+      "code": "471",
+      "full_code": "ДАЧгО-679-1-471",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "c1f3e740-ebe5-4376-851b-df8619151d0b",
+          "file_id": "c1f3e740-ebe5-4376-851b-df8619151d0b",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "cdcdf7ea-e177-40e1-a550-d0d029a038d0",
+      "code": "472",
+      "full_code": "ДАЧгО-679-1-472",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "cdcdf7ea-e177-40e1-a550-d0d029a038d0",
+          "file_id": "cdcdf7ea-e177-40e1-a550-d0d029a038d0",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "532aa788-f13f-4c1b-9561-1c3d54941aa8",
+      "code": "473",
+      "full_code": "ДАЧгО-679-1-473",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "532aa788-f13f-4c1b-9561-1c3d54941aa8",
+          "file_id": "532aa788-f13f-4c1b-9561-1c3d54941aa8",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "b46c8c1c-912a-4814-8126-000af3707712",
+      "code": "474",
+      "full_code": "ДАЧгО-679-1-474",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського, Новгород-Сіверського, Сосницького повітів",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "b46c8c1c-912a-4814-8126-000af3707712",
+          "file_id": "b46c8c1c-912a-4814-8126-000af3707712",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "7dbf1de6-30b6-4798-a549-e4213937270a",
+      "code": "475",
+      "full_code": "ДАЧгО-679-1-475",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського, Борзнянського та Кролевецького повітів",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "7dbf1de6-30b6-4798-a549-e4213937270a",
+          "file_id": "7dbf1de6-30b6-4798-a549-e4213937270a",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "9e0c476a-f15a-41d9-8097-cebb6fa45a30",
+      "code": "476",
+      "full_code": "ДАЧгО-679-1-476",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "9e0c476a-f15a-41d9-8097-cebb6fa45a30",
+          "file_id": "9e0c476a-f15a-41d9-8097-cebb6fa45a30",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "2291c9f8-460f-41ae-b65b-1285c95a1c8e",
+      "code": "477",
+      "full_code": "ДАЧгО-679-1-477",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "2291c9f8-460f-41ae-b65b-1285c95a1c8e",
+          "file_id": "2291c9f8-460f-41ae-b65b-1285c95a1c8e",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "139eff2b-f650-40c7-bc84-112a2948fcc3",
+      "code": "478",
+      "full_code": "ДАЧгО-679-1-478",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Конотопського та Кролевецького повітів",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "139eff2b-f650-40c7-bc84-112a2948fcc3",
+          "file_id": "139eff2b-f650-40c7-bc84-112a2948fcc3",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "3d29518c-e9f4-4ca4-af26-88ed4281afea",
+      "code": "527",
+      "full_code": "ДАЧгО-679-1-527",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Роменського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "3d29518c-e9f4-4ca4-af26-88ed4281afea",
+          "file_id": "3d29518c-e9f4-4ca4-af26-88ed4281afea",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "ab0afd70-6362-4848-9370-a67f1ad7d7a9",
+      "code": "528",
+      "full_code": "ДАЧгО-679-1-528",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Роменського та Конотопського повітів",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "ab0afd70-6362-4848-9370-a67f1ad7d7a9",
+          "file_id": "ab0afd70-6362-4848-9370-a67f1ad7d7a9",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "e05d8646-5004-4dea-b307-890db517160b",
+      "code": "529",
+      "full_code": "ДАЧгО-679-1-529",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Роменського повіту",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "e05d8646-5004-4dea-b307-890db517160b",
+          "file_id": "e05d8646-5004-4dea-b307-890db517160b",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "3e2bf9f0-260b-4e12-92a6-e5f464076437",
+      "code": "530",
+      "full_code": "ДАЧгО-679-1-530",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідна книга Миколаївської церкви с. Житне Роменського повіту",
+      "info": null,
+      "tags": [],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "3e2bf9f0-260b-4e12-92a6-e5f464076437",
+          "file_id": "3e2bf9f0-260b-4e12-92a6-e5f464076437",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "5a15ed39-b57c-4cbf-969b-3204ac24b878",
+      "code": "531",
+      "full_code": "ДАЧгО-679-1-531",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Роменського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "розлучення"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": true,
+      "years": [
+        {
+          "case_id": "5a15ed39-b57c-4cbf-969b-3204ac24b878",
+          "file_id": "5a15ed39-b57c-4cbf-969b-3204ac24b878",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "71d02453-8e41-4fde-9e39-a19392e44848",
+      "code": "532",
+      "full_code": "ДАЧгО-679-1-532",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Роменського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "71d02453-8e41-4fde-9e39-a19392e44848",
+          "file_id": "71d02453-8e41-4fde-9e39-a19392e44848",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    },
+    {
+      "id": "59fdc930-5ee1-4c0c-8a41-d9ce91247ce5",
+      "code": "533",
+      "full_code": "ДАЧгО-679-1-533",
+      "updated_at": "2026-07-29T11:11:16.734Z",
+      "title": "Сповідні книги церков Роменського повіту",
+      "info": null,
+      "tags": [
+        "метрична книга",
+        "народження"
+      ],
+      "inventory_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "description_id": "2fb033bb-5dff-4838-8e35-49dce18189e9",
+      "is_online": false,
+      "years": [
+        {
+          "case_id": "59fdc930-5ee1-4c0c-8a41-d9ce91247ce5",
+          "file_id": "59fdc930-5ee1-4c0c-8a41-d9ce91247ce5",
+          "end_year": 1929,
+          "start_year": 1718
+        }
+      ]
+    }
+  ]
+}

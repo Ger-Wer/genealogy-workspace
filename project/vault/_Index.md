@@ -27,5 +27,8 @@
 - [[sources/SRC_DNA_Vadym_GEDmatch_RZ8618873|SRC: ДНК Вадима — GEDmatch RZ8618873]] (Eurogenes K13, совпадения, кластер ICW с Фоминым)
 
 ### 🔬 Исследования и хроника
+- `project/ops/MASTER-DOSSIER.md` — **единое структурированное досье проекта** (4 ветки, ДНК, запросы, источники)
+- `project/ops/STATE.md` — текущее табло состояния и метрики CSV
+- `project/ops/archive-requests.csv` — трекер 12 архивных запросов
 - [[Case_File|Обзор кейсов (Case File)]] — статус открытых расследований
 - [[Research_Log|Журнал исследований (Research Log)]] — хроника открытий и проверок
