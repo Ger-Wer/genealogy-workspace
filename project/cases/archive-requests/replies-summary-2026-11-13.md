@@ -43,4 +43,4 @@ Dülferstraße 1, 01069 Dresden; email auskunft.dokstelle@stsg.de;
 ## Остальные запросы волны 2 — ответов пока нет (на 13.11 ~20:40)
 
 ГАРФ, ГАВО (gavo@govvrn.ru), ГАБО, ДАХО ×2, проба ЦАМО ×2 (zapros@camo.ru),
-Arolsen (info@arolsen-archives.org). Счета не платить без слова Halb.
+Arolsen (info@arolsen-archives.org). Счета не платить без слова Вадима.
