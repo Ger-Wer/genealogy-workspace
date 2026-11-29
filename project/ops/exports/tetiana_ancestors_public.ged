@@ -1,0 +1,119 @@
+0 HEAD
+1 SOUR MEMPALACE
+2 VERS 1.0
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @I0000@ INDI
+1 NAME Living /Pavlenko/
+1 SEX F
+1 FAMC @F0001@
+1 NOTE GEDmatch kit KV7695467 root person (private)
+0 @P0003@ INDI
+1 NAME Виктор Васильевич /Павленко/
+2 GIVN Виктор Васильевич
+2 SURN Павленко
+1 SEX M
+1 BIRT
+2 DATE 02 JUL 1939
+2 PLAC с. Хатнее
+1 DEAT
+2 DATE 31 JUL 2014
+1 FAMC @F0002@
+1 FAMS @F0001@
+1 NOTE Register ID: P-0003; Status: resolved
+0 @P0002@ INDI
+1 NAME Мария Григорьевна /Павленко/
+2 GIVN Мария Григорьевна
+2 SURN Павленко
+1 SEX F
+1 BIRT
+2 DATE 01 MAY 1942
+2 PLAC с. Хатнее Великобурлукского р-на Харьковской обл.
+1 DEAT
+2 DATE 08 NOV 2019
+1 FAMC @F0003@
+1 FAMS @F0001@
+1 NOTE Register ID: P-0002; Status: resolved
+0 @P0006@ INDI
+1 NAME Василий Яковлевич /Павленко/
+2 GIVN Василий Яковлевич
+2 SURN Павленко
+1 SEX M
+1 BIRT
+2 PLAC с. Хатнее
+1 DEAT
+1 FAMS @F0002@
+1 NOTE Register ID: P-0006; Status: resolved
+0 @P0007@ INDI
+1 NAME Мария Калиновна /Мазий/
+2 GIVN Мария Калиновна
+2 SURN Мазий
+1 SEX F
+1 BIRT
+2 PLAC с. Хатнее
+1 DEAT
+1 FAMS @F0002@
+1 NOTE Register ID: P-0007; Status: resolved
+0 @P0004@ INDI
+1 NAME Григорий Федорович /Гроза/
+2 GIVN Григорий Федорович
+2 SURN Гроза
+1 SEX M
+1 BIRT
+2 DATE 1903
+2 PLAC с. Хатнее
+1 DEAT
+1 FAMS @F0003@
+1 NOTE Register ID: P-0004; Status: resolved
+0 @P0005@ INDI
+1 NAME Елена Тихоновна /Яновская/
+2 GIVN Елена Тихоновна
+2 SURN Яновская
+1 SEX F
+1 BIRT
+2 DATE 15 FEB 1916
+2 PLAC с. Хатнее (рождение)
+1 DEAT
+2 DATE 04 FEB 1987
+1 FAMC @F0004@
+1 FAMS @F0003@
+1 NOTE Register ID: P-0005; Status: resolved
+0 @P0008@ INDI
+1 NAME Тихон Степанович /Яновский/
+2 GIVN Тихон Степанович
+2 SURN Яновский
+1 SEX M
+1 BIRT
+2 PLAC с. Ольховатка
+1 DEAT
+1 FAMS @F0004@
+1 NOTE Register ID: P-0008; Status: resolved
+0 @P0009@ INDI
+1 NAME Евдокия Михайловна /Яновская/
+2 GIVN Евдокия Михайловна
+2 SURN Яновская
+1 SEX F
+1 BIRT
+2 PLAC с. Ольховатка
+1 DEAT
+1 FAMS @F0004@
+1 NOTE Register ID: P-0009; Status: resolved
+0 @F0001@ FAM
+1 HUSB @P0003@
+1 WIFE @P0002@
+1 CHIL @I0000@
+0 @F0002@ FAM
+1 HUSB @P0006@
+1 WIFE @P0007@
+1 CHIL @P0003@
+0 @F0003@ FAM
+1 HUSB @P0004@
+1 WIFE @P0005@
+1 CHIL @P0002@
+0 @F0004@ FAM
+1 HUSB @P0008@
+1 WIFE @P0009@
+1 CHIL @P0005@
+0 TRLR

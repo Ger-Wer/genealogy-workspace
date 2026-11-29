@@ -41,3 +41,7 @@ R-0039,P-0033,relative,P-0015,biological,C-0067,A-0040,,warsearch-gwar,hypothesi
 R-0040,P-0034,relative,P-0017,biological,C-0068,A-0029,,pamyat-naroda-album,hypothesis,,Кандидат: то же село и фамилия; родство не установлено.
 R-0041,P-0035,relative,P-0017,biological,C-0069,A-0029,,pamyat-naroda-album,hypothesis,,Кандидат: то же село и фамилия; родство не установлено.
 R-0042,P-0036,relative,P-0017,biological,C-0070,A-0029,,pamyat-naroda-album,hypothesis,,Кандидат: то же село и фамилия; родство не установлено.
+R-0043,P-0038,father,P-0037,biological,C-0071,A-0044,,pamyat-naroda,single-source,,Указан отцом в учетно-пересыльных документах ВПП.
+R-0044,P-0037,father,P-0009,biological,C-0072,A-0044,,pamyat-naroda,hypothesis,,Главный кандидат на роль дедушки Вадима.
+R-0045,P-0001,spouse_of,P-0039,legal,C-0016,A-0020,,pamyat-naroda-album,single-source,,Жена по донесению № 27822.
+R-0046,P-0039,mother,P-0010,biological,C-0016,A-0020,,family-testimony,single-source,,Мать Леонида по семейному дереву и свидетельству о рождении.
