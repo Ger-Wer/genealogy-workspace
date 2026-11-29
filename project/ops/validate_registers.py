@@ -183,6 +183,45 @@ def validate_case(case_dir, case_name):
     return errors
 
 
+def validate_markdown_docs(workspace_root, cases_dir):
+    """Проверка префиксных ссылок M:P-xxxx, T:P-xxxx, M:C-xxxx, T:C-xxxx в ключевых .md документах."""
+    doc_paths = [
+        os.path.join(workspace_root, "project", "ops", "MASTER-DOSSIER.md"),
+        os.path.join(workspace_root, "project", "cases", "README.md"),
+    ]
+    prefix_map = {
+        "M": "mikhailichenko-volkova-ww2",
+        "T": "tetiana-maternal-grandfather",
+    }
+    id_sets = {}
+    for pref, case_name in prefix_map.items():
+        id_sets[pref] = {"P": set(), "C": set()}
+        for kind, fn in [("P", "person-register.csv"), ("C", "claims-register.csv")]:
+            p = os.path.join(cases_dir, case_name, fn)
+            if os.path.exists(p):
+                with open(p, "r", encoding="utf-8") as f:
+                    for row in list(csv.reader(f))[1:]:
+                        if row and row[0].strip():
+                            id_sets[pref][kind].add(row[0].strip())
+
+    doc_errors = []
+    doc_stats = []
+    for dp in doc_paths:
+        rel = os.path.relpath(dp, workspace_root)
+        if not os.path.exists(dp):
+            doc_errors.append(f"[docs] Отсутствует документ: {rel}")
+            continue
+        with open(dp, "r", encoding="utf-8") as f:
+            text = f.read()
+        refs = sorted(set(re.findall(r"\b([MT]):([PC]-\d{4})\b", text)))
+        for pref, obj_id in refs:
+            kind = obj_id[0]
+            if obj_id not in id_sets[pref][kind]:
+                doc_errors.append(f"[docs:{rel}] Битая ссылка '{pref}:{obj_id}' (нет в CSV)")
+        doc_stats.append((rel, len(refs)))
+    return doc_errors, doc_stats
+
+
 def main():
     workspace_root = os.path.abspath(
         os.path.join(os.path.dirname(__file__), "..", "..")
@@ -204,6 +243,18 @@ def main():
             all_errors.extend(errors)
         else:
             print("  [OK] Все реестры валидны (структура, уникальность, FK, white-listed gaps).")
+
+    print("\nПроверка ссылок ID в ключевых Markdown-документах...")
+    doc_errors, doc_stats = validate_markdown_docs(workspace_root, cases_dir)
+    for rel, cnt in doc_stats:
+        print(f"  - {rel}: проверено {cnt} ссылок ID")
+    if doc_errors:
+        print(f"  ОБНАРУЖЕНЫ ОШИБКИ В ДОКУМЕНТАХ ({len(doc_errors)}):")
+        for err in doc_errors:
+            print(f"    - {err}")
+        all_errors.extend(doc_errors)
+    else:
+        print("  [OK] Все ссылки в ключевых документах валидны.")
 
     print("\n" + "=" * 50)
     if all_errors:

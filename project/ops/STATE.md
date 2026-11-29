@@ -3,7 +3,7 @@
 **Дата обновления:** 2026-11-29  
 **Репозиторий:** `https://github.com/Ger-Wer/genealogy-workspace` | **Ветка:** `main`  
 **Трекер запросов:** `project/ops/archive-requests.csv`  
-**Последние отчёты:** `project/ops/reports/R-001-audit.md`, `R-002-sync-and-leads.md`, `R-003-leads-and-chronology.md`, `R-004-dna-cleanup-and-online-plan.md`, `R-005-online-search-wave1.md`, `R-006-volkov-reabit-and-dgs.md`, `R-007-targets-olkhovatka-vergunka.md`, `R-008-parishes-and-wikisource.md`, `R-009-khatnee-bovda-kovalenko-audit.md`, `R-010-dakho-fix-and-drafts-audit.md`, `R-011-qa-gwar-volkov-and-gedcom.md`, `R-012-bovda-gedcom-and-zleev.md`, `R-013-zleev-parish-and-veselovskoe.md` (ERRATA), `R-014-r013-audit-and-m007b-sync.md`, `R-015-zleev-1875-1900-and-sync.md`, `R-016-dossier-revisions-and-soviet-leads.md`, `R-017-tribunal-audit-and-gwar-mining.md`, `R-018-csv-readme-myheritage-sync.md`  
+**Последние отчёты:** `project/ops/reports/R-001-audit.md`, `R-002-sync-and-leads.md`, `R-003-leads-and-chronology.md`, `R-004-dna-cleanup-and-online-plan.md`, `R-005-online-search-wave1.md`, `R-006-volkov-reabit-and-dgs.md`, `R-007-targets-olkhovatka-vergunka.md`, `R-008-parishes-and-wikisource.md`, `R-009-khatnee-bovda-kovalenko-audit.md`, `R-010-dakho-fix-and-drafts-audit.md`, `R-011-qa-gwar-volkov-and-gedcom.md`, `R-012-bovda-gedcom-and-zleev.md`, `R-013-zleev-parish-and-veselovskoe.md` (ERRATA), `R-014-r013-audit-and-m007b-sync.md`, `R-015-zleev-1875-1900-and-sync.md`, `R-016-dossier-revisions-and-soviet-leads.md`, `R-017-tribunal-audit-and-gwar-mining.md`, `R-018-csv-readme-myheritage-sync.md`, `R-019-pii-validator-bovda-tsamo-and-wave1.md`  
 **Единое досье:** `project/ops/MASTER-DOSSIER.md`  
 
 ---
@@ -45,5 +45,7 @@
 - **Отправлено 11 запросов (13.11.2026):**
   - **МККК (Женева):** отказ (оцифровка), канал закрыт.
   - **Bundesarchiv PA:** автоответ (в очереди, обработка несколько месяцев).
-  - **Дрезден:** отправлено подписанное заявление 13.11 в 21:11 EET (sid 20239), ожидается справка.
+  - **Дрезден:** отправлено подписанное заявление 13.11 в 21:11 EET (sid 20239), ожидается справка; черновик уточнения `07d-dresden-clarification-draft.txt` (`REQ-0013`, `draft_verified`) ожидает одобрения на отправку.
+  - **ЦАМО (Бовда А.Ф.):** подготовлен черновик `08-tsamo-bovda-glory.txt` (`REQ-0014`, `draft_ready`, шкаф 11 ящик 3 — 2 ордена Славы III ст.) для подачи через официальную приёмную МО РФ / Почту России.
   - **ГАРФ, ГАВО, ГАБО, ДАХО (×2), ЦАМО (×2), Arolsen:** в ожидании ответа (контрольная дата — 2026-12-15).
+  - **Валидатор (`validate_registers.py`):** расширен проверкой префиксных ссылок `M:/T:` в `MASTER-DOSSIER.md` и `cases/README.md`.
