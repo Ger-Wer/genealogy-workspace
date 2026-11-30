@@ -1,0 +1,267 @@
+{
+  "audit_date": "2026-11-30",
+  "villages": {
+    "urazovo": {
+      "url": "https://familio.org/settlements/819ed16e-79cd-4703-84fe-997acc1ef69d",
+      "settlement_keys": [
+        "nearestSettlements",
+        "uuid",
+        "primaryName",
+        "additionalNames",
+        "mainGeorequisite",
+        "type",
+        "status",
+        "coordinate",
+        "pager",
+        "isLoading"
+      ],
+      "initialState_keys": [
+        "pages",
+        "auth",
+        "ssPropsStage",
+        "modals",
+        "tree",
+        "personCreation",
+        "SSRRequests",
+        "navigation",
+        "notifications",
+        "coral",
+        "buildDetails"
+      ],
+      "primaryName": "Уразово",
+      "additionalNames": null,
+      "type": "посёлок",
+      "status": "жилой",
+      "mainGeorequisite": {
+        "level1": "Белгородская область",
+        "level2": "Валуйский",
+        "year": 2019
+      },
+      "historicalInfo_count": 0,
+      "historicalInfo_sample": [],
+      "records_count": 0,
+      "records_sample": [],
+      "surnames_in_ssr": null,
+      "researchers_in_ssr": null,
+      "target_surname_hits": []
+    },
+    "khatnee": {
+      "url": "https://familio.org/settlements/26a0586a-12e9-4bc3-9fcd-720b8306b79a",
+      "settlement_keys": [
+        "nearestSettlements",
+        "uuid",
+        "primaryName",
+        "additionalNames",
+        "mainGeorequisite",
+        "type",
+        "status",
+        "coordinate",
+        "pager",
+        "isLoading"
+      ],
+      "initialState_keys": [
+        "pages",
+        "auth",
+        "ssPropsStage",
+        "modals",
+        "tree",
+        "personCreation",
+        "SSRRequests",
+        "navigation",
+        "notifications",
+        "coral",
+        "buildDetails"
+      ],
+      "primaryName": "Хатнее",
+      "additionalNames": null,
+      "type": "село",
+      "status": "жилой",
+      "mainGeorequisite": {
+        "level1": "Харківська область",
+        "level2": null,
+        "year": 2018
+      },
+      "historicalInfo_count": 0,
+      "historicalInfo_sample": [],
+      "records_count": 0,
+      "records_sample": [],
+      "surnames_in_ssr": null,
+      "researchers_in_ssr": null,
+      "target_surname_hits": []
+    },
+    "maly_zleev": {
+      "url": "https://familio.org/settlements/39e64d24-77df-48f1-81ab-5f854e36733f",
+      "settlement_keys": [
+        "nearestSettlements",
+        "uuid",
+        "primaryName",
+        "additionalNames",
+        "mainGeorequisite",
+        "type",
+        "status",
+        "coordinate",
+        "pager",
+        "isLoading"
+      ],
+      "initialState_keys": [
+        "pages",
+        "auth",
+        "ssPropsStage",
+        "modals",
+        "tree",
+        "personCreation",
+        "SSRRequests",
+        "navigation",
+        "notifications",
+        "coral",
+        "buildDetails"
+      ],
+      "primaryName": "Малый Злиев",
+      "additionalNames": null,
+      "type": "село",
+      "status": "жилой",
+      "mainGeorequisite": {
+        "level1": "Чернігівська область",
+        "level2": null,
+        "year": 2018
+      },
+      "historicalInfo_count": 0,
+      "historicalInfo_sample": [],
+      "records_count": 0,
+      "records_sample": [],
+      "surnames_in_ssr": null,
+      "researchers_in_ssr": null,
+      "target_surname_hits": []
+    },
+    "luhansk_city": {
+      "url": "https://familio.org/settlements/e2dc055b-dce0-4dfe-9234-37fbd80c85f7",
+      "settlement_keys": [
+        "nearestSettlements",
+        "uuid",
+        "primaryName",
+        "additionalNames",
+        "mainGeorequisite",
+        "type",
+        "status",
+        "coordinate",
+        "pager",
+        "isLoading"
+      ],
+      "initialState_keys": [
+        "pages",
+        "auth",
+        "ssPropsStage",
+        "modals",
+        "tree",
+        "personCreation",
+        "SSRRequests",
+        "navigation",
+        "notifications",
+        "coral",
+        "buildDetails"
+      ],
+      "primaryName": "Луганск",
+      "additionalNames": null,
+      "type": "город",
+      "status": "жилой",
+      "mainGeorequisite": null,
+      "historicalInfo_count": 0,
+      "historicalInfo_sample": [],
+      "records_count": 0,
+      "records_sample": [],
+      "surnames_in_ssr": null,
+      "researchers_in_ssr": null,
+      "target_surname_hits": [
+        "яновск"
+      ]
+    },
+    "luhanska_stanitsa": {
+      "url": "https://familio.org/settlements/c18207c3-004f-4484-8618-119ae7fb1e88",
+      "settlement_keys": [
+        "nearestSettlements",
+        "uuid",
+        "primaryName",
+        "additionalNames",
+        "mainGeorequisite",
+        "type",
+        "status",
+        "coordinate",
+        "pager",
+        "isLoading"
+      ],
+      "initialState_keys": [
+        "pages",
+        "auth",
+        "ssPropsStage",
+        "modals",
+        "tree",
+        "personCreation",
+        "SSRRequests",
+        "navigation",
+        "notifications",
+        "coral",
+        "buildDetails"
+      ],
+      "primaryName": "Кондрашов",
+      "additionalNames": null,
+      "type": "хутор",
+      "status": "часть существующего населённого пункта",
+      "mainGeorequisite": {
+        "level1": "Донецкий округ",
+        "level2": "Луганская станица",
+        "year": 1915
+      },
+      "historicalInfo_count": 0,
+      "historicalInfo_sample": [],
+      "records_count": 0,
+      "records_sample": [],
+      "surnames_in_ssr": null,
+      "researchers_in_ssr": null,
+      "target_surname_hits": []
+    },
+    "andreevka": {
+      "url": "https://familio.org/settlements/5fd0cd58-ff2e-4cc1-a0f3-821538913ef9",
+      "settlement_keys": [
+        "nearestSettlements",
+        "uuid",
+        "primaryName",
+        "additionalNames",
+        "mainGeorequisite",
+        "type",
+        "status",
+        "coordinate",
+        "pager",
+        "isLoading"
+      ],
+      "initialState_keys": [
+        "pages",
+        "auth",
+        "ssPropsStage",
+        "modals",
+        "tree",
+        "personCreation",
+        "SSRRequests",
+        "navigation",
+        "notifications",
+        "coral",
+        "buildDetails"
+      ],
+      "primaryName": "Андреевка",
+      "additionalNames": null,
+      "type": "посёлок городского типа",
+      "status": "жилой",
+      "mainGeorequisite": {
+        "level1": "Харківська область",
+        "level2": null,
+        "year": 2018
+      },
+      "historicalInfo_count": 0,
+      "historicalInfo_sample": [],
+      "records_count": 0,
+      "records_sample": [],
+      "surnames_in_ssr": null,
+      "researchers_in_ssr": null,
+      "target_surname_hits": []
+    }
+  }
+}
