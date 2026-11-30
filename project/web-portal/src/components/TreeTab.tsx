@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Eye, EyeOff, Maximize2, Minus, Plus } from 'lucide-react';
 import type { FamilyData, Person } from '../types';
 import type { TreeFilter } from './OverviewTab';
@@ -191,6 +191,43 @@ export function TreeTab({
     return { nodes: positioned, edges: computedEdges, canvasW: totalW, canvasH: totalH };
   }, [visiblePersons]);
 
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const scaleRef = useRef(scale);
+  const panRef = useRef(pan);
+  scaleRef.current = scale;
+  panRef.current = pan;
+
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (e.ctrlKey || e.metaKey) {
+        // Pinch-to-zoom на трекпаде или Cmd/Ctrl + колесо — плавный зум к курсору
+        const rect = el.getBoundingClientRect();
+        const cursorX = e.clientX - rect.left;
+        const cursorY = e.clientY - rect.top;
+        const oldScale = scaleRef.current;
+        const factor = Math.exp(-e.deltaY * 0.006);
+        const newScale = Math.min(1.6, Math.max(0.35, +(oldScale * factor).toFixed(3)));
+        const ratio = newScale / oldScale;
+        setScale(newScale);
+        setPan({
+          x: cursorX - (cursorX - panRef.current.x) * ratio,
+          y: cursorY - (cursorY - panRef.current.y) * ratio,
+        });
+      } else {
+        // Обычная прокрутка / свайп Magic Mouse — перемещение холста (pan)
+        setPan((prev) => ({
+          x: prev.x - e.deltaX,
+          y: prev.y - e.deltaY,
+        }));
+      }
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
+
   const handleResetView = () => {
     setScale(0.82);
     setPan({ x: 40, y: 30 });
@@ -271,12 +308,8 @@ export function TreeTab({
 
       {/* Интерактивный холст */}
       <div
-        className="flex-1 relative overflow-hidden bg-[var(--bg)] cursor-grab active:cursor-grabbing"
-        onWheel={(e) => {
-          e.preventDefault();
-          const delta = e.deltaY < 0 ? 0.06 : -0.06;
-          setScale((s) => Math.min(1.6, Math.max(0.35, +(s + delta).toFixed(2))));
-        }}
+        ref={canvasRef}
+        className="flex-1 relative overflow-hidden overscroll-none bg-[var(--bg)] cursor-grab active:cursor-grabbing"
         onPointerDown={(e) => {
           if ((e.target as HTMLElement).closest('button')) return;
           dragRef.current = {
@@ -419,6 +452,10 @@ export function TreeTab({
               </button>
             );
           })}
+        </div>
+
+        <div className="pointer-events-none absolute bottom-3 left-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur px-3 py-1.5 text-[11px] text-[var(--muted)] shadow-sm">
+          Перетаскивание или прокрутка — движение • ⌘/Ctrl + прокрутка или +/− — масштаб
         </div>
       </div>
     </div>

@@ -322,8 +322,21 @@ def classify_media_item(m):
             person_ids.append("M:P-0045")
         if "Groza_1903" in fn or "Groza" in fn:
             person_ids.append("T:P-0004")
-        if "Elena_1916" in fn or "Yanovsk" in fn:
-            person_ids.append("T:P-0005")
+        elif "Elena_1916" in fn:
+            title = "ДАХО 40-128-88, л. 78 (с. Ольховатка, август 1916 — контрольный кадр: Елены Яновской нет)"
+            # Не привязываем к T:P-0005, т.к. это отрицательная проверка по чужому приходу
+            return {
+                "id": f"MED-{abs(hash(rel)) % 100000:05d}",
+                "folder": fld,
+                "filename": fn,
+                "url": f"/media/{rel}",
+                "type": mtype,
+                "title": sanitize_pii(title),
+                "archiveRef": sanitize_pii(archive_ref),
+                "year": "1916",
+                "size": m.get("size", 0),
+                "personIds": [],
+            }
         if "Pavlenko" in fn or "Khatnee" in fn:
             person_ids.extend(["T:P-0006", "T:P-0007"])
         if "Silchenko" in fn or "Urazovo" in fn:
