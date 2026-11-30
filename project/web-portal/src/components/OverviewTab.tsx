@@ -1,7 +1,7 @@
 import { ArrowRight, Award, BookOpen, Compass, Dna, FileCheck2, GitBranch, MapPin, Users } from 'lucide-react';
 import type { FamilyData } from '../types';
 
-export type TreeFilter = 'all' | 'vadym' | 'tetiana' | 'bovda';
+export type TreeFilter = 'all' | 'vadym' | 'tetiana' | 'bovda' | 'side';
 
 interface OverviewTabProps {
   data: FamilyData;
