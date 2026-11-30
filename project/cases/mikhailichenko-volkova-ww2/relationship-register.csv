@@ -46,3 +46,9 @@ R-0044,P-0037,father,P-0009,biological,C-0072,A-0044,,pamyat-naroda,hypothesis,,
 R-0045,P-0001,spouse_of,P-0039,legal,C-0016,A-0020,,pamyat-naroda-album,single-source,,Жена по донесению № 27822.
 R-0046,P-0039,mother,P-0010,biological,C-0016,A-0020,,family-testimony,single-source,,Мать Леонида по семейному дереву и свидетельству о рождении.
 R-0047,P-0040,relative,P-0001,biological,C-0073,A-0040,,warsearch-gwar,hypothesis,,Кандидат в дальнюю родню из Уразовской вол.; родство не установлено.
+R-0048,P-0038,spouse_of,P-0041,legal,C-0074,A-0045,,familysearch-m012,single-source,,Законные супруги по записи о рождении дочери Александры 18.08.1912 (кадр 794).
+R-0049,P-0038,father,P-0042,biological,C-0075,A-0045,,familysearch-m012,single-source,,Отец Александры Федотовны (1912) по метрикам рождений и смерти.
+R-0050,P-0041,mother,P-0042,biological,C-0075,A-0045,,familysearch-m012,single-source,,Мать Александры Федотовны (1912) по метрикам рождений и смерти.
+R-0051,P-0043,sibling,P-0038,biological,C-0076,A-0045,,familysearch-m012,hypothesis,,Вероятная сестра Федота Антоновича (совпадают отчество и приход).
+R-0052,P-0044,godparent,P-0042,social,C-0077,A-0045,,familysearch-m012,single-source,,"Восприемник при крещении 19.08.1912 (DGS 007783166, кадр 794)."
+R-0053,P-0044,relative,P-0038,biological,C-0077,A-0045,,familysearch-m012,hypothesis,,Возможный двоюродный брат или близкий родственник (казак д. Нового Злеева).
