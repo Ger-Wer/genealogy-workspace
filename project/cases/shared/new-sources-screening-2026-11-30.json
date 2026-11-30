@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-11-30T19:42:00Z",
+  "task": "TASK-042 / R-042",
+  "blocks": {
+    "holodomor_1932_1933": {
+      "khatnee_kharkiv": {
+        "total_victims_known": 198,
+        "sources_checked": [
+          "https://victimsholodomor.org.ua/",
+          "https://holodomormuseum.org.ua/",
+          "https://archive.org/details/holodomor_kharkiv_1_2008"
+        ],
+        "hits": [
+          {
+            "full_name": "Гроза Марія Пилипівна",
+            "age": 10,
+            "death_date": "1933-05-17",
+            "village": "с. Хатнє, Великобурлуцький р-н, Харківська обл.",
+            "source": "victimsholodomor.org.ua"
+          }
+        ],
+        "zero_hits": ["Павленко", "Мазій", "Яновський"],
+        "notes": "archive.org holodomor_kharkiv_1_2008 (_djvu.txt, 7.3 MB) и 2018_1/2 не содержат раздела по с. Хатнє Великобурлукского р-на."
+      },
+      "zleev_chernihiv": {
+        "source": "https://archive.org/details/chernigivska_obl (chernigivska_obl_djvu.txt, 6.1 MB)",
+        "fund_ref": "ДАЧгО ф. 9030, оп. 2, спр. 17",
+        "velykyi_zliiv_bovda_hits": 0,
+        "malyi_zliiv_bovda_hits": 0,
+        "other_villages_bovda_hits": 9,
+        "other_villages_examples": [
+          "с. Довгуни: Бовда Домна Юхимівна (36 р., 27.11.1932)",
+          "с. Довгуни: Бовда Олександр Терентійович (52 р., 07.09.1932)"
+        ]
+      },
+      "veselenke_vergunka_luhansk": {
+        "sources_checked": ["victimsholodomor.org.ua", "holodomormuseum.org.ua", "archive.org"],
+        "hits": 0,
+        "notes": "Отдельный том по Луганской обл. в серии 2008–2010 гг. не издавался; записей по с. Веселеньке в базах не выявлено."
+      }
+    },
+    "cossacks_1718_1732_and_rumyantsev": {
+      "sources_checked": ["history.org.ua", "chnpu.edu.ua", "vgd.ru", "otkudarodom.ua", "cdiak.archives.gov.ua"],
+      "full_pdfs_online": false,
+      "bovda_leads": [
+        {
+          "name": "Васко Бовда",
+          "year": 1696,
+          "context": "Казак Любечской сотни, продал землю под Неданчичами/Величковщиной полковнику Павлу Полуботку (chnpu.edu.ua)."
+        },
+        {
+          "name": "Тимох Бовда",
+          "year": 1784,
+          "context": "Казак Сотни Любецкой Черниговского полка в переписи 1784 г. (vgd.ru / otkudarodom.ua)."
+        }
+      ],
+      "rumyantsev_1765_1769_zliiv_refs": [
+        "ЦДІАК України, ф. 57, оп. 1, кн. 8, арк. 195–238",
+        "ЦДІАК України, ф. 57, оп. 1, кн. 419, арк. 286 (покажчик, с. 129)"
+      ]
+    },
+    "filaret_khatnee_1857": {
+      "url": "https://otkudarodom.ua/ru/1857-god-istoriko-statisticheskoe-opisanie-harkovskoy-eparhii-69",
+      "founded": "ок. 1680 («Хатные буераки»), куплено полковником Донцем-Захаржевским в 1689 г. (грамота 1693 г.)",
+      "churches": [
+        "Успенский храм (1706, при вдове Евдокии Зарудной)",
+        "Храм Сошествия Святого Духа (каменный, начат 1790, освящён 1799 коллежским асессором И. И. Зарудным; 2-й причт с 1819 г.)"
+      ],
+      "anomaly_resolution": "В 1818 г. (ДАХО 40-110-200) и 1857 г. (Филарет) приход однозначно Духо-Сошественский; Покровская/Николаевская на UaRoots — ошибка/приписной тег агрегатора."
+    },
+    "scansharing_and_earchives": {
+      "covid19ss_co_ua": {
+        "dakho_40_105_count": 7,
+        "dakho_40_105_files": ["010040-105-00578", "010040-105-00586", "010040-105-00592", "010040-105-00597", "010040-105-00602", "010040-105-00603", "010040-105-00969"],
+        "dakho_40_113_count": 1,
+        "dakho_40_113_files": ["010040-113-00016"],
+        "dakho_40_110_count": 21,
+        "dakho_34_khatnee_hits": 0,
+        "daluo_0126_count": 1,
+        "daluo_0126_files": ["010126-14-00088_ Дьяково Замула"],
+        "vergunka_hits": 0
+      },
+      "libraria_ua": {
+        "queries": ["Мазій", "Бовда", "Кобиляцький", "Чаговець"],
+        "hits": 0
+      },
+      "dakho_direct": "На archives.kh.gov.ua выложен сводный указатель к ф. 40 (оп. 105, 109, 110, 112, 113) за 1749–1890 гг. и список оцифрованных дел (.xls)."
+    }
+  }
+}
