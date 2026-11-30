@@ -19,6 +19,8 @@ interface PositionedNode {
 
 interface MarriageLine {
   id: string;
+  p1: string;
+  p2: string;
   x1: number;
   x2: number;
   y: number;
@@ -27,6 +29,8 @@ interface MarriageLine {
 
 interface OrthoEdge {
   id: string;
+  childId: string;
+  parentIds: string[];
   d: string;
   isCandidate: boolean;
   label?: string;
@@ -45,10 +49,10 @@ const CARD_W = 176;
 const CARD_H = 88;
 const SPOUSE_GAP = 12;
 const SIBLING_GAP = 16;
-const SUBTREE_GAP = 20;
-const ROW_GAP = 148;
+const FAMILY_GAP = 54;
+const SUBTREE_GAP = 22;
+const ROW_GAP = 158;
 
-// 30 прямых предков корня (Вадим + Татьяна)
 const DIRECT_ANCESTORS = new Set<string>([
   'M:P-0016', 'T:P-0001',
   'M:P-0010', 'M:P-0009', 'T:P-0003', 'T:P-0002',
@@ -62,14 +66,12 @@ const DIRECT_ANCESTORS = new Set<string>([
   'FAT:BOVDA_NIKIFOR',
 ]);
 
-// Боковые острова (не связаны прямой цепочкой предков с корнем)
 const SIDE_BRANCH_IDS = new Set<string>([
   'M:P-0011', 'M:P-0013', 'M:P-0012',
   'T:P-0012',
   'M:P-0051', 'M:P-0044',
 ]);
 
-// Скрытые сиблинги по родительским группам (для бейджей +N)
 const HIDDEN_SIBLINGS_SPEC: Array<{
   id: string;
   parentIds: string[];
@@ -147,6 +149,7 @@ export function TreeTab({
 }: TreeTabProps) {
   const [showCandidates, setShowCandidates] = useState(true);
   const [showSiblings, setShowSiblings] = useState(false);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [scale, setScale] = useState(0.68);
   const [pan, setPan] = useState({ x: 30, y: 20 });
 
@@ -164,7 +167,6 @@ export function TreeTab({
     origY: 0,
   });
 
-  // Автоматически включаем братьев/сестёр в режиме «Казаки Бовда» и выключаем при возврате
   const handleFilterChange = (next: TreeFilter) => {
     onChangeFilter(next);
     if (next === 'bovda') {
@@ -211,10 +213,8 @@ export function TreeTab({
         if (!showCandidates && p.layer === 2) return false;
         return true;
       }
-      // На главном холсте убираем плавающие острова
       if (SIDE_BRANCH_IDS.has(p.id)) return false;
       if (!showCandidates && p.layer === 2 && !p.isCandidateBridge) return false;
-
       if (!showSiblings && !DIRECT_ANCESTORS.has(p.id)) return false;
 
       if (filter === 'vadym') return p.line === 'vadym' || p.line === 'both';
@@ -223,6 +223,18 @@ export function TreeTab({
       return true;
     });
   }, [data.persons, filter, showCandidates, showSiblings]);
+
+  const relatedSet = useMemo(() => {
+    if (!hoveredId) return null;
+    const p = visiblePersons.find((x) => x.id === hoveredId);
+    if (!p) return null;
+    const set = new Set<string>([p.id]);
+    if (p.fatherId) set.add(p.fatherId);
+    if (p.motherId) set.add(p.motherId);
+    p.spouseIds.forEach((id) => set.add(id));
+    p.childrenIds.forEach((id) => set.add(id));
+    return set;
+  }, [hoveredId, visiblePersons]);
 
   const { nodes, marriages, edges, siblingBadges, canvasW, canvasH, genLabels } = useMemo(() => {
     const visibleById: Record<string, Person> = {};
@@ -239,16 +251,15 @@ export function TreeTab({
     const personX: Record<string, number> = {};
 
     if (filter === 'side') {
-      // Компактная раскладка боковых островов
       const cols = visiblePersons.filter((p) => p.id !== 'M:P-0012');
       let cx = 60;
       cols.forEach((p) => {
         personX[p.id] = cx;
         if (p.id === 'M:P-0011') personX['M:P-0012'] = cx;
-        cx += CARD_W + (p.id === 'M:P-0011' ? SPOUSE_GAP : SUBTREE_GAP);
+        cx += CARD_W + (p.id === 'M:P-0011' ? SPOUSE_GAP : FAMILY_GAP);
       });
     } else if (!showSiblings) {
-      // КЛАССИЧЕСКИЙ РЕКУРСИВНЫЙ BOTTOM-UP SUBTREE WIDTH (идеальная симметричная пирамида прямых предков)
+      // Симметричная пирамида прямых предков (Bottom-up Subtree Width)
       const widthCache: Record<string, number> = {};
       const getSubtreeWidth = (pid: string): number => {
         if (widthCache[pid] !== undefined) return widthCache[pid];
@@ -286,7 +297,6 @@ export function TreeTab({
           const pairBlockW = fW + SUBTREE_GAP + mW;
           const blockStart = leftX + (totalW - pairBlockW) / 2;
           const pairCenter = blockStart + pairBlockW / 2;
-          // Сама пара родителей строго по центру своего объединения и ровно с зазором SPOUSE_GAP
           personX[fId] = pairCenter - SPOUSE_GAP / 2 - CARD_W;
           personX[mId] = pairCenter + SPOUSE_GAP / 2;
           placeAncestors(fId, blockStart, false);
@@ -308,13 +318,8 @@ export function TreeTab({
       if (hasVadym && hasTetiana) {
         const wV = getSubtreeWidth('M:P-0016');
         const wT = getSubtreeWidth('T:P-0001');
-        const rootCenter = 60 + wV + SUBTREE_GAP / 2;
-        // Вадим + Татьяна строго по центру между веткой Вадима (слева) и веткой Татьяны (справа)
-        personX['M:P-0016'] = rootCenter - SPOUSE_GAP / 2 - CARD_W;
-        personX['T:P-0001'] = rootCenter + SPOUSE_GAP / 2;
         placeAncestors('M:P-0016', 60, false);
         placeAncestors('T:P-0001', 60 + wV + SUBTREE_GAP, false);
-        // Корректируем Gen 0: если одна ветка шире, держим корень ровно между Леонидом+Натальей и Виктором+Марией
         const lCenter =
           personX['M:P-0010'] !== undefined && personX['M:P-0009'] !== undefined
             ? (personX['M:P-0010'] + personX['M:P-0009'] + CARD_W) / 2
@@ -332,60 +337,125 @@ export function TreeTab({
         placeAncestors('T:P-0001', 60, true);
       }
     } else {
-      // РЕЖИМ С БРАТЬЯМИ И СЁСТРАМИ (иерархические ряды с разрешением коллизий)
-      const byGen: Record<number, Person[]> = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [] };
+      // РЕЖИМ С БРАТЬЯМИ И СЁСТРАМИ: строгая локальность детей под родителями + FAMILY_GAP >= 54px
+      // Группируем по юнитам (супружеские пары держатся вместе с SPOUSE_GAP)
+      interface RowUnit {
+        ids: string[];
+        width: number;
+        x: number;
+        familyKey: string;
+      }
+      const assigned = new Set<string>();
+      const unitsByGen: Record<number, RowUnit[]> = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [] };
+
+      const getFamKey = (p: Person) => `${p.fatherId || ''}__${p.motherId || ''}`;
+      const addUnit = (ids: string[]) => {
+        const present = ids.filter((id) => Boolean(visibleById[id]));
+        if (present.length === 0) return;
+        present.forEach((id) => assigned.add(id));
+        const g = GEN_OF[present[0]] ?? 2;
+        unitsByGen[g].push({
+          ids: present,
+          width: present.length * CARD_W + (present.length - 1) * SPOUSE_GAP,
+          x: 0,
+          familyKey: getFamKey(visibleById[present[0]]),
+        });
+      };
+
+      SPOUSE_GROUPS.forEach((grp) => addUnit(grp));
       visiblePersons.forEach((p) => {
-        byGen[GEN_OF[p.id] ?? 2].push(p);
+        if (!assigned.has(p.id)) addUnit([p.id]);
       });
-      Object.values(byGen).forEach((arr) =>
-        arr.sort((a, b) => (ORDER_INDEX[a.id] ?? 99) - (ORDER_INDEX[b.id] ?? 99))
+
+      Object.values(unitsByGen).forEach((list) =>
+        list.sort((a, b) => (ORDER_INDEX[a.ids[0]] ?? 99) - (ORDER_INDEX[b.ids[0]] ?? 99))
       );
 
-      [5, 4, 3, 2, 1, 0].forEach((g) => {
+      // Начальная раскладка Gen 2 (самый плотный слой детей с сиблингами) и Gen 3 (родители)
+      // Для каждого этажа ставим юниты с FAMILY_GAP между разными семьями и SIBLING_GAP внутри одной семьи
+      [0, 1, 2, 3, 4, 5].forEach((g) => {
         let cx = 60;
-        const list = byGen[g];
-        list.forEach((p, idx) => {
+        const list = unitsByGen[g];
+        list.forEach((u, idx) => {
           if (idx > 0) {
             const prev = list[idx - 1];
-            const isPair = SPOUSE_GROUPS.some((grp) => grp.includes(prev.id) && grp.includes(p.id));
-            cx += isPair ? SPOUSE_GAP : SIBLING_GAP;
+            const sameFam = prev.familyKey !== '__' && prev.familyKey === u.familyKey;
+            cx += sameFam ? SIBLING_GAP : FAMILY_GAP;
           }
-          personX[p.id] = cx;
-          cx += CARD_W;
+          u.x = cx;
+          u.ids.forEach((id, i) => {
+            personX[id] = u.x + i * (CARD_W + SPOUSE_GAP);
+          });
+          cx += u.width;
         });
       });
 
-      // Центрируем нижние ряды относительно верхних, а верхние — относительно детей
-      for (let g = 1; g <= 5; g++) {
-        const list = byGen[g];
-        if (list.length === 0) continue;
-        const span = list[list.length - 1].id;
-        const wRow = personX[span] + CARD_W - personX[list[0].id];
-        const maxRowW = Math.max(
-          ...Object.values(byGen)
-            .filter((a) => a.length > 0)
-            .map((a) => personX[a[a.length - 1].id] + CARD_W - personX[a[0].id])
-        );
-        const offset = (maxRowW - wRow) / 2;
-        list.forEach((p) => {
-          personX[p.id] += offset;
+      const syncGenX = (g: number) => {
+        unitsByGen[g].forEach((u) => {
+          u.ids.forEach((id, i) => {
+            personX[id] = u.x + i * (CARD_W + SPOUSE_GAP);
+          });
         });
-      }
-      if (byGen[0].length > 0) {
-        const maxRowW = Math.max(
-          ...Object.values(byGen)
-            .filter((a) => a.length > 0)
-            .map((a) => personX[a[a.length - 1].id] + CARD_W - personX[a[0].id])
-        );
-        const w0 = personX[byGen[0][byGen[0].length - 1].id] + CARD_W - personX[byGen[0][0].id];
-        const off0 = (maxRowW - w0) / 2;
-        byGen[0].forEach((p) => {
-          personX[p.id] += off0;
+      };
+
+      const resolveUnits = (units: RowUnit[], getIdealCenter: (u: RowUnit) => number) => {
+        if (units.length === 0) return;
+        units.forEach((u) => {
+          u.x = getIdealCenter(u) - u.width / 2;
         });
+        for (let i = 1; i < units.length; i++) {
+          const prev = units[i - 1];
+          const curr = units[i];
+          const sameFam = prev.familyKey !== '__' && prev.familyKey === curr.familyKey;
+          const minX = prev.x + prev.width + (sameFam ? SIBLING_GAP : FAMILY_GAP);
+          if (curr.x < minX) curr.x = minX;
+        }
+      };
+
+      // Итеративно: сначала выравниваем родителей (Gen 3..5) строго над детьми, затем детей (Gen 2..0) под родителями
+      for (let iter = 0; iter < 4; iter++) {
+        // Снизу вверх: родители центрируются над своими детьми
+        for (let g = 1; g <= 5; g++) {
+          resolveUnits(unitsByGen[g], (u) => {
+            const kidsCenters: number[] = [];
+            u.ids.forEach((pid) => {
+              visibleById[pid].childrenIds.forEach((cid) => {
+                if (personX[cid] !== undefined) kidsCenters.push(personX[cid] + CARD_W / 2);
+              });
+            });
+            if (kidsCenters.length > 0) {
+              return kidsCenters.reduce((a, b) => a + b, 0) / kidsCenters.length;
+            }
+            // Сиблинги без детей (например, Василий и Мелания в Gen 4) — рядом с родителем/братом
+            const p0 = visibleById[u.ids[0]];
+            if (p0.fatherId && personX[p0.fatherId] !== undefined) {
+              return personX[p0.fatherId] + CARD_W / 2;
+            }
+            return u.x + u.width / 2;
+          });
+          syncGenX(g);
+        }
+
+        // Сверху вниз: дети (Gen 2 -> Gen 0) центрируются под родителями, чтобы не уезжать под чужие семьи!
+        for (let g = 3; g >= 0; g--) {
+          resolveUnits(unitsByGen[g], (u) => {
+            const parentCenters: number[] = [];
+            u.ids.forEach((pid) => {
+              const p = visibleById[pid];
+              if (p.fatherId && personX[p.fatherId] !== undefined) parentCenters.push(personX[p.fatherId] + CARD_W / 2);
+              if (p.motherId && personX[p.motherId] !== undefined) parentCenters.push(personX[p.motherId] + CARD_W / 2);
+            });
+            if (parentCenters.length > 0) {
+              return parentCenters.reduce((a, b) => a + b, 0) / parentCenters.length;
+            }
+            return u.x + u.width / 2;
+          });
+          syncGenX(g);
+        }
       }
     }
 
-    // Нормализация в положительные X
+    // Нормализация X
     const xs = Object.values(personX);
     const minX = xs.length ? Math.min(...xs) : 0;
     const maxX = xs.length ? Math.max(...xs) + CARD_W : 800;
@@ -418,6 +488,8 @@ export function TreeTab({
         const right = a.x < b.x ? b : a;
         marriageLines.push({
           id: `mar-${left.person.id}-${right.person.id}`,
+          p1: left.person.id,
+          p2: right.person.id,
           x1: left.x + CARD_W,
           x2: right.x,
           y: left.y + CARD_H / 2,
@@ -426,17 +498,31 @@ export function TreeTab({
       }
     });
 
-    // Ортогональные связи
+    // Назначаем уникальный эшелон midY для каждой семьи на этаже (запрет на слипание линий!)
+    const famLaneByRow: Record<number, Record<string, number>> = {};
     const orthoEdges: OrthoEdge[] = [];
+
     positioned.forEach((childNode) => {
       const p = childNode.person;
       const fNode = p.fatherId ? posById[p.fatherId] : undefined;
       const mNode = p.motherId ? posById[p.motherId] : undefined;
       if (!fNode && !mNode) return;
 
+      const famKey = `${fNode?.person.id || ''}__${mNode?.person.id || ''}`;
+      const childGen = GEN_OF[p.id] ?? 0;
+      if (!famLaneByRow[childGen]) famLaneByRow[childGen] = {};
+      if (famLaneByRow[childGen][famKey] === undefined) {
+        famLaneByRow[childGen][famKey] = Object.keys(famLaneByRow[childGen]).length;
+      }
+      const laneIdx = famLaneByRow[childGen][famKey];
+      const laneOffset = ((laneIdx % 5) - 2) * 10; // -20, -10, 0, +10, +20
+
       let startX = 0;
       let startY = 0;
       let isCand = p.layer === 2;
+      const parentIds: string[] = [];
+      if (fNode) parentIds.push(fNode.person.id);
+      if (mNode) parentIds.push(mNode.person.id);
 
       if (fNode && mNode && Math.abs(fNode.y - mNode.y) < 5) {
         const left = fNode.x < mNode.x ? fNode : mNode;
@@ -453,12 +539,15 @@ export function TreeTab({
 
       const targetX = childNode.x + CARD_W / 2;
       const targetY = childNode.y;
-      const midY = (Math.max(startY, (fNode || mNode)!.y + CARD_H) + targetY) / 2;
+      const baseMidY = (Math.max(startY, (fNode || mNode)!.y + CARD_H) + targetY) / 2;
+      const midY = baseMidY + laneOffset;
       const d = `M ${startX} ${startY} V ${midY} H ${targetX} V ${targetY}`;
 
       const isBridge = p.id === 'M:P-0009' && fNode?.person.isCandidateBridge;
       orthoEdges.push({
         id: `edge-${p.id}`,
+        childId: p.id,
+        parentIds,
         d,
         isCandidate: isCand || Boolean(isBridge),
         label: isBridge ? 'Кандидат №1 — ждёт ЗАГС 1949' : undefined,
@@ -467,7 +556,7 @@ export function TreeTab({
       });
     });
 
-    // Бейджи +N для скрытых сиблингов
+    // Бейджи +N
     const badges: SiblingBadge[] = [];
     if (!showSiblings && filter !== 'side') {
       HIDDEN_SIBLINGS_SPEC.forEach((spec) => {
@@ -515,7 +604,6 @@ export function TreeTab({
     };
   }, [visiblePersons, data.persons, filter, showCandidates, showSiblings]);
 
-  // Умное центрирование и fit-to-screen под размер контейнера
   const fitToScreen = useCallback(() => {
     const el = canvasRef.current;
     if (!el) return;
@@ -523,7 +611,7 @@ export function TreeTab({
     if (rect.width === 0 || rect.height === 0) return;
     const scaleX = (rect.width - 40) / canvasW;
     const scaleY = (rect.height - 40) / canvasH;
-    const fitted = Math.min(0.92, Math.max(0.56, +Math.min(scaleX, scaleY).toFixed(2)));
+    const fitted = Math.min(0.92, Math.max(0.45, +Math.min(scaleX, scaleY).toFixed(2)));
     setScale(fitted);
     setPan({
       x: Math.max(12, (rect.width - canvasW * fitted) / 2),
@@ -537,7 +625,7 @@ export function TreeTab({
 
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)] select-none">
-      {/* Панель фильтров и управления */}
+      {/* Панель фильтров */}
       <div className="border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 z-10">
         <div className="flex flex-wrap items-center gap-1.5">
           {(
@@ -661,7 +749,6 @@ export function TreeTab({
           }}
           className="relative"
         >
-          {/* Подписи поколений */}
           {genLabels.map(
             (gl) =>
               gl.text && (
@@ -675,44 +762,68 @@ export function TreeTab({
               )
           )}
 
-          {/* SVG связи */}
+          {/* SVG связи с фоновой подложкой и hover-подсветкой */}
           <svg width={canvasW} height={canvasH} className="absolute inset-0 pointer-events-none">
-            {marriages.map((m) => (
-              <line
-                key={m.id}
-                x1={m.x1}
-                y1={m.y}
-                x2={m.x2}
-                y2={m.y}
-                stroke={m.isCandidate ? '#C26D1F' : '#1B6B4A'}
-                strokeWidth={2}
-                strokeDasharray={m.isCandidate ? '4 3' : undefined}
-              />
-            ))}
-
-            {edges.map((ed) => (
-              <g key={ed.id}>
-                <path
-                  d={ed.d}
-                  fill="none"
-                  stroke={ed.isCandidate ? '#C26D1F' : '#1B6B4A'}
-                  strokeOpacity={ed.isCandidate ? 0.8 : 0.48}
-                  strokeWidth={ed.label ? 2.5 : 1.75}
-                  strokeDasharray={ed.isCandidate ? '6 5' : undefined}
+            {marriages.map((m) => {
+              const isHighlighted =
+                hoveredId !== null && (m.p1 === hoveredId || m.p2 === hoveredId);
+              const opacity = hoveredId === null ? 1 : isHighlighted ? 1 : 0.16;
+              return (
+                <line
+                  key={m.id}
+                  x1={m.x1}
+                  y1={m.y}
+                  x2={m.x2}
+                  y2={m.y}
+                  stroke={m.isCandidate ? '#C26D1F' : '#1B6B4A'}
+                  strokeWidth={isHighlighted ? 3 : 2}
+                  strokeOpacity={opacity}
+                  strokeDasharray={m.isCandidate ? '4 3' : undefined}
                 />
-                {ed.label && ed.labelX !== undefined && ed.labelY !== undefined && (
-                  <g transform={`translate(${ed.labelX}, ${ed.labelY})`}>
-                    <rect x={-105} y={-11} width={210} height={20} rx={10} fill="#C26D1F" />
-                    <text textAnchor="middle" y={3} fill="#ffffff" fontSize={10} fontWeight={600}>
-                      {ed.label}
-                    </text>
-                  </g>
-                )}
-              </g>
-            ))}
+              );
+            })}
+
+            {edges.map((ed) => {
+              const isHighlighted =
+                hoveredId !== null &&
+                (ed.childId === hoveredId || ed.parentIds.includes(hoveredId));
+              const opacity = hoveredId === null ? (ed.isCandidate ? 0.85 : 0.52) : isHighlighted ? 1 : 0.14;
+              const strokeW = isHighlighted ? 2.8 : ed.label ? 2.4 : 1.75;
+              return (
+                <g key={ed.id}>
+                  {/* Фоновая подложка (gap-мостик при пересечениях) */}
+                  <path
+                    d={ed.d}
+                    fill="none"
+                    stroke="var(--bg)"
+                    strokeWidth={strokeW + 4.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeOpacity={hoveredId === null || isHighlighted ? 0.95 : 0.3}
+                  />
+                  <path
+                    d={ed.d}
+                    fill="none"
+                    stroke={ed.isCandidate ? '#C26D1F' : '#1B6B4A'}
+                    strokeOpacity={opacity}
+                    strokeWidth={strokeW}
+                    strokeDasharray={ed.isCandidate ? '6 5' : undefined}
+                    strokeLinejoin="round"
+                  />
+                  {ed.label && ed.labelX !== undefined && ed.labelY !== undefined && (
+                    <g transform={`translate(${ed.labelX}, ${ed.labelY})`} opacity={opacity > 0.2 ? 1 : 0.25}>
+                      <rect x={-105} y={-11} width={210} height={20} rx={10} fill="#C26D1F" />
+                      <text textAnchor="middle" y={3} fill="#ffffff" fontSize={10} fontWeight={600}>
+                        {ed.label}
+                      </text>
+                    </g>
+                  )}
+                </g>
+              );
+            })}
           </svg>
 
-          {/* Бейджи +N скрытых братьев и сестёр */}
+          {/* Бейджи +N */}
           {siblingBadges.map((b) => (
             <button
               key={b.id}
@@ -729,6 +840,8 @@ export function TreeTab({
           {/* Карточки персон */}
           {nodes.map(({ person: p, x, y }) => {
             const isSelected = p.id === selectedPersonId;
+            const isRelated = relatedSet ? relatedSet.has(p.id) : false;
+            const dimmed = relatedSet !== null && !isRelated;
             const stripeColor =
               p.layer === 1 ? '#1B6B4A' : p.layer === 2 ? '#C26D1F' : '#6B3FA0';
 
@@ -737,9 +850,13 @@ export function TreeTab({
                 key={p.id}
                 type="button"
                 onClick={() => onSelectPerson(p)}
+                onMouseEnter={() => setHoveredId(p.id)}
+                onMouseLeave={() => setHoveredId(null)}
                 style={{ left: x, top: y, width: CARD_W, height: CARD_H }}
-                className={`absolute text-left rounded-2xl border bg-[var(--surface)] shadow-sm hover:shadow-md transition p-2.5 flex flex-col justify-between overflow-hidden cursor-pointer ${
-                  isSelected
+                className={`absolute text-left rounded-2xl border bg-[var(--surface)] shadow-sm hover:shadow-md transition-all duration-150 p-2.5 flex flex-col justify-between overflow-hidden cursor-pointer ${
+                  dimmed ? 'opacity-22' : 'opacity-100'
+                } ${
+                  isSelected || (relatedSet !== null && isRelated)
                     ? 'ring-2 ring-[#1B6B4A] border-[#1B6B4A]'
                     : 'border-[var(--border)]'
                 }`}
@@ -797,7 +914,7 @@ export function TreeTab({
         </div>
 
         <div className="pointer-events-none absolute bottom-3 left-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur px-3 py-1.5 text-[11px] text-[var(--muted)] shadow-sm">
-          Перетаскивание или прокрутка — движение • ⌘/Ctrl + прокрутка или +/− — масштаб
+          Перетаскивание или прокрутка — движение • ⌘/Ctrl + прокрутка или +/− — масштаб • Наведение — подсветка родства
         </div>
       </div>
     </div>
