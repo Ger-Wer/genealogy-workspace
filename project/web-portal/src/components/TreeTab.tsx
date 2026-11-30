@@ -872,7 +872,7 @@ export function TreeTab({
                       src={p.portraitUrl}
                       alt={p.fullName}
                       loading="lazy"
-                      className="w-8 h-8 rounded-lg object-cover border border-[var(--border)] shrink-0"
+                      className="w-8 h-8 rounded-lg object-cover object-[50%_15%] border border-[var(--border)] shrink-0"
                     />
                   ) : (
                     <div className="w-8 h-8 rounded-lg bg-[var(--surface-2)] flex items-center justify-center font-serif-display text-xs font-bold text-[var(--muted)] shrink-0">

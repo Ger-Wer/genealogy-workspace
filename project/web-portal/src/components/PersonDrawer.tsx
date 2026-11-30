@@ -55,7 +55,7 @@ export function PersonDrawer({
             <img
               src={person.portraitUrl}
               alt={person.fullName}
-              className="w-16 h-16 rounded-xl object-cover border border-[var(--border)] shrink-0 shadow-sm"
+              className="w-16 h-16 rounded-xl object-cover object-[50%_15%] border border-[var(--border)] shrink-0 shadow-sm"
             />
           ) : (
             <div className="w-16 h-16 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center font-serif-display text-2xl font-bold text-[var(--muted)] shrink-0">
@@ -232,7 +232,7 @@ export function PersonDrawer({
                       src={m.url}
                       alt={m.title}
                       loading="lazy"
-                      className="w-full h-24 object-cover rounded-lg"
+                      className="w-full h-24 object-cover object-[50%_15%] rounded-lg"
                     />
                   ) : (
                     <div className="w-full h-24 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex flex-col items-center justify-center gap-1 text-[var(--muted)]">

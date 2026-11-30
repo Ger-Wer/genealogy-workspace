@@ -95,7 +95,7 @@ export function ArchiveTab({ data, onOpenMedia }: ArchiveTabProps) {
                   src={m.url}
                   alt={m.title}
                   loading="lazy"
-                  className="w-full h-28 object-cover rounded-xl bg-[var(--surface-2)]"
+                  className="w-full h-28 object-cover object-[50%_15%] rounded-xl bg-[var(--surface-2)]"
                 />
               ) : (
                 <div className="w-full h-28 rounded-xl bg-[var(--surface-2)] flex flex-col items-center justify-center gap-1">
