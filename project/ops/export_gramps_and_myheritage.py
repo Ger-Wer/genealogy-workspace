@@ -56,7 +56,8 @@ def sanitize_pii(text):
 
 
 def parse_rus_name(label):
-    cleaned = label.split("(")[0].strip()
+    cleaned = re.sub(r"\([^)]*\)", "", label).strip()
+    cleaned = re.sub(r"\s+", " ", cleaned)
     parts = cleaned.split()
     if not parts:
         return "", ""
@@ -185,14 +186,20 @@ def resolve_coords(pname):
 
 
 def collect_media_files():
-    """Собирает все реальные чистые сканы FS-M-* из project/cases/shared/ с MD5 и MIME."""
+    """Собирает все реальные чистые сканы FS-M-*, photos/* и restored-photos/*.jpg с MD5 и MIME."""
     media = []
+    scan_dirs = []
     for folder in sorted(os.listdir(SHARED_DIR)):
-        if not folder.startswith("FS-M-"):
-            continue
-        fdir = os.path.join(SHARED_DIR, folder)
-        if not os.path.isdir(fdir):
-            continue
+        if folder.startswith("FS-M-") and os.path.isdir(os.path.join(SHARED_DIR, folder)):
+            scan_dirs.append((folder, os.path.join(SHARED_DIR, folder)))
+    photos_dir = os.path.join(CASES_DIR, "mikhailichenko-volkova-ww2", "photos")
+    if os.path.isdir(photos_dir):
+        scan_dirs.append(("photos", photos_dir))
+    restored_dir = os.path.join(CASES_DIR, "restored-photos")
+    if os.path.isdir(restored_dir):
+        scan_dirs.append(("restored-photos", restored_dir))
+
+    for folder, fdir in scan_dirs:
         for fname in sorted(os.listdir(fdir)):
             fpath = os.path.join(fdir, fname)
             if not os.path.isfile(fpath):
@@ -356,7 +363,22 @@ def build_exports():
         m["id"] = f"O{idx:04d}"
         media_objs.append(m)
 
-    # Привязка медиа к цитатам (НЕ к персонам, чтобы аватары оставались чистыми!)
+    # Привязка портретных JPG-фото к персонам (ТОЛЬКО портреты, никаких PDF на аватарках!)
+    # и архивных сканов к цитатам
+    media_by_rel = {m["rel_src"]: m["handle"] for m in media_objs}
+    person_portraits = {
+        "M:P-0001": ["restored-photos/nikolay-officer-portrait.jpg", "photos/03-officer-young.jpg"],
+        "M:P-0002": ["restored-photos/elena-volkova-portrait-cleaned.jpg", "photos/13-elena-uniform.jpg"],
+        "M:P-0003": ["photos/05-gravestone-timofey.jpg"],
+        "M:P-0004": ["restored-photos/grigory-mikhailichenko-portrait-seated.jpg"],
+        "M:P-0008": ["restored-photos/pyotr-budenovka-portrait-cleaned.jpg", "photos/04-budenovka-20.jpg"],
+        "M:P-0009": ["restored-photos/natalya-bovda-portrait.jpg"],
+        "M:P-0010": ["restored-photos/leonid-mikhailichenko-portrait.jpg", "photos/19-family-photo-1970s.jpg"],
+        "M:P-0011": ["restored-photos/sergey-kholod-portrait.jpg"],
+        "M:P-0012": ["restored-photos/nadezhda-kholod-portrait-cleaned.jpg"],
+        "M:P-0017": ["restored-photos/melanya-kobylyatskaya-portrait-full.jpg"],
+        "M:P-0018": ["restored-photos/fyodor-portrait.jpg"],
+    }
     cit_media = {}  # (prefix, aid) -> [obj_handle]
     for m in media_objs:
         fn = m["filename"]
@@ -375,6 +397,10 @@ def build_exports():
             cit_media.setdefault(("M", "A-0040"), []).append(m["handle"])
         elif "KV7695467" in fn:
             cit_media.setdefault(("T", "A-0016"), []).append(m["handle"])
+        elif fld == "photos" and ("redarmy-book" in fn or "spravka-volkova" in fn or "album-volkova" in fn):
+            cit_media.setdefault(("M", "A-0006"), []).append(m["handle"])
+        elif fld == "photos" and ("album-nikolay" in fn or "tribunal" in fn):
+            cit_media.setdefault(("M", "A-0001"), []).append(m["handle"])
 
     events_list = []
     citations_list = []
@@ -530,6 +556,7 @@ def build_exports():
             "notes": p_notes,
             "tags": p_tags,
             "cits": cits,
+            "media": [media_by_rel[p] for p in person_portraits.get(key, []) if p in media_by_rel],
             "personrefs": [],
             "layer": layer,
         })
@@ -668,6 +695,8 @@ def build_exports():
             for nh in pref["notes"]:
                 xml_lines.append(f'        <noteref hlink="{nh}"/>')
             xml_lines.append("      </personref>")
+        for mh in gp["media"]:
+            xml_lines.append(f'      <objref hlink="{mh}"/>')
         for nh in gp["notes"]:
             xml_lines.append(f'      <noteref hlink="{nh}"/>')
         for ch in gp["cits"]:
@@ -766,7 +795,9 @@ def build_exports():
             assert hl in all_handles, f"Dangling hlink {hl}"
     ns = {"g": GRAMPS_NS}
     person_objrefs = root.findall(".//g:person/g:objref", ns)
-    assert len(person_objrefs) == 0, f"Found {len(person_objrefs)} objref directly on <person>!"
+    obj_by_h = {o.attrib["handle"]: o.find("g:file", ns).attrib["mime"] for o in root.findall(".//g:object", ns)}
+    for oref in person_objrefs:
+        assert obj_by_h[oref.attrib["hlink"]].startswith("image/"), "Non-image objref on <person>!"
     assert "Бовда Никифор (младший)" not in xml_content, "P-0053 leaked!"
     assert "Mikhailichenko" not in xml_content, "Old spelling Mikhailichenko found!"
 
@@ -864,7 +895,7 @@ def build_exports():
         f"GRAMPS_XML_V2: people={len(gramps_people)} families={len(gramps_families)} "
         f"events={len(events_list)} sources={len(sources_list)} citations={len(citations_list)} "
         f"places={len(places_map)} (gps={gps_count}) notes={len(notes_list)} "
-        f"dna_matches={len(dna_matches_spec)} media={len(media_objs)} person_objrefs=0"
+        f"dna_matches={len(dna_matches_spec)} media={len(media_objs)} person_portraits={len(person_objrefs)}"
     )
     print(f"MYHERITAGE_GED: people={len(ged_keys)} families={len(ged_fams_spec)} size_bytes={os.path.getsize(ged_path)}")
     print(f"GRAMPS_SIZE_BYTES={os.path.getsize(gramps_path)} XML_SIZE_BYTES={os.path.getsize(xml_path)}")

@@ -468,6 +468,8 @@
       <eventref hlink="_ev_000003" role="Primary"/>
       <childof hlink="_fam_000003"/>
       <parentin hlink="_fam_000002"/>
+      <objref hlink="_obj_000130"/>
+      <objref hlink="_obj_000125"/>
       <noteref hlink="_note_000005"/>
       <tagref hlink="_tag_000001"/>
     </person>
@@ -481,6 +483,7 @@
       <eventref hlink="_ev_000005" role="Primary"/>
       <childof hlink="_fam_000005"/>
       <parentin hlink="_fam_000002"/>
+      <objref hlink="_obj_000133"/>
       <noteref hlink="_note_000006"/>
       <tagref hlink="_tag_000001"/>
     </person>
@@ -495,6 +498,8 @@
       <eventref hlink="_ev_000008" role="Primary"/>
       <childof hlink="_fam_000004"/>
       <parentin hlink="_fam_000003"/>
+      <objref hlink="_obj_000134"/>
+      <objref hlink="_obj_000109"/>
       <noteref hlink="_note_000007"/>
       <citationref hlink="_cit_000001"/>
       <citationref hlink="_cit_000002"/>
@@ -522,6 +527,7 @@
       </name>
       <eventref hlink="_ev_000010" role="Primary"/>
       <parentin hlink="_fam_000004"/>
+      <objref hlink="_obj_000129"/>
       <noteref hlink="_note_000009"/>
       <citationref hlink="_cit_000004"/>
       <citationref hlink="_cit_000005"/>
@@ -536,6 +542,7 @@
         <surname>Кобыляцкая</surname>
       </name>
       <parentin hlink="_fam_000004"/>
+      <objref hlink="_obj_000131"/>
       <noteref hlink="_note_000010"/>
       <tagref hlink="_tag_000001"/>
     </person>
@@ -548,6 +555,7 @@
       <eventref hlink="_ev_000011" role="Primary"/>
       <eventref hlink="_ev_000012" role="Primary"/>
       <childof hlink="_fam_000004"/>
+      <objref hlink="_obj_000111"/>
       <noteref hlink="_note_000011"/>
       <citationref hlink="_cit_000008"/>
       <tagref hlink="_tag_000001"/>
@@ -562,6 +570,8 @@
       <eventref hlink="_ev_000014" role="Primary"/>
       <eventref hlink="_ev_000015" role="Primary"/>
       <childof hlink="_fam_000004"/>
+      <objref hlink="_obj_000135"/>
+      <objref hlink="_obj_000110"/>
       <noteref hlink="_note_000012"/>
       <citationref hlink="_cit_000009"/>
       <citationref hlink="_cit_000010"/>
@@ -577,6 +587,7 @@
       <eventref hlink="_ev_000016" role="Primary"/>
       <eventref hlink="_ev_000017" role="Primary"/>
       <childof hlink="_fam_000004"/>
+      <objref hlink="_obj_000128"/>
       <noteref hlink="_note_000013"/>
       <citationref hlink="_cit_000011"/>
       <citationref hlink="_cit_000012"/>
@@ -593,6 +604,8 @@
       <eventref hlink="_ev_000019" role="Primary"/>
       <childof hlink="_fam_000006"/>
       <parentin hlink="_fam_000005"/>
+      <objref hlink="_obj_000127"/>
+      <objref hlink="_obj_000119"/>
       <noteref hlink="_note_000014"/>
       <citationref hlink="_cit_000013"/>
       <citationref hlink="_cit_000014"/>
@@ -623,6 +636,7 @@
       <eventref hlink="_ev_000021" role="Primary"/>
       <childof hlink="_fam_000012"/>
       <parentin hlink="_fam_000011"/>
+      <objref hlink="_obj_000136"/>
       <noteref hlink="_note_000016"/>
       <tagref hlink="_tag_000001"/>
     </person>
@@ -634,13 +648,15 @@
       </name>
       <eventref hlink="_ev_000022" role="Primary"/>
       <parentin hlink="_fam_000012"/>
+      <objref hlink="_obj_000132"/>
       <noteref hlink="_note_000017"/>
       <tagref hlink="_tag_000001"/>
     </person>
     <person handle="_ind_000015" change="0" id="I0015">
       <gender>F</gender>
       <name type="Birth Name">
-        <first>Холод</first>
+        <first>Наталья Сергеевна</first>
+        <surname>Холод</surname>
       </name>
       <eventref hlink="_ev_000023" role="Primary"/>
       <parentin hlink="_fam_000011"/>
@@ -830,7 +846,8 @@
     <person handle="_ind_000028" change="0" id="I0028">
       <gender>F</gender>
       <name type="Birth Name">
-        <first>Бовда</first>
+        <first>Екатерина Никифоровна</first>
+        <surname>Бовда</surname>
       </name>
       <eventref hlink="_ev_000041" role="Primary"/>
       <parentin hlink="_fam_000013"/>
@@ -854,7 +871,8 @@
     <person handle="_ind_000030" change="0" id="I0030">
       <gender>F</gender>
       <name type="Birth Name">
-        <first>Бовда</first>
+        <first>Татьяна Антоновна</first>
+        <surname>Бовда</surname>
       </name>
       <eventref hlink="_ev_000044" role="Primary"/>
       <childof hlink="_fam_000014"/>
@@ -891,7 +909,8 @@
     <person handle="_ind_000033" change="0" id="I0033">
       <gender>F</gender>
       <name type="Birth Name">
-        <first>Бовда</first>
+        <first>Василиса Савельева</first>
+        <surname>Бовда</surname>
       </name>
       <eventref hlink="_ev_000047" role="Primary"/>
       <eventref hlink="_ev_000048" role="Primary"/>
@@ -903,7 +922,8 @@
     <person handle="_ind_000034" change="0" id="I0034">
       <gender>F</gender>
       <name type="Birth Name">
-        <first>Бовда</first>
+        <first>Матрона Емельянова</first>
+        <surname>Бовда</surname>
       </name>
       <eventref hlink="_ev_000049" role="Primary"/>
       <parentin hlink="_fam_000015"/>
@@ -926,7 +946,8 @@
     <person handle="_ind_000036" change="0" id="I0036">
       <gender>M</gender>
       <name type="Birth Name">
-        <first>Бовда</first>
+        <first>Василий Никифорович</first>
+        <surname>Бовда</surname>
       </name>
       <eventref hlink="_ev_000051" role="Primary"/>
       <childof hlink="_fam_000016"/>
@@ -962,7 +983,8 @@
     <person handle="_ind_000039" change="0" id="I0039">
       <gender>F</gender>
       <name type="Birth Name">
-        <first>Бовдина</first>
+        <first>Елена Антоновна</first>
+        <surname>Бовдина</surname>
       </name>
       <eventref hlink="_ev_000054" role="Primary"/>
       <childof hlink="_fam_000014"/>
@@ -973,7 +995,8 @@
     <person handle="_ind_000040" change="0" id="I0040">
       <gender>F</gender>
       <name type="Birth Name">
-        <first>Бовда/Бобда</first>
+        <first>Бовда/Бобда Мелания</first>
+        <surname>Никифоровна</surname>
       </name>
       <eventref hlink="_ev_000055" role="Primary"/>
       <childof hlink="_fam_000016"/>
@@ -1242,6 +1265,10 @@
       <page>M:A-0001</page>
       <confidence>2</confidence>
       <sourceref hlink="_src_000001"/>
+      <objref hlink="_obj_000107"/>
+      <objref hlink="_obj_000121"/>
+      <objref hlink="_obj_000122"/>
+      <objref hlink="_obj_000123"/>
     </citation>
     <citation handle="_cit_000002" change="0" id="C0002">
       <page>M:A-0015</page>
@@ -1257,6 +1284,10 @@
       <page>M:A-0001</page>
       <confidence>2</confidence>
       <sourceref hlink="_src_000001"/>
+      <objref hlink="_obj_000107"/>
+      <objref hlink="_obj_000121"/>
+      <objref hlink="_obj_000122"/>
+      <objref hlink="_obj_000123"/>
     </citation>
     <citation handle="_cit_000005" change="0" id="C0005">
       <page>M:A-0002</page>
@@ -1292,6 +1323,13 @@
       <page>M:A-0006</page>
       <confidence>2</confidence>
       <sourceref hlink="_src_000006"/>
+      <objref hlink="_obj_000113"/>
+      <objref hlink="_obj_000114"/>
+      <objref hlink="_obj_000115"/>
+      <objref hlink="_obj_000116"/>
+      <objref hlink="_obj_000117"/>
+      <objref hlink="_obj_000118"/>
+      <objref hlink="_obj_000120"/>
     </citation>
     <citation handle="_cit_000012" change="0" id="C0012">
       <page>M:A-0029</page>
@@ -2281,6 +2319,96 @@
     </object>
     <object handle="_obj_000106" change="0" id="O0106">
       <file src="FS-M-007/GEDmatch_upload_form_vadim_beta_2124.pdf" mime="application/pdf" checksum="ae2d13a6d9e3d4e9266fb3de844727ca" description="GEDmatch_upload_form_vadim_beta_2124.pdf"/>
+    </object>
+    <object handle="_obj_000107" change="0" id="O0107">
+      <file src="photos/01-tribunal-krasnoyarsk-1941.jpg" mime="image/jpeg" checksum="9e87532e5a896ed08134459cd6b9249a" description="01-tribunal-krasnoyarsk-1941.jpg"/>
+    </object>
+    <object handle="_obj_000108" change="0" id="O0108">
+      <file src="photos/02-couple-colorized.jpg" mime="image/jpeg" checksum="fc7852c8178f740174146eae6feac337" description="02-couple-colorized.jpg"/>
+    </object>
+    <object handle="_obj_000109" change="0" id="O0109">
+      <file src="photos/03-officer-young.jpg" mime="image/jpeg" checksum="714db7e2cbbe2acfe81067c3e52ed13e" description="03-officer-young.jpg"/>
+    </object>
+    <object handle="_obj_000110" change="0" id="O0110">
+      <file src="photos/04-budenovka-20.jpg" mime="image/jpeg" checksum="7bd3f07b04dd67757b854fdcb5718a10" description="04-budenovka-20.jpg"/>
+    </object>
+    <object handle="_obj_000111" change="0" id="O0111">
+      <file src="photos/05-gravestone-timofey.jpg" mime="image/jpeg" checksum="902a2e700161520acecd6d6fde486c73" description="05-gravestone-timofey.jpg"/>
+    </object>
+    <object handle="_obj_000112" change="0" id="O0112">
+      <file src="photos/06-man-portrait.jpg" mime="image/jpeg" checksum="2b46d76d34f41542d859394d25bd22e0" description="06-man-portrait.jpg"/>
+    </object>
+    <object handle="_obj_000113" change="0" id="O0113">
+      <file src="photos/07-redarmy-book-volkova-p10-11.jpg" mime="image/jpeg" checksum="1a53e85bff459bd8949cd6f4b6720d72" description="07-redarmy-book-volkova-p10-11.jpg"/>
+    </object>
+    <object handle="_obj_000114" change="0" id="O0114">
+      <file src="photos/08-redarmy-book-volkova-p4-5.jpg" mime="image/jpeg" checksum="012f7cd789f450460aa480ea2534b021" description="08-redarmy-book-volkova-p4-5.jpg"/>
+    </object>
+    <object handle="_obj_000115" change="0" id="O0115">
+      <file src="photos/09-spravka-volkova-1945.jpg" mime="image/jpeg" checksum="b5f2f51faeba09275e7cd4f88ea9e48a" description="09-spravka-volkova-1945.jpg"/>
+    </object>
+    <object handle="_obj_000116" change="0" id="O0116">
+      <file src="photos/10-redarmy-book-volkova-p3-12.jpg" mime="image/jpeg" checksum="72d6786e81f8962b46147d0118dbdf10" description="10-redarmy-book-volkova-p3-12.jpg"/>
+    </object>
+    <object handle="_obj_000117" change="0" id="O0117">
+      <file src="photos/11-redarmy-book-volkova-p6-7.jpg" mime="image/jpeg" checksum="6fd92bde1ffc98b93cc25fc92a41e6f2" description="11-redarmy-book-volkova-p6-7.jpg"/>
+    </object>
+    <object handle="_obj_000118" change="0" id="O0118">
+      <file src="photos/12-redarmy-book-volkova-p8-9.jpg" mime="image/jpeg" checksum="05ad122857fa4fefed00200c7580727f" description="12-redarmy-book-volkova-p8-9.jpg"/>
+    </object>
+    <object handle="_obj_000119" change="0" id="O0119">
+      <file src="photos/13-elena-uniform.jpg" mime="image/jpeg" checksum="26afaa8b0ef0b5797ed00ce395dd2e4f" description="13-elena-uniform.jpg"/>
+    </object>
+    <object handle="_obj_000120" change="0" id="O0120">
+      <file src="photos/14-album-volkova-pamyat-naroda.pdf" mime="application/pdf" checksum="aaeab3acdad7a340dad037734abd329a" description="14-album-volkova-pamyat-naroda.pdf"/>
+    </object>
+    <object handle="_obj_000121" change="0" id="O0121">
+      <file src="photos/15-album-nikolay-1915-pamyat-naroda.pdf" mime="application/pdf" checksum="33d4c72b2e2b742b1a277d826fd8ff4e" description="15-album-nikolay-1915-pamyat-naroda.pdf"/>
+    </object>
+    <object handle="_obj_000122" change="0" id="O0122">
+      <file src="photos/16-album-nikolay-200zsp-pamyat-naroda.pdf" mime="application/pdf" checksum="c3269a0795a2c1bbdc227b60af5fe4ba" description="16-album-nikolay-200zsp-pamyat-naroda.pdf"/>
+    </object>
+    <object handle="_obj_000123" change="0" id="O0123">
+      <file src="photos/17-album-nikolay-1909-pamyat-naroda.pdf" mime="application/pdf" checksum="ef3dc62374f0943eb7fb8c0e47fda843" description="17-album-nikolay-1909-pamyat-naroda.pdf"/>
+    </object>
+    <object handle="_obj_000124" change="0" id="O0124">
+      <file src="photos/18-ojkonimy-kurshchiny-1719-1999.pdf" mime="application/pdf" checksum="f5223d26cf4fc3d674275f4d4a4acfb5" description="18-ojkonimy-kurshchiny-1719-1999.pdf"/>
+    </object>
+    <object handle="_obj_000125" change="0" id="O0125">
+      <file src="photos/19-family-photo-1970s.jpg" mime="image/jpeg" checksum="73f3f355498faf00571c9c596493896e" description="19-family-photo-1970s.jpg"/>
+    </object>
+    <object handle="_obj_000126" change="0" id="O0126">
+      <file src="photos/39-kovalenko-smart-match-2026-11-13.png" mime="image/png" checksum="22ad26067fff3735f2f5a918020c3ed0" description="39-kovalenko-smart-match-2026-11-13.png"/>
+    </object>
+    <object handle="_obj_000127" change="0" id="O0127">
+      <file src="restored-photos/elena-volkova-portrait-cleaned.jpg" mime="image/jpeg" checksum="d09b5147a28bef9d705450be48962435" description="elena-volkova-portrait-cleaned.jpg"/>
+    </object>
+    <object handle="_obj_000128" change="0" id="O0128">
+      <file src="restored-photos/fyodor-portrait.jpg" mime="image/jpeg" checksum="3c79996dfe0832cccb73be544bf2ca91" description="fyodor-portrait.jpg"/>
+    </object>
+    <object handle="_obj_000129" change="0" id="O0129">
+      <file src="restored-photos/grigory-mikhailichenko-portrait-seated.jpg" mime="image/jpeg" checksum="e0f15c4ac56c47eccca955651d3b40a2" description="grigory-mikhailichenko-portrait-seated.jpg"/>
+    </object>
+    <object handle="_obj_000130" change="0" id="O0130">
+      <file src="restored-photos/leonid-mikhailichenko-portrait.jpg" mime="image/jpeg" checksum="1d1206dd1f16d699ccaf7892e8a25e1e" description="leonid-mikhailichenko-portrait.jpg"/>
+    </object>
+    <object handle="_obj_000131" change="0" id="O0131">
+      <file src="restored-photos/melanya-kobylyatskaya-portrait-full.jpg" mime="image/jpeg" checksum="f749d8c1efef07af3941f980ef7b1b45" description="melanya-kobylyatskaya-portrait-full.jpg"/>
+    </object>
+    <object handle="_obj_000132" change="0" id="O0132">
+      <file src="restored-photos/nadezhda-kholod-portrait-cleaned.jpg" mime="image/jpeg" checksum="1043a90f49425679fa2cb723d2262bf5" description="nadezhda-kholod-portrait-cleaned.jpg"/>
+    </object>
+    <object handle="_obj_000133" change="0" id="O0133">
+      <file src="restored-photos/natalya-bovda-portrait.jpg" mime="image/jpeg" checksum="8ab5b1727831aceaf9df831fd48c7cf3" description="natalya-bovda-portrait.jpg"/>
+    </object>
+    <object handle="_obj_000134" change="0" id="O0134">
+      <file src="restored-photos/nikolay-officer-portrait.jpg" mime="image/jpeg" checksum="ca14be9969ea386e6b6662ada36a43d9" description="nikolay-officer-portrait.jpg"/>
+    </object>
+    <object handle="_obj_000135" change="0" id="O0135">
+      <file src="restored-photos/pyotr-budenovka-portrait-cleaned.jpg" mime="image/jpeg" checksum="6f75b3a135b1c5d517aeaa2512fe7e38" description="pyotr-budenovka-portrait-cleaned.jpg"/>
+    </object>
+    <object handle="_obj_000136" change="0" id="O0136">
+      <file src="restored-photos/sergey-kholod-portrait.jpg" mime="image/jpeg" checksum="ea704e19c39ff38105d9071b317d994d" description="sergey-kholod-portrait.jpg"/>
     </object>
   </objects>
   <notes>
