@@ -1,0 +1,1649 @@
+{
+  "audit_date": "2026-11-30",
+  "base_url": "https://uaroots.com.ua",
+  "catalog_places": {
+    "Хатнє": {
+      "items": [
+        {
+          "cases": 62,
+          "church_count": 2,
+          "group": "Харківська губернія",
+          "gubernia": "Харківська",
+          "hist_names": [
+            "Хатня",
+            "Хатнє"
+          ],
+          "lat": "50.119722",
+          "lon": "37.5675",
+          "modern_oblast": "Харківська",
+          "modern_rayon": "Великобурлуцький",
+          "name": "Хатнє",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kharkivska/khatnie-13761",
+          "polk": "",
+          "povit": "Вовчанський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Великобурлуцька",
+          "wiki_summary": "",
+          "wiki_title": "",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Хатнє"
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 1
+    },
+    "Хатнее": {
+      "items": [
+        {
+          "cases": 62,
+          "church_count": 2,
+          "group": "Харківська губернія",
+          "gubernia": "Харківська",
+          "hist_names": [
+            "Хатня",
+            "Хатнє"
+          ],
+          "lat": "50.119722",
+          "lon": "37.5675",
+          "modern_oblast": "Харківська",
+          "modern_rayon": "Великобурлуцький",
+          "name": "Хатнє",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kharkivska/khatnie-13761",
+          "polk": "",
+          "povit": "Вовчанський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Великобурлуцька",
+          "wiki_summary": "",
+          "wiki_title": "",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Хатнє"
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 1
+    },
+    "Ольховатка": {
+      "items": [
+        {
+          "cases": 26,
+          "church_count": 2,
+          "group": "Катеринославська губернія",
+          "gubernia": "Катеринославська",
+          "hist_names": [
+            "Ольховатка"
+          ],
+          "lat": "48.24555556",
+          "lon": "38.40472222",
+          "modern_oblast": "Донецька",
+          "modern_rayon": "",
+          "name": "Ольховатка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/donetska/olkhovatka-9270",
+          "polk": "",
+          "povit": "Слов'яносербський",
+          "sotnya": "",
+          "type": "смт",
+          "volost": "",
+          "wiki_summary": "Ольхова́тка — селище Вуглегірської міської громади Горлівського району Донецької області, Україна. Розташоване за 68 км від Донецька. Населення становить 3129 осіб.",
+          "wiki_title": "Ольховатка",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Ольховатка"
+        },
+        {
+          "cases": 2,
+          "church_count": 1,
+          "group": "Полтавська губернія",
+          "gubernia": "Полтавська",
+          "hist_names": [
+            "Ольховатка"
+          ],
+          "lat": "",
+          "lon": "",
+          "modern_oblast": "Полтавська",
+          "modern_rayon": "Чутівський",
+          "name": "Ольховатка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/poltavska/olkhovatka-10773",
+          "polk": "",
+          "povit": "Костянтиноградський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Білухівська",
+          "wiki_summary": "",
+          "wiki_title": "",
+          "wiki_url": ""
+        },
+        {
+          "cases": 4,
+          "church_count": 1,
+          "group": "Подільська губернія",
+          "gubernia": "Подільська",
+          "hist_names": [
+            "Ольховата"
+          ],
+          "lat": "",
+          "lon": "",
+          "modern_oblast": "Кіровоградська",
+          "modern_rayon": "",
+          "name": "Ольховата",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kirovohradska/olkhovata-20143",
+          "polk": "",
+          "povit": "Балтський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Троянівська",
+          "wiki_summary": "",
+          "wiki_title": "",
+          "wiki_url": ""
+        },
+        {
+          "cases": 63,
+          "church_count": 3,
+          "group": "Харківська губернія",
+          "gubernia": "Харківська",
+          "hist_names": [
+            "Вільховий Ріг",
+            "Вільхуватка"
+          ],
+          "lat": "49.42165",
+          "lon": "36.939468",
+          "modern_oblast": "Харківська",
+          "modern_rayon": "Ізюмський",
+          "name": "Вільхуватка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kharkivska/vilkhuvatka-11537",
+          "polk": "",
+          "povit": "Ізюмський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "",
+          "wiki_summary": "Вільхува́тка — село в Україні, у Балаклійському районі Харківської області. Населення становить 296 осіб. Орган місцевого самоврядування — Морозівська сільська рада.",
+          "wiki_title": "Вільхуватка (Ізюмський район)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Вільхуватка_(Ізюмський_район)"
+        },
+        {
+          "cases": 42,
+          "church_count": 3,
+          "group": "Подільська губернія",
+          "gubernia": "Подільська",
+          "hist_names": [
+            "Вільхове",
+            "Вільхувата",
+            "Ольхувата"
+          ],
+          "lat": "48.44972222",
+          "lon": "30.17361111",
+          "modern_oblast": "Кіровоградська",
+          "modern_rayon": "Ульяновський",
+          "name": "Вільхове",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kirovohradska/vilkhove-19398",
+          "polk": "",
+          "povit": "Балтський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Троянівська",
+          "wiki_summary": "Вільхове — село в Благовіщенській громаді Голованівського району Кіровоградської області України. Населення становить 1320 осіб.",
+          "wiki_title": "Вільхове (Голованівський район)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Вільхове_(Голованівський_район)"
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 5
+    },
+    "Вільхуватка": {
+      "items": [
+        {
+          "cases": 67,
+          "church_count": 1,
+          "group": "Полтавська губернія",
+          "gubernia": "Полтавська",
+          "hist_names": [
+            "Вільхуватка",
+            "Карлівка"
+          ],
+          "lat": "49.77",
+          "lon": "35.939722",
+          "modern_oblast": "Харківська",
+          "modern_rayon": "Нововодолазький",
+          "name": "Вільхуватка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kharkivska/vilkhuvatka-14338",
+          "polk": "",
+          "povit": "Валківський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Староводолазька",
+          "wiki_summary": "",
+          "wiki_title": "Вільхуватка (Харківський район)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Вільхуватка_(Харківський_район)"
+        },
+        {
+          "cases": 63,
+          "church_count": 2,
+          "group": "Харківська губернія",
+          "gubernia": "Харківська",
+          "hist_names": [
+            "Вільхуватка"
+          ],
+          "lat": "50.185158",
+          "lon": "37.518119",
+          "modern_oblast": "Харківська",
+          "modern_rayon": "Куп'янський",
+          "name": "Вільхуватка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kharkivska/vilkhuvatka-11540",
+          "polk": "",
+          "povit": "Вовчанський",
+          "sotnya": "",
+          "type": "слоб.",
+          "volost": "Вільхуватська",
+          "wiki_summary": "Вільхува́тка — село в Україні, центр Вільхуватської сільської громади Куп'янського району Харківської області. Населення становить 1294 осіб. До 2020 орган місцевого самоврядування — Вільхуватська сільська рада.",
+          "wiki_title": "Вільхуватка (Куп'янський район)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Вільхуватка_(Куп'янський_район)"
+        },
+        {
+          "cases": 63,
+          "church_count": 3,
+          "group": "Харківська губернія",
+          "gubernia": "Харківська",
+          "hist_names": [
+            "Вільховий Ріг",
+            "Вільхуватка"
+          ],
+          "lat": "49.42165",
+          "lon": "36.939468",
+          "modern_oblast": "Харківська",
+          "modern_rayon": "Ізюмський",
+          "name": "Вільхуватка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kharkivska/vilkhuvatka-11537",
+          "polk": "",
+          "povit": "Ізюмський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "",
+          "wiki_summary": "Вільхува́тка — село в Україні, у Балаклійському районі Харківської області. Населення становить 296 осіб. Орган місцевого самоврядування — Морозівська сільська рада.",
+          "wiki_title": "Вільхуватка (Ізюмський район)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Вільхуватка_(Ізюмський_район)"
+        },
+        {
+          "cases": 2,
+          "church_count": 1,
+          "group": "Полтавська губернія",
+          "gubernia": "Полтавська",
+          "hist_names": [
+            "Хандаліївка"
+          ],
+          "lat": "48.946111111",
+          "lon": "34.191666666",
+          "modern_oblast": "Полтавська",
+          "modern_rayon": "Кобеляцький",
+          "name": "Вільховатка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/poltavska/vilkhovatka-29852",
+          "polk": "",
+          "povit": "Кобеляцький",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "",
+          "wiki_summary": "",
+          "wiki_title": "Вільховатка",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Вільховатка"
+        },
+        {
+          "cases": 65,
+          "church_count": 1,
+          "group": "Харківська губернія",
+          "gubernia": "Харківська",
+          "hist_names": [
+            "Вільховатка"
+          ],
+          "lat": "",
+          "lon": "",
+          "modern_oblast": "Харківська",
+          "modern_rayon": "Чугуївський",
+          "name": "Вільховатка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kharkivska/vilkhovatka-14336",
+          "polk": "",
+          "povit": "Вовчанський",
+          "sotnya": "",
+          "type": "слоб.",
+          "volost": "Вільхуватська",
+          "wiki_summary": "",
+          "wiki_title": "",
+          "wiki_url": ""
+        },
+        {
+          "cases": 0,
+          "church_count": 0,
+          "group": "Харківська губернія",
+          "gubernia": "Харківська",
+          "hist_names": [
+            "Вільхіватка"
+          ],
+          "lat": "",
+          "lon": "",
+          "modern_oblast": "Харківська",
+          "modern_rayon": "Харківський",
+          "name": "Вільхіватка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kharkivska/vilkhivatka-14333",
+          "polk": "",
+          "povit": "Харківський",
+          "sotnya": "",
+          "type": "х.",
+          "volost": "",
+          "wiki_summary": "",
+          "wiki_title": "",
+          "wiki_url": ""
+        },
+        {
+          "cases": 42,
+          "church_count": 3,
+          "group": "Подільська губернія",
+          "gubernia": "Подільська",
+          "hist_names": [
+            "Вільхове",
+            "Вільхувата",
+            "Ольхувата"
+          ],
+          "lat": "48.44972222",
+          "lon": "30.17361111",
+          "modern_oblast": "Кіровоградська",
+          "modern_rayon": "Ульяновський",
+          "name": "Вільхове",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kirovohradska/vilkhove-19398",
+          "polk": "",
+          "povit": "Балтський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Троянівська",
+          "wiki_summary": "Вільхове — село в Благовіщенській громаді Голованівського району Кіровоградської області України. Населення становить 1320 осіб.",
+          "wiki_title": "Вільхове (Голованівський район)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Вільхове_(Голованівський_район)"
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 7
+    },
+    "Великий Бурлук": {
+      "items": [
+        {
+          "cases": 63,
+          "church_count": 4,
+          "group": "Харківська губернія",
+          "gubernia": "Харківська",
+          "hist_names": [
+            "Великий Бурлук"
+          ],
+          "lat": "50.059704",
+          "lon": "37.385505",
+          "modern_oblast": "Харківська",
+          "modern_rayon": "Великобурлуцький",
+          "name": "Великий Бурлук",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kharkivska/velykyi-burluk-11452",
+          "polk": "",
+          "povit": "Вовчанський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Великобурлуцька",
+          "wiki_summary": "Вели́кий Бурлу́к — селище міського типу в Україні. До 2020 адміністративний центр Великобурлуцького району на Харківщині. Засноване 1656 року як село Шевелівка, перейменоване на селище Великий Бурлук та перетворене на селище міського типу 1963 року.",
+          "wiki_title": "Великий Бурлук (селище)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Великий_Бурлук_(селище)"
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 1
+    },
+    "Зліїв": {
+      "items": [
+        {
+          "cases": 81,
+          "church_count": 1,
+          "group": "Волинська губернія",
+          "gubernia": "Волинська",
+          "hist_names": [
+            "Зміїв"
+          ],
+          "lat": "",
+          "lon": "",
+          "modern_oblast": "Житомирська",
+          "modern_rayon": "Коростенський",
+          "name": "Зміїв",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/zhytomyrska/zmiiv-23889",
+          "polk": "",
+          "povit": "Овруцький",
+          "sotnya": "",
+          "type": "х.",
+          "volost": "",
+          "wiki_summary": "",
+          "wiki_title": "",
+          "wiki_url": ""
+        },
+        {
+          "cases": 130,
+          "church_count": 17,
+          "group": "Харківська губернія",
+          "gubernia": "Харківська",
+          "hist_names": [
+            "Зміїв",
+            "Піски"
+          ],
+          "lat": "49.687778",
+          "lon": "36.355833",
+          "modern_oblast": "Харківська",
+          "modern_rayon": "Зміївський",
+          "name": "Зміїв",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/kharkivska/zmiiv-12041",
+          "polk": "",
+          "povit": "Зміївський",
+          "sotnya": "",
+          "type": "м.",
+          "volost": "",
+          "wiki_summary": "Шаблон:Шпаківка — Коробочкине Зміїв — пасажирська станція Ізюмського напрямку. Вузлова станція. Розташована між платформами Левківка, Зідьки та 27 км. Станція розташована у місті Зміїв Зміївського району. На станції зупиняться усі приміські потяги Ізюмського напрямку та деякі пасажирські. Станція належить до Харківської дирекції Південної залізниці.",
+          "wiki_title": "Зміїв",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Зміїв"
+        },
+        {
+          "cases": 8,
+          "church_count": 1,
+          "group": "Чернігівська губернія",
+          "gubernia": "Чернігівська",
+          "hist_names": [
+            "Старий Зліїв"
+          ],
+          "lat": "51.720242",
+          "lon": "30.847131",
+          "modern_oblast": "Чернігівська",
+          "modern_rayon": "Ріпкинський",
+          "name": "Малий Зліїв",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/chernihivska/malyi-zliiv-2794",
+          "polk": "",
+          "povit": "Городнянський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "",
+          "wiki_summary": "Ма́лий Зліїв — село в Україні, у Любецькій селищній територіальній громаді Чернігівського району Чернігівської області. Населення становить 134 осіб. До 2020 орган місцевого самоврядування — Великозліївська сільська рада.",
+          "wiki_title": "Малий Зліїв",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Малий_Зліїв"
+        },
+        {
+          "cases": 15,
+          "church_count": 1,
+          "group": "Чернігівська губернія",
+          "gubernia": "Чернігівська",
+          "hist_names": [
+            "Зліїв",
+            "Новий Зліїв"
+          ],
+          "lat": "51.713889",
+          "lon": "30.863056",
+          "modern_oblast": "Чернігівська",
+          "modern_rayon": "Ріпкинський",
+          "name": "Великий Зліїв",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/chernihivska/velykyi-zliiv-572",
+          "polk": "Чернігівський",
+          "povit": "Городнянський",
+          "sotnya": "Любецька",
+          "type": "с.",
+          "volost": "",
+          "wiki_summary": "Вели́кий Зліїв — село в Україні, у Любецькій селищній громаді Чернігівського району Чернігівської області. Населення становить 293 осіб. До 2020 орган місцевого самоврядування — Великозліївська сільська рада. Великозліївській сільській раді були підпорядковані села: Вороб'їв, Малий Зліїв, Петрики, Пушкіне, Чисті Лужі.",
+          "wiki_title": "Великий Зліїв",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Великий_Зліїв"
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 4
+    },
+    "Малий Зліїв": {
+      "items": [
+        {
+          "cases": 8,
+          "church_count": 1,
+          "group": "Чернігівська губернія",
+          "gubernia": "Чернігівська",
+          "hist_names": [
+            "Старий Зліїв"
+          ],
+          "lat": "51.720242",
+          "lon": "30.847131",
+          "modern_oblast": "Чернігівська",
+          "modern_rayon": "Ріпкинський",
+          "name": "Малий Зліїв",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/chernihivska/malyi-zliiv-2794",
+          "polk": "",
+          "povit": "Городнянський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "",
+          "wiki_summary": "Ма́лий Зліїв — село в Україні, у Любецькій селищній територіальній громаді Чернігівського району Чернігівської області. Населення становить 134 осіб. До 2020 орган місцевого самоврядування — Великозліївська сільська рада.",
+          "wiki_title": "Малий Зліїв",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Малий_Зліїв"
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 1
+    },
+    "Великий Зліїв": {
+      "items": [
+        {
+          "cases": 15,
+          "church_count": 1,
+          "group": "Чернігівська губернія",
+          "gubernia": "Чернігівська",
+          "hist_names": [
+            "Зліїв",
+            "Новий Зліїв"
+          ],
+          "lat": "51.713889",
+          "lon": "30.863056",
+          "modern_oblast": "Чернігівська",
+          "modern_rayon": "Ріпкинський",
+          "name": "Великий Зліїв",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/chernihivska/velykyi-zliiv-572",
+          "polk": "Чернігівський",
+          "povit": "Городнянський",
+          "sotnya": "Любецька",
+          "type": "с.",
+          "volost": "",
+          "wiki_summary": "Вели́кий Зліїв — село в Україні, у Любецькій селищній громаді Чернігівського району Чернігівської області. Населення становить 293 осіб. До 2020 орган місцевого самоврядування — Великозліївська сільська рада. Великозліївській сільській раді були підпорядковані села: Вороб'їв, Малий Зліїв, Петрики, Пушкіне, Чисті Лужі.",
+          "wiki_title": "Великий Зліїв",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Великий_Зліїв"
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 1
+    },
+    "Новий Зліїв": {
+      "items": [
+        {
+          "cases": 15,
+          "church_count": 1,
+          "group": "Чернігівська губернія",
+          "gubernia": "Чернігівська",
+          "hist_names": [
+            "Зліїв",
+            "Новий Зліїв"
+          ],
+          "lat": "51.713889",
+          "lon": "30.863056",
+          "modern_oblast": "Чернігівська",
+          "modern_rayon": "Ріпкинський",
+          "name": "Великий Зліїв",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/chernihivska/velykyi-zliiv-572",
+          "polk": "Чернігівський",
+          "povit": "Городнянський",
+          "sotnya": "Любецька",
+          "type": "с.",
+          "volost": "",
+          "wiki_summary": "Вели́кий Зліїв — село в Україні, у Любецькій селищній громаді Чернігівського району Чернігівської області. Населення становить 293 осіб. До 2020 орган місцевого самоврядування — Великозліївська сільська рада. Великозліївській сільській раді були підпорядковані села: Вороб'їв, Малий Зліїв, Петрики, Пушкіне, Чисті Лужі.",
+          "wiki_title": "Великий Зліїв",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Великий_Зліїв"
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 1
+    },
+    "Веселеньке": {
+      "items": [],
+      "page": 0,
+      "per": 10,
+      "total": 0
+    },
+    "Вергунка": {
+      "items": [
+        {
+          "cases": 274,
+          "church_count": 16,
+          "group": "Катеринославська губернія",
+          "gubernia": "Катеринославська",
+          "hist_names": [
+            "Вергунка",
+            "Вергунський шанец",
+            "Кам'яний Брід",
+            "Кам'яний Брід, шанець",
+            "Красний Яр",
+            "Красний Яр, шанець",
+            "Луганськ",
+            "Мала Вергунка"
+          ],
+          "lat": "48.571708",
+          "lon": "39.297315",
+          "modern_oblast": "Луганська",
+          "modern_rayon": "Луганський",
+          "name": "Луганськ",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/luhanska/luhansk-10002",
+          "polk": "",
+          "povit": "Слов'яносербський",
+          "sotnya": "",
+          "type": "м.",
+          "volost": "",
+          "wiki_summary": "Луга́нськ — місто на сході України, обласний центр Луганської області, адміністративний центр номінально утворених Луганської міської громади та Луганського району. Найсхідніший обласний центр України. Розташований у середньому Подінців'ї, у місці злиття річок Лугань та Вільхівки. За чисельністю населення Луганськ посідає 11-те місце серед міст України. Разом з прилеглими районами області місто формує 500-тисячну агломерацію.",
+          "wiki_title": "Луганськ",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Луганськ"
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 1
+    },
+    "Андріївка": {
+      "items": [
+        {
+          "cases": 82,
+          "church_count": 3,
+          "group": "Волинська губернія",
+          "gubernia": "Волинська",
+          "hist_names": [
+            "Свинна"
+          ],
+          "lat": "50.10416667",
+          "lon": "27.33861111",
+          "modern_oblast": "Хмельницька",
+          "modern_rayon": "Шепетівський",
+          "name": "Андріївка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/khmelnytska/andriivka-21828",
+          "polk": "",
+          "povit": "Ізяславський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Хролинська",
+          "wiki_summary": "Андрі́ївка — село в Україні, у Полонській міській територіальній громаді Шепетівського району Хмельницької області. Стара назва — Свинна. Населення становить 285 осіб.",
+          "wiki_title": "Андріївка (Шепетівський район)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Андріївка_(Шепетівський_район)"
+        },
+        {
+          "cases": 64,
+          "church_count": 1,
+          "group": "Волинська губернія",
+          "gubernia": "Волинська",
+          "hist_names": [
+            "Андріївка"
+          ],
+          "lat": "51.308899",
+          "lon": "27.69791",
+          "modern_oblast": "Житомирська",
+          "modern_rayon": "Коростенський",
+          "name": "Андріївка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/zhytomyrska/andriivka-23061",
+          "polk": "",
+          "povit": "Овруцький",
+          "sotnya": "",
+          "type": "кол.",
+          "volost": "",
+          "wiki_summary": "Андрі́ївка — село в Україні, в Олевській міській територіальній громаді Коростенського району Житомирської області. До 1939 року — колонія. Кількість населення становить 219 осіб (2001). У 1923—54 роках — адміністративний центр однойменної сільської ради.",
+          "wiki_title": "Андріївка (Коростенський район)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Андріївка_(Коростенський_район)"
+        },
+        {
+          "cases": 105,
+          "church_count": 2,
+          "group": "Волинська губернія",
+          "gubernia": "Волинська",
+          "hist_names": [
+            "Генрихівка"
+          ],
+          "lat": "50.49419",
+          "lon": "28.02784",
+          "modern_oblast": "Житомирська",
+          "modern_rayon": "Черняхівський",
+          "name": "Андріївка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/zhytomyrska/andriivka-23485",
+          "polk": "",
+          "povit": "Новоград-Волинський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Романівська",
+          "wiki_summary": "Андрі́ївка — село в Україні, в Курненській сільській територіальній громаді Житомирського району Житомирської області. У 1925—2017 роках — адміністративний центр колишньої однойменної сільської ради.",
+          "wiki_title": "Андріївка (Курненська сільська громада)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Андріївка_(Курненська_сільська_громада)"
+        },
+        {
+          "cases": 26,
+          "church_count": 1,
+          "group": "Волинська губернія",
+          "gubernia": "Волинська",
+          "hist_names": [
+            "Андріївка"
+          ],
+          "lat": "50.316667",
+          "lon": "28.640556",
+          "modern_oblast": "Житомирська",
+          "modern_rayon": "Житомирський",
+          "name": "Андріївка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/zhytomyrska/andriivka-23060",
+          "polk": "",
+          "povit": "Житомирський",
+          "sotnya": "",
+          "type": "кол.",
+          "volost": "Горошківська",
+          "wiki_summary": "Андрі́ївка — село в Україні, у Черняхівській селищній територіальній громаді Житомирського району Житомирської області. Чисельність населення становить 519 осіб (2001). У 1925—54 роках — адміністративний центр Андріївської німецької національної сільської ради, у 1960—2020 роках — центр Андріївської сільської ради.",
+          "wiki_title": "",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Сонячне_(Житомирський_район)"
+        },
+        {
+          "cases": 6,
+          "church_count": 1,
+          "group": "Катеринославська губернія",
+          "gubernia": "Катеринославська",
+          "hist_names": [
+            "Андріївка"
+          ],
+          "lat": "48.25779",
+          "lon": "33.916851",
+          "modern_oblast": "Дніпропетровська",
+          "modern_rayon": "Криничанський",
+          "name": "Андріївка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/dnipropetrovska/andriivka-4989",
+          "polk": "",
+          "povit": "Верхньодніпровський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Алферівська",
+          "wiki_summary": "Андрі́ївка — село в Україні, у Божедарівській селищній громаді Кам'янського району Дніпропетровської області. Населення — 201 мешканець.",
+          "wiki_title": "Андріївка (Божедарівська селищна громада)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Андріївка_(Божедарівська_селищна_громада)"
+        },
+        {
+          "cases": 14,
+          "church_count": 1,
+          "group": "Катеринославська губернія",
+          "gubernia": "Катеринославська",
+          "hist_names": [
+            "Андріївка"
+          ],
+          "lat": "48.576901",
+          "lon": "34.052671",
+          "modern_oblast": "Дніпропетровська",
+          "modern_rayon": "Верхньодніпровський",
+          "name": "Андріївка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/dnipropetrovska/andriivka-4991",
+          "polk": "",
+          "povit": "Верхньодніпровський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Миколаївська",
+          "wiki_summary": "",
+          "wiki_title": "Андріївка (Верхньодніпровська міська громада)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Андріївка_(Верхньодніпровська_міська_громада)"
+        },
+        {
+          "cases": 3,
+          "church_count": 1,
+          "group": "Катеринославська губернія",
+          "gubernia": "Катеринославська",
+          "hist_names": [
+            "Андріївка"
+          ],
+          "lat": "48.765221",
+          "lon": "35.45219",
+          "modern_oblast": "Дніпропетровська",
+          "modern_rayon": "Новомосковський",
+          "name": "Андріївка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/dnipropetrovska/andriivka-4992",
+          "polk": "",
+          "povit": "Новомосковський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Попасненська",
+          "wiki_summary": "Андрі́ївка — село в Україні, у Губиниській селищній громаді Самарівського району Дніпропетровської області. Населення за переписом 2001 року становило 385 осіб.",
+          "wiki_title": "Андріївка (Самарівський район)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Андріївка_(Самарівський_район)"
+        },
+        {
+          "cases": 5,
+          "church_count": 1,
+          "group": "Катеринославська губернія",
+          "gubernia": "Катеринославська",
+          "hist_names": [
+            "Андріївка"
+          ],
+          "lat": "48.235035",
+          "lon": "35.714424",
+          "modern_oblast": "Дніпропетровська",
+          "modern_rayon": "Синельниківський",
+          "name": "Андріївка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/dnipropetrovska/andriivka-16925",
+          "polk": "",
+          "povit": "Павлоградський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "",
+          "wiki_summary": "Андрі́ївка — село в Україні, у Синельниківському районі Дніпропетровської області. Входить до складу Раївської сільської громади. Населення за переписом 2001 року становить 174 особи. До 2017 року орган місцевого самоврядування — Миролюбівська сільська рада.",
+          "wiki_title": "Андріївка (Раївська сільська громада)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Андріївка_(Раївська_сільська_громада)"
+        },
+        {
+          "cases": 25,
+          "church_count": 1,
+          "group": "Катеринославська губернія",
+          "gubernia": "Катеринославська",
+          "hist_names": [
+            "Андріївка"
+          ],
+          "lat": "47.997799",
+          "lon": "35.168201",
+          "modern_oblast": "Запорізька",
+          "modern_rayon": "Вільнянський",
+          "name": "Андріївка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/zaporizka/andriivka-16924",
+          "polk": "",
+          "povit": "Олександрівський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Андріївська",
+          "wiki_summary": "Андрі́ївка — село в Україні, у Михайлівській сільській громаді Запорізького району Запорізької області. До 2018 року орган місцевого самоврядування — Михайлівська сільська рада. Населення станом на 1 січня 2007 року — 5 осіб.",
+          "wiki_title": "Андріївка (Запорізький район)",
+          "wiki_url": "https://uk.wikipedia.org/wiki/Андріївка_(Запорізький_район)"
+        },
+        {
+          "cases": 9,
+          "church_count": 1,
+          "group": "Катеринославська губернія",
+          "gubernia": "Катеринославська",
+          "hist_names": [
+            "Андріївка"
+          ],
+          "lat": "",
+          "lon": "",
+          "modern_oblast": "Дніпропетровська",
+          "modern_rayon": "Магдалинівський",
+          "name": "Андріївка",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/dnipropetrovska/andriivka-4994",
+          "polk": "",
+          "povit": "Новомосковський",
+          "sotnya": "",
+          "type": "с.",
+          "volost": "Почино-Софіївська",
+          "wiki_summary": "",
+          "wiki_title": "",
+          "wiki_url": ""
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 71
+    },
+    "Уразово": {
+      "items": [
+        {
+          "cases": 11,
+          "church_count": 1,
+          "group": "Харківська губернія",
+          "gubernia": "Харківська",
+          "hist_names": [
+            "Уразове"
+          ],
+          "lat": "",
+          "lon": "",
+          "modern_oblast": "Луганська",
+          "modern_rayon": "Троїцький",
+          "name": "Уразово",
+          "photo_count": 0,
+          "photo_thumb": null,
+          "photo_year": null,
+          "place_url": "/misce/luhanska/urazovo-10241",
+          "polk": "",
+          "povit": "Куп'янський",
+          "sotnya": "",
+          "type": "слоб.",
+          "volost": "",
+          "wiki_summary": "",
+          "wiki_title": "",
+          "wiki_url": ""
+        }
+      ],
+      "page": 0,
+      "per": 10,
+      "total": 1
+    }
+  },
+  "guest_surnames": {
+    "Мазій": {
+      "more": "ще 36 нас. пунктів",
+      "name": "Мазій",
+      "places": [
+        {
+          "l": "згадок",
+          "name": "Телешівка",
+          "url": "/misce/kyivska/teleshivka-25554",
+          "v": "640+",
+          "where": "Білоцерківський р-н, Київська обл.",
+          "years": "1831–1910"
+        },
+        {
+          "l": "згадок",
+          "name": "Ромашки",
+          "url": "/misce/kyivska/romashky-30105",
+          "v": "200+",
+          "where": "Рокитнянський р-н, Київська обл.",
+          "years": "1881–1910"
+        },
+        {
+          "l": "згадок",
+          "name": "Макарівка",
+          "url": "/misce/zhytomyrska/makarivka-5975",
+          "v": "15",
+          "where": "Попільнянський р-н, Житомирська обл.",
+          "years": "1880–1920"
+        },
+        {
+          "l": "згадок",
+          "name": "Шарки",
+          "url": "/misce/kyivska/sharky-25786",
+          "v": "10",
+          "where": "Білоцерківський р-н, Київська обл.",
+          "years": "1882–1901"
+        },
+        {
+          "l": "згадок",
+          "name": "Балакири",
+          "url": "/misce/khmelnytska/balakyry-19228",
+          "v": "7",
+          "where": "Городоцький р-н, Хмельницька обл.",
+          "years": "1891–1909"
+        }
+      ],
+      "similar": [
+        "Маза",
+        "Маз",
+        "Мазай",
+        "Мазей"
+      ],
+      "state": "found",
+      "stats": [
+        {
+          "l": "згадок",
+          "v": "1 700+"
+        },
+        {
+          "l": "справ",
+          "v": "140+"
+        },
+        {
+          "l": "роки книг",
+          "v": "1750–1941"
+        },
+        {
+          "l": "нас. пункт",
+          "v": "41"
+        }
+      ]
+    },
+    "Гроза": {
+      "more": "ще 130+ нас. пунктів",
+      "name": "Гроза",
+      "places": [
+        {
+          "l": "згадки",
+          "name": "Квітневе",
+          "url": "/misce/zhytomyrska/kvitneve-23801",
+          "v": "92",
+          "where": "Попільнянський р-н, Житомирська обл.",
+          "years": "1842–1918"
+        },
+        {
+          "l": "згадок",
+          "name": "Потіївка",
+          "url": "/misce/kyivska/potiivka-24992",
+          "v": "79",
+          "where": "Білоцерківський р-н, Київська обл.",
+          "years": "1804–1910"
+        },
+        {
+          "l": "згадок",
+          "name": "Бобринець",
+          "url": "/misce/kirovohradska/bobrynets-18507",
+          "v": "69",
+          "where": "Бобринецький р-н, Кіровоградська обл.",
+          "years": "1805–1917"
+        },
+        {
+          "l": "згадки",
+          "name": "Стайки",
+          "url": "/misce/kyivska/staiky-21923",
+          "v": "44",
+          "where": "Кагарлицький р-н, Київська обл.",
+          "years": "1839–1910"
+        },
+        {
+          "l": "згадок",
+          "name": "Довжанка",
+          "url": "/misce/odeska/dovzhanka-20621",
+          "v": "40",
+          "where": "Красноокнянський р-н, Одеська обл.",
+          "years": "1790–1819"
+        }
+      ],
+      "similar": [
+        "Гриза",
+        "Груз",
+        "Граза",
+        "Гризо"
+      ],
+      "state": "found",
+      "stats": [
+        {
+          "l": "згадок",
+          "v": "2 300+"
+        },
+        {
+          "l": "справ",
+          "v": "550+"
+        },
+        {
+          "l": "роки книг",
+          "v": "1717–1939"
+        },
+        {
+          "l": "нас. пунктів",
+          "v": "140+"
+        }
+      ]
+    },
+    "Яновський": {
+      "more": "ще 510+ нас. пунктів",
+      "name": "Яновскій",
+      "places": [
+        {
+          "l": "згадок",
+          "name": "Парутине",
+          "url": "/misce/mykolaivska/parutyne-6397",
+          "v": "260+",
+          "where": "Очаківський р-н, Миколаївська обл.",
+          "years": "1859–1919"
+        },
+        {
+          "l": "згадок",
+          "name": "Миколаїв",
+          "url": "/misce/mykolaivska/mykolaiv-6279",
+          "v": "250+",
+          "where": "Миколаївський р-н, Миколаївська обл.",
+          "years": "1873–1920"
+        },
+        {
+          "l": "згадок",
+          "name": "Київ",
+          "url": "/misce/kyiv/kyiv-5967",
+          "v": "250+",
+          "where": "Київ (Солом'янський р-н), Київ",
+          "years": "1765–1920"
+        },
+        {
+          "l": "згадок",
+          "name": "Богоявленськ",
+          "url": "/misce/mykolaivska/bohoiavlensk-6060",
+          "v": "210+",
+          "where": "Миколаївський р-н, Миколаївська обл.",
+          "years": "1878–1917"
+        },
+        {
+          "l": "згадок",
+          "name": "Кропивницький",
+          "url": "/misce/kirovohradska/kropyvnytskyi-18001",
+          "v": "140",
+          "where": "Кропивницький р-н, Кіровоградська обл.",
+          "years": "1849–1921"
+        }
+      ],
+      "similar": [
+        "Іоанновскій",
+        "Невскій",
+        "Яневскій",
+        "Іоановскій"
+      ],
+      "state": "found",
+      "stats": [
+        {
+          "l": "згадок",
+          "v": "8 300+"
+        },
+        {
+          "l": "справ",
+          "v": "2 300+"
+        },
+        {
+          "l": "роки книг",
+          "v": "1722–1941"
+        },
+        {
+          "l": "нас. пунктів",
+          "v": "520+"
+        }
+      ]
+    },
+    "Павленко": {
+      "more": "ще 2 100+ нас. пунктів",
+      "name": "Павленко",
+      "places": [
+        {
+          "l": "згадок",
+          "name": "Миколаїв",
+          "url": "/misce/mykolaivska/mykolaiv-6279",
+          "v": "1 700+",
+          "where": "Миколаївський р-н, Миколаївська обл.",
+          "years": "1858–1925"
+        },
+        {
+          "l": "згадок",
+          "name": "Помоклі",
+          "url": "/misce/kyivska/pomokli-30072",
+          "v": "1 400+",
+          "where": "Переяслав-Хмельницький р-н, Київська обл.",
+          "years": "1849–1919"
+        },
+        {
+          "l": "згадок",
+          "name": "Лукаші",
+          "url": "/misce/kyivska/lukashi-10654",
+          "v": "1 100+",
+          "where": "Баришівський р-н, Київська обл.",
+          "years": "1825–1918"
+        },
+        {
+          "l": "згадок",
+          "name": "Карпилівка",
+          "url": "/misce/kyivska/karpylivka-23982",
+          "v": "1 000+",
+          "where": "Іванківський р-н, Київська обл.",
+          "years": "1837–1911"
+        },
+        {
+          "l": "згадок",
+          "name": "Київ",
+          "url": "/misce/kyiv/kyiv-5967",
+          "v": "890+",
+          "where": "Київ (Солом'янський р-н), Київ",
+          "years": "1793–1908"
+        }
+      ],
+      "similar": [
+        "Поваленко",
+        "Павленок",
+        "Повеленко",
+        "Павеленко"
+      ],
+      "state": "found",
+      "stats": [
+        {
+          "l": "згадок",
+          "v": "130 тис.+"
+        },
+        {
+          "l": "справ",
+          "v": "7 500+"
+        },
+        {
+          "l": "роки книг",
+          "v": "1724–1949"
+        },
+        {
+          "l": "нас. пунктів",
+          "v": "2 100+"
+        }
+      ]
+    },
+    "Бовда": {
+      "more": "ще 8 нас. пунктів",
+      "name": "Бовда",
+      "places": [
+        {
+          "l": "згадок",
+          "name": "Львів",
+          "url": "/misce/ukraina/lviv-25989",
+          "v": "5",
+          "where": "",
+          "years": "1911–1943"
+        },
+        {
+          "l": "згадки",
+          "name": "Балаклія",
+          "url": "/misce/kharkivska/balakliia-11148",
+          "v": "3",
+          "where": "Балаклійський р-н, Харківська обл.",
+          "years": "1805–1816"
+        },
+        {
+          "l": "згадки",
+          "name": "Дібрівка",
+          "url": "/misce/kyivska/dibrivka-21144",
+          "v": "3",
+          "where": "Тетіївський р-н, Київська обл.",
+          "years": "1881–1888"
+        },
+        {
+          "l": "згадки",
+          "name": "Красносілля",
+          "url": "/misce/kirovohradska/krasnosillia-6226",
+          "v": "3",
+          "where": "Олександрівський р-н, Кіровоградська обл.",
+          "years": "1908–1909"
+        },
+        {
+          "l": "згадки",
+          "name": "Бубнівка",
+          "url": "/misce/vinnytska/bubnivka-17877",
+          "v": "2",
+          "where": "Гайсинський р-н, Вінницька обл.",
+          "years": "1907–1920"
+        }
+      ],
+      "similar": [
+        "Бовдуй",
+        "Бавда",
+        "Бовдуя"
+      ],
+      "state": "found",
+      "stats": [
+        {
+          "l": "згадка",
+          "v": "81"
+        },
+        {
+          "l": "справ",
+          "v": "35"
+        },
+        {
+          "l": "роки книг",
+          "v": "1758–1943"
+        },
+        {
+          "l": "нас. пунктів",
+          "v": "13"
+        }
+      ]
+    },
+    "Волков": {
+      "more": "ще 860+ нас. пунктів",
+      "name": "Волков",
+      "places": [
+        {
+          "l": "згадок",
+          "name": "Миколаїв",
+          "url": "/misce/mykolaivska/mykolaiv-6279",
+          "v": "1 700+",
+          "where": "Миколаївський р-н, Миколаївська обл.",
+          "years": "1858–1925"
+        },
+        {
+          "l": "згадок",
+          "name": "Київ",
+          "url": "/misce/kyiv/kyiv-5967",
+          "v": "1 100+",
+          "where": "Київ (Солом'янський р-н), Київ",
+          "years": "1764–1920"
+        },
+        {
+          "l": "згадок",
+          "name": "Федорівка",
+          "url": "/misce/kirovohradska/fedorivka-19143",
+          "v": "410+",
+          "where": "Кропивницький р-н, Кіровоградська обл.",
+          "years": "1825–1921"
+        },
+        {
+          "l": "згадок",
+          "name": "Кропивницький",
+          "url": "/misce/kirovohradska/kropyvnytskyi-18001",
+          "v": "300+",
+          "where": "Кропивницький р-н, Кіровоградська обл.",
+          "years": "1849–1921"
+        },
+        {
+          "l": "згадок",
+          "name": "Привільне",
+          "url": "/misce/mykolaivska/pryvilne-17700",
+          "v": "240+",
+          "where": "Баштанський р-н, Миколаївська обл.",
+          "years": "1804–1915"
+        }
+      ],
+      "similar": [
+        "Вальков",
+        "Великов",
+        "Велков",
+        "Влаков"
+      ],
+      "state": "found",
+      "stats": [
+        {
+          "l": "згадок",
+          "v": "19 тис.+"
+        },
+        {
+          "l": "справ",
+          "v": "3 800+"
+        },
+        {
+          "l": "роки книг",
+          "v": "1736–1949"
+        },
+        {
+          "l": "нас. пунктів",
+          "v": "860+"
+        }
+      ]
+    },
+    "Канченко": {
+      "more": "ще 140+ нас. пунктів",
+      "name": "Канченко",
+      "places": [
+        {
+          "l": "згадок",
+          "name": "Турбівка",
+          "url": "/misce/zhytomyrska/turbivka-25618",
+          "v": "19",
+          "where": "Попільнянський р-н, Житомирська обл.",
+          "years": "1885–1917"
+        },
+        {
+          "l": "згадок",
+          "name": "Миколаїв",
+          "url": "/misce/mykolaivska/mykolaiv-6279",
+          "v": "15",
+          "where": "Миколаївський р-н, Миколаївська обл.",
+          "years": "1877–1913"
+        },
+        {
+          "l": "згадок",
+          "name": "Запруддя",
+          "url": "/misce/kyivska/zapruddia-23405",
+          "v": "10",
+          "where": "Обухівський р-н, Київська обл.",
+          "years": "1896–1906"
+        },
+        {
+          "l": "згадок",
+          "name": "Павлоград",
+          "url": "/misce/dnipropetrovska/pavlohrad-5359",
+          "v": "9",
+          "where": "Павлоградський р-н, Дніпропетровська обл.",
+          "years": "1878–1891"
+        },
+        {
+          "l": "згадок",
+          "name": "Шершні",
+          "url": "/misce/zhytomyrska/shershni-25796",
+          "v": "8",
+          "where": "Коростенський р-н, Житомирська обл.",
+          "years": "1911–1919"
+        }
+      ],
+      "similar": [
+        "Конченко",
+        "Кіяниченко",
+        "Кіянченко",
+        "Коноченко"
+      ],
+      "state": "found",
+      "stats": [
+        {
+          "l": "згадок",
+          "v": "1 000+"
+        },
+        {
+          "l": "справ",
+          "v": "350+"
+        },
+        {
+          "l": "роки книг",
+          "v": "1730–1921"
+        },
+        {
+          "l": "нас. пунктів",
+          "v": "140+"
+        }
+      ]
+    },
+    "Кобиляцький": {
+      "similar": [
+        "Кобыляцкій",
+        "Кобылецкій",
+        "Кобеляцкій",
+        "Кобелецкій"
+      ],
+      "state": "similar"
+    },
+    "Михайличенко": {
+      "more": "ще 300+ нас. пунктів",
+      "name": "Михайличенко",
+      "places": [
+        {
+          "l": "згадок",
+          "name": "Мала Токмачка",
+          "url": "/misce/zaporizka/mala-tokmachka-17083",
+          "v": "240+",
+          "where": "Оріхівський р-н, Запорізька обл.",
+          "years": "1826–1920"
+        },
+        {
+          "l": "згадок",
+          "name": "Гречана Гребля",
+          "url": "/misce/kyivska/hrechana-hreblia-10454",
+          "v": "160+",
+          "where": "Згурівський р-н, Київська обл.",
+          "years": "1875–1913"
+        },
+        {
+          "l": "згадок",
+          "name": "Вознесенське",
+          "url": "/misce/kyivska/voznesenske-2646",
+          "v": "100+",
+          "where": "Згурівський р-н, Київська обл.",
+          "years": "1875–1913"
+        },
+        {
+          "l": "згадок",
+          "name": "Парутине",
+          "url": "/misce/mykolaivska/parutyne-6397",
+          "v": "88",
+          "where": "Очаківський р-н, Миколаївська обл.",
+          "years": "1809–1918"
+        },
+        {
+          "l": "згадок",
+          "name": "Бобринець",
+          "url": "/misce/kirovohradska/bobrynets-18507",
+          "v": "80",
+          "where": "Бобринецький р-н, Кіровоградська обл.",
+          "years": "1853–1920"
+        }
+      ],
+      "similar": [
+        "Михальченко",
+        "Михайлюченко",
+        "Михалюченко",
+        "Михаличенко"
+      ],
+      "state": "found",
+      "stats": [
+        {
+          "l": "згадок",
+          "v": "7 000+"
+        },
+        {
+          "l": "справ",
+          "v": "1 300+"
+        },
+        {
+          "l": "роки книг",
+          "v": "1739–1928"
+        },
+        {
+          "l": "нас. пунктів",
+          "v": "300+"
+        }
+      ]
+    },
+    "Сильченко": {
+      "more": "ще 320+ нас. пунктів",
+      "name": "Сильченко",
+      "places": [
+        {
+          "l": "згадок",
+          "name": "Андріївка",
+          "url": "/misce/kirovohradska/andriivka-18460",
+          "v": "150",
+          "where": "Новомиргородський р-н, Кіровоградська обл.",
+          "years": "1795–1919"
+        },
+        {
+          "l": "згадок",
+          "name": "Трипілля",
+          "url": "/misce/kyivska/trypillia-30221",
+          "v": "120+",
+          "where": "Обухівський р-н, Київська обл.",
+          "years": "1826–1909"
+        },
+        {
+          "l": "згадок",
+          "name": "Дем'янці",
+          "url": "/misce/kyivska/demiantsi-29771",
+          "v": "110+",
+          "where": "Переяслав-Хмельницький р-н, Київська обл.",
+          "years": "1844–1920"
+        },
+        {
+          "l": "згадок",
+          "name": "Обиходи",
+          "url": "/misce/zhytomyrska/obykhody-24750",
+          "v": "110+",
+          "where": "Коростенський р-н, Житомирська обл.",
+          "years": "1828–1915"
+        },
+        {
+          "l": "згадок",
+          "name": "Маслівка",
+          "url": "/misce/kyivska/maslivka-24516",
+          "v": "89",
+          "where": "Обухівський р-н, Київська обл.",
+          "years": "1863–1909"
+        }
+      ],
+      "similar": [
+        "Сличенко",
+        "Слученко",
+        "Селюченко",
+        "Селиченко"
+      ],
+      "state": "found",
+      "stats": [
+        {
+          "l": "згадок",
+          "v": "7 200+"
+        },
+        {
+          "l": "справ",
+          "v": "1 100+"
+        },
+        {
+          "l": "роки книг",
+          "v": "1742–1923"
+        },
+        {
+          "l": "нас. пунктів",
+          "v": "330"
+        }
+      ]
+    }
+  }
+}
