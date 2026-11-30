@@ -3,7 +3,7 @@
 **Дата обновления:** 2026-11-30  
 **Репозиторий:** `https://github.com/Ger-Wer/genealogy-workspace` | **Ветка:** `main`  
 **Трекер запросов:** `project/ops/archive-requests.csv`  
-**Последние отчёты:** `project/ops/reports/R-001-audit.md`, `R-002-sync-and-leads.md`, `R-003-leads-and-chronology.md`, `R-004-dna-cleanup-and-online-plan.md`, `R-005-online-search-wave1.md`, `R-006-volkov-reabit-and-dgs.md`, `R-007-targets-olkhovatka-vergunka.md`, `R-008-parishes-and-wikisource.md`, `R-009-khatnee-bovda-kovalenko-audit.md`, `R-010-dakho-fix-and-drafts-audit.md`, `R-011-qa-gwar-volkov-and-gedcom.md`, `R-012-bovda-gedcom-and-zleev.md`, `R-013-zleev-parish-and-veselovskoe.md` (ERRATA), `R-014-r013-audit-and-m007b-sync.md`, `R-015-zleev-1875-1900-and-sync.md`, `R-016-dossier-revisions-and-soviet-leads.md`, `R-017-tribunal-audit-and-gwar-mining.md`, `R-018-csv-readme-myheritage-sync.md`, `R-019-pii-validator-bovda-tsamo-and-wave1.md`, `R-020-reabit-chernihiv-kharkiv-openlist.md`, `R-021-inbox-sync-and-zleev-dgs.md`, `R-022-rgva-draft-and-archive-plan.md`  
+**Последние отчёты:** `project/ops/reports/R-001-audit.md`, `R-002-sync-and-leads.md`, `R-003-leads-and-chronology.md`, `R-004-dna-cleanup-and-online-plan.md`, `R-005-online-search-wave1.md`, `R-006-volkov-reabit-and-dgs.md`, `R-007-targets-olkhovatka-vergunka.md`, `R-008-parishes-and-wikisource.md`, `R-009-khatnee-bovda-kovalenko-audit.md`, `R-010-dakho-fix-and-drafts-audit.md`, `R-011-qa-gwar-volkov-and-gedcom.md`, `R-012-bovda-gedcom-and-zleev.md`, `R-013-zleev-parish-and-veselovskoe.md` (ERRATA), `R-014-r013-audit-and-m007b-sync.md`, `R-015-zleev-1875-1900-and-sync.md`, `R-016-dossier-revisions-and-soviet-leads.md`, `R-017-tribunal-audit-and-gwar-mining.md`, `R-018-csv-readme-myheritage-sync.md`, `R-019-pii-validator-bovda-tsamo-and-wave1.md`, `R-020-reabit-chernihiv-kharkiv-openlist.md`, `R-021-inbox-sync-and-zleev-dgs.md`, `R-022-rgva-draft-and-archive-plan.md`, `R-023-wikisource-deep-audit-and-rgva-check.md`  
 **Единое досье:** `project/ops/MASTER-DOSSIER.md`  
 
 ---
@@ -12,8 +12,8 @@
 
 | Кейс | Person | Relationship | Artifact | Claims | Search-Log | Статус валидатора |
 |---|---|---|---|---|---|---|
-| `mikhailichenko-volkova-ww2` | 40 | 47 | 44 | 73 | 36 | **PASS (OK)** |
-| `tetiana-maternal-grandfather` | 30 | 30 | 20 | 45 | 23 | **PASS (OK)** |
+| `mikhailichenko-volkova-ww2` | 40 | 47 | 44 | 73 | 37 | **PASS (OK)** |
+| `tetiana-maternal-grandfather` | 30 | 30 | 20 | 45 | 24 | **PASS (OK)** |
 
 *Примечание: в `tetiana/claims` зафиксирован белый пропуск C-0003 (всего 40 строк при макс. C-0041).*
 
@@ -50,7 +50,8 @@
 - **Решения пользователя от 30.11 (`R-022`):**
   - **ДАХО (`REQ-0004`, `REQ-0005`, `REQ-0012`):** одобрено, передано в очередь Muse (`MUSE-TASK-013`) для отправки рабочего почтового адреса.
   - **ГАВО (`REQ-0002`):** одобрено, передано в очередь Muse (`MUSE-TASK-013`) для отправки подписанной формы.
-  - **РГВА (`REQ-0015`):** подготовлен черновик `09-rgva-pow-nikolay-draft.txt` (`draft_ready`, ждёт проверки Архитектора и отправки через Muse).
+  - **РГВА (`REQ-0015`):** подготовлен черновик `09-rgva-pow-nikolay-draft.txt` (`draft_ready`, оба шифра ЦАМО `58-18002-1491` и `58-18003-1385` `VERIFIED` по первоисточникам; готов к отправке на `rgva_rf@mail.ru` после одобрения).
   - **ЦАМО (`REQ-0006`, `REQ-0007`, `REQ-0014`):** `deferred_until_zleev_m012` — отложено до итогов `M-012` по браку Федота Бовды.
+- **Глубокий API-аудит `uk.wikisource.org` (`R-023`, `wikisource-deep-audit-2026-11-30.json`):** выявлены новые целевые PDF на Commons — `ДАХО/40/110/200` (1818 г., Волчанский уезд, 1020 с.) и `ДАЛуО/62/1/1` (1811 г., с. Весёлое / Александровка / Луганский завод), а также `ДАВО/И18/1/148` (1795 г., Валуйская округа, с. Рассыпное; Уразово нет). В `ДАЧгО` (434 стр.) и `ДАХО/40` упоминаний Злеева/Хатнего нет; ЗАГС Харьковской обл. находится в `ДАХО/Р-6531` (а `Р-6452` — дела репрессированных).
 - **В работе без дополнительных действий:** **Bundesarchiv PA (`REQ-0009`)** `confirmed_in_queue` (контроль 2027-02-15); **Arolsen (`REQ-0008`)** `sent_waiting` (17 дней, контроль 2026-12-15).
 - **Валидатор (`validate_registers.py`):** расширен проверкой префиксных ссылок `M:/T:` в `MASTER-DOSSIER.md` и `cases/README.md`.
