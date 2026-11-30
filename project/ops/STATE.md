@@ -3,7 +3,7 @@
 **Дата обновления:** 2026-11-30  
 **Репозиторий:** `https://github.com/Ger-Wer/genealogy-workspace` | **Ветка:** `main`  
 **Трекер запросов:** `project/ops/archive-requests.csv`  
-**Последние отчёты:** `project/ops/reports/R-001-audit.md`, `R-002-sync-and-leads.md`, `R-003-leads-and-chronology.md`, `R-004-dna-cleanup-and-online-plan.md`, `R-005-online-search-wave1.md`, `R-006-volkov-reabit-and-dgs.md`, `R-007-targets-olkhovatka-vergunka.md`, `R-008-parishes-and-wikisource.md`, `R-009-khatnee-bovda-kovalenko-audit.md`, `R-010-dakho-fix-and-drafts-audit.md`, `R-011-qa-gwar-volkov-and-gedcom.md`, `R-012-bovda-gedcom-and-zleev.md`, `R-013-zleev-parish-and-veselovskoe.md` (ERRATA), `R-014-r013-audit-and-m007b-sync.md`, `R-015-zleev-1875-1900-and-sync.md`, `R-016-dossier-revisions-and-soviet-leads.md`, `R-017-tribunal-audit-and-gwar-mining.md`, `R-018-csv-readme-myheritage-sync.md`, `R-019-pii-validator-bovda-tsamo-and-wave1.md`, `R-020-reabit-chernihiv-kharkiv-openlist.md`, `R-021-inbox-sync-and-zleev-dgs.md`  
+**Последние отчёты:** `project/ops/reports/R-001-audit.md`, `R-002-sync-and-leads.md`, `R-003-leads-and-chronology.md`, `R-004-dna-cleanup-and-online-plan.md`, `R-005-online-search-wave1.md`, `R-006-volkov-reabit-and-dgs.md`, `R-007-targets-olkhovatka-vergunka.md`, `R-008-parishes-and-wikisource.md`, `R-009-khatnee-bovda-kovalenko-audit.md`, `R-010-dakho-fix-and-drafts-audit.md`, `R-011-qa-gwar-volkov-and-gedcom.md`, `R-012-bovda-gedcom-and-zleev.md`, `R-013-zleev-parish-and-veselovskoe.md` (ERRATA), `R-014-r013-audit-and-m007b-sync.md`, `R-015-zleev-1875-1900-and-sync.md`, `R-016-dossier-revisions-and-soviet-leads.md`, `R-017-tribunal-audit-and-gwar-mining.md`, `R-018-csv-readme-myheritage-sync.md`, `R-019-pii-validator-bovda-tsamo-and-wave1.md`, `R-020-reabit-chernihiv-kharkiv-openlist.md`, `R-021-inbox-sync-and-zleev-dgs.md`, `R-022-rgva-draft-and-archive-plan.md`  
 **Единое досье:** `project/ops/MASTER-DOSSIER.md`  
 
 ---
@@ -40,16 +40,17 @@
 
 ---
 
-## 3. Активные архивные запросы и блокеры (синхронизировано по `M-011`)
+## 3. Активные архивные запросы и блокеры (синхронизировано по `M-011` и `R-022`)
 
 - **Закрыты с отрицательным/формальным ответом:**
   - **МККК (`REQ-0010`):** `closed_suspended` (служба приостановлена на время оцифровки).
-  - **ГАРФ (`REQ-0001`):** `replied_negative` (24.11 № 11425-Т; ПФД не хранит, рекомендован РГВА — ждёт решения пользователя).
+  - **ГАРФ (`REQ-0001`):** `replied_negative` (24.11 № 11425-Т; ПФД не хранит, рекомендован РГВА — подготовлен черновик `REQ-0015`).
   - **Дрезден (`REQ-0011`):** `closed_negative` (24.11, с 2017 г. только ВО № 4); уточнение `07d` (`REQ-0013`) отправлено 30.11 08:50 EET (`sent`).
   - **ГАБО (`REQ-0003`):** `replied_formal` (16.11, генеалогический поиск не проводят).
-- **Требуют действия/решения пользователя:**
-  - **ДАХО (`REQ-0004`, `REQ-0005`, `REQ-0012`):** `blocked_postal_address` (ответ 23.11: требуется почтовый адрес заявителя).
-  - **ГАВО (`REQ-0002`):** `action_required_form` (ответ 16.11 с `gavo@govvrn.ru`: требуется запрос с подписью по форме).
-  - **ЦАМО (`REQ-0006`, `REQ-0007`, `REQ-0014`):** `bounced_undelivered` (550 на `zapros@camo.ru`) + черновик `08-tsamo-bovda-glory.txt` (`draft_ready`) — подавать через `letters.mil.ru` / Почту России.
+- **Решения пользователя от 30.11 (`R-022`):**
+  - **ДАХО (`REQ-0004`, `REQ-0005`, `REQ-0012`):** одобрено, передано в очередь Muse (`MUSE-TASK-013`) для отправки рабочего почтового адреса.
+  - **ГАВО (`REQ-0002`):** одобрено, передано в очередь Muse (`MUSE-TASK-013`) для отправки подписанной формы.
+  - **РГВА (`REQ-0015`):** подготовлен черновик `09-rgva-pow-nikolay-draft.txt` (`draft_ready`, ждёт проверки Архитектора и отправки через Muse).
+  - **ЦАМО (`REQ-0006`, `REQ-0007`, `REQ-0014`):** `deferred_until_zleev_m012` — отложено до итогов `M-012` по браку Федота Бовды.
 - **В работе без дополнительных действий:** **Bundesarchiv PA (`REQ-0009`)** `confirmed_in_queue` (контроль 2027-02-15); **Arolsen (`REQ-0008`)** `sent_waiting` (17 дней, контроль 2026-12-15).
 - **Валидатор (`validate_registers.py`):** расширен проверкой префиксных ссылок `M:/T:` в `MASTER-DOSSIER.md` и `cases/README.md`.
