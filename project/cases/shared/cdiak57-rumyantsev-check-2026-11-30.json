@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-11-30T19:56:30Z",
+  "task": "TASK-043 / R-043",
+  "rumyantsev_census_cdiak_f57": [
+    {
+      "reference": "ЦДІАК ф. 57, оп. 1, кн. 8",
+      "title": "Подвірний перепис жителів Любецької сотні Чернігівського полку; документи на підтвердження права власності (1633–1768 рр., 921 арк.; с. Зліїв — арк. 195–238)",
+      "is_online": true,
+      "scan_count": 953,
+      "urls": [
+        "https://cdiak.archives.gov.ua/spysok_fondiv/0057/0001/0008/",
+        "https://archium.cdiak.archives.gov.ua/file-viewer/60139",
+        "https://uk.wikisource.org/wiki/Архів:ЦДІАК/57/1/8",
+        "https://inspector.duckarchive.com/archives/ЦДІАК/57/1/8"
+      ],
+      "notes": "953 прямых JPG-скана (img/0057_0001_0008_0001.jpg..0953.jpg) доступны онлайн на cdiak.archives.gov.ua и в Archium."
+    },
+    {
+      "reference": "ЦДІАК ф. 57, оп. 1, кн. 419",
+      "title": "Подвірний перепис жителів Київської сотні Київського полку (в указ. с. Зліїв отмечен на арк. 286)",
+      "is_online": false,
+      "scan_count": 0,
+      "urls": [
+        "https://inspector.duckarchive.com/archives/ЦДІАК/57/1/419"
+      ],
+      "notes": "На cdiak.archives.gov.ua/spysok_fondiv/0057/0001/0419/ — 404 Not Found, на Викитеке отсутствует (MISSING)."
+    }
+  ],
+  "early_zleev_dacho_679_1": [
+    {
+      "reference": "ДАЧгО 679-1-400",
+      "year": "1740",
+      "type": "СР",
+      "is_online": true,
+      "dgs": ["007779694", "007779695"],
+      "wikisource": "https://uk.wikisource.org/wiki/Архів:ДАЧгО/679/1/400",
+      "duckarchive": "https://inspector.duckarchive.com/archives/ДАЧгО/679/1/400"
+    },
+    {
+      "reference": "ДАЧгО 679-1-427",
+      "year": "1743",
+      "type": "СР",
+      "is_online": false,
+      "dgs": [],
+      "wikisource": null,
+      "duckarchive": "https://inspector.duckarchive.com/archives/ДАЧгО/679/1/427",
+      "notes": "Примечание DuckArchive: с. Надинівка Козелецької вол.; онлайн-ссылок нет."
+    },
+    {
+      "reference": "ДАЧгО 679-1-314",
+      "year": "1760",
+      "type": "СР",
+      "is_online": true,
+      "dgs": ["007789539", "007779496"],
+      "wikisource": "https://uk.wikisource.org/wiki/Архів:ДАЧгО/679/1/314",
+      "duckarchive": "https://inspector.duckarchive.com/archives/ДАЧгО/679/1/314"
+    },
+    {
+      "reference": "ДАЧгО 679-1-459",
+      "year": "1804",
+      "type": "СР",
+      "is_online": false,
+      "dgs": [],
+      "wikisource": null,
+      "duckarchive": "https://inspector.duckarchive.com/archives/ДАЧгО/679/1/459"
+    },
+    {
+      "reference": "ДАЧгО 679-1-34",
+      "year": "1806",
+      "type": "МК",
+      "is_online": false,
+      "dgs": [],
+      "wikisource": null,
+      "duckarchive": "https://inspector.duckarchive.com/archives/ДАЧгО/679/1/34"
+    }
+  ]
+}
