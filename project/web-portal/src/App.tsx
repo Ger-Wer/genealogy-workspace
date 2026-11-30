@@ -1,0 +1,207 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Archive, BookOpen, Dna, GitBranch, Map as MapIcon, Moon, Search, Sun } from 'lucide-react';
+import rawData from './data/familyData.json';
+import type { FamilyData, MediaItem, Person } from './types';
+import { OverviewTab, type TreeFilter } from './components/OverviewTab';
+import { TreeTab } from './components/TreeTab';
+import { MapTab } from './components/MapTab';
+import { DnaTab } from './components/DnaTab';
+import { ArchiveTab } from './components/ArchiveTab';
+import { PersonDrawer } from './components/PersonDrawer';
+import { MediaModal } from './components/MediaModal';
+import { SearchModal } from './components/SearchModal';
+
+type TabId = 'overview' | 'tree' | 'map' | 'dna' | 'archive';
+
+const data = rawData as unknown as FamilyData;
+
+export default function App() {
+  const [tab, setTab] = useState<TabId>('overview');
+  const [treeFilter, setTreeFilter] = useState<TreeFilter>('all');
+  const [selectedPerson, setSelectedPerson] = useState<Person | null>(null);
+  const [activeMedia, setActiveMedia] = useState<MediaItem | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [focusedPlace, setFocusedPlace] = useState<string | null>(null);
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
+
+  const personsById = useMemo(() => {
+    const map: Record<string, Person> = {};
+    data.persons.forEach((p) => {
+      map[p.id] = p;
+    });
+    return map;
+  }, []);
+
+  const mediaById = useMemo(() => {
+    const map: Record<string, MediaItem> = {};
+    data.media.forEach((m) => {
+      map[m.id] = m;
+    });
+    return map;
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    document.documentElement.classList.toggle('dark', nextDark);
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.setAttribute('content', nextDark ? 'dark' : 'light');
+    try {
+      localStorage.setItem('color-scheme', nextDark ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const navItems: Array<{ id: TabId; label: string; icon: typeof BookOpen }> = [
+    { id: 'overview', label: 'Обзор рода', icon: BookOpen },
+    { id: 'tree', label: 'Семейное древо', icon: GitBranch },
+    { id: 'map', label: 'Карта рода', icon: MapIcon },
+    { id: 'dna', label: 'ДНК и гипотезы', icon: Dna },
+    { id: 'archive', label: 'Архив и запросы', icon: Archive },
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
+      {/* Верхняя навигация */}
+      <header className="sticky top-0 z-30 h-16 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-6 min-w-0">
+          <button
+            type="button"
+            onClick={() => setTab('overview')}
+            className="flex items-center gap-2.5 text-left cursor-pointer shrink-0"
+          >
+            <div className="w-8 h-8 rounded-xl bg-[#1B6B4A] text-white flex items-center justify-center font-serif-display text-lg font-bold">
+              М
+            </div>
+            <div className="hidden md:block">
+              <div className="font-serif-display text-lg font-bold leading-none">
+                Mykhailichenko &amp; Pavlenko
+              </div>
+              <div className="text-[10px] text-[var(--muted)] tracking-wide">1742–2026</div>
+            </div>
+          </button>
+
+          <nav aria-label="Основные разделы" className="flex items-center gap-1 overflow-x-auto">
+            {navItems.map(({ id, label, icon: Icon }) => {
+              const active = tab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setTab(id)}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium whitespace-nowrap transition cursor-pointer ${
+                    active
+                      ? 'bg-[#1B6B4A] text-white shadow-sm'
+                      : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--text)] transition cursor-pointer"
+          >
+            <Search className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Поиск</span>
+            <kbd className="hidden sm:inline rounded bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-mono border border-[var(--border)]">
+              ⌘K
+            </kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Включить светлую тему' : 'Включить тёмную тему'}
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-2 hover:bg-[var(--border)]/50 transition cursor-pointer"
+          >
+            {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Контент активной вкладки */}
+      <main className="flex-1">
+        {tab === 'overview' && (
+          <OverviewTab
+            data={data}
+            onOpenTree={(f) => {
+              setTreeFilter(f);
+              setTab('tree');
+            }}
+            onOpenTab={(t) => setTab(t)}
+          />
+        )}
+        {tab === 'tree' && (
+          <TreeTab
+            data={data}
+            filter={treeFilter}
+            onChangeFilter={setTreeFilter}
+            selectedPersonId={selectedPerson?.id ?? null}
+            onSelectPerson={(p) => setSelectedPerson(p)}
+          />
+        )}
+        {tab === 'map' && (
+          <MapTab
+            data={data}
+            personsById={personsById}
+            focusedPlace={focusedPlace}
+            onSelectPerson={(p) => setSelectedPerson(p)}
+          />
+        )}
+        {tab === 'dna' && <DnaTab data={data} />}
+        {tab === 'archive' && (
+          <ArchiveTab data={data} onOpenMedia={(m) => setActiveMedia(m)} />
+        )}
+      </main>
+
+      {/* Правая панель-досье персоны */}
+      <PersonDrawer
+        person={selectedPerson}
+        personsById={personsById}
+        mediaById={mediaById}
+        onClose={() => setSelectedPerson(null)}
+        onSelectPerson={(p) => setSelectedPerson(p)}
+        onOpenMedia={(m) => setActiveMedia(m)}
+      />
+
+      {/* Модальный просмотрщик сканов */}
+      <MediaModal media={activeMedia} onClose={() => setActiveMedia(null)} />
+
+      {/* Глобальный поиск Cmd+K */}
+      <SearchModal
+        open={searchOpen}
+        data={data}
+        onClose={() => setSearchOpen(false)}
+        onSelectPerson={(p) => {
+          setSelectedPerson(p);
+          setTab('tree');
+        }}
+        onSelectMedia={(m) => setActiveMedia(m)}
+        onSelectMapPoint={(placeName) => {
+          setFocusedPlace(placeName);
+          setTab('map');
+        }}
+      />
+    </div>
+  );
+}

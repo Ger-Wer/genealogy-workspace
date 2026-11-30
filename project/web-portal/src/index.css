@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --bg: #F7F4EE;
+    --surface: #FFFDF9;
+    --surface-2: #EFEAE0;
+    --text: #1C1917;
+    --muted: #6B655E;
+    --border: #E2DACB;
+    --emerald: #1B6B4A;
+    --amber: #C26D1F;
+    --sapphire: #235789;
+    --plum: #6B3FA0;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --bg: #111318;
+    --surface: #1A1D24;
+    --surface-2: #222631;
+    --text: #F3F1EC;
+    --muted: #9BA1AE;
+    --border: #2C3240;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(17, 19, 24, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+html.dark .leaflet-tile-pane {
+  filter: brightness(0.82) contrast(1.08) saturate(0.85);
+}

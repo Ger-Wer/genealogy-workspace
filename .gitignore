@@ -1,3 +1,5 @@
 .DS_Store
 ._*
 project/vault/.obsidian/workspace.json
+node_modules/
+project/web-portal/dist/
