@@ -1,5 +1,11 @@
 [
   {
+    "rel": "CDIAC-57-1-8/0247_Gavrilo_Bovda_1726.jpg",
+    "folder": "CDIAC-57-1-8",
+    "filename": "0247_Gavrilo_Bovda_1726.jpg",
+    "size": 709293
+  },
+  {
     "rel": "FS-M-001/FS_007818292_Item16_img3_Терновая_1790.pdf",
     "folder": "FS-M-001",
     "filename": "FS_007818292_Item16_img3_Терновая_1790.pdf",
@@ -886,6 +892,30 @@
     "folder": "FS-M-020",
     "filename": "FS-M-020_Frame867_AndreyBovda1884.pdf",
     "size": 511427
+  },
+  {
+    "rel": "FS-M-021/FS-M-021_Frame1000_Marriage14_1883.pdf",
+    "folder": "FS-M-021",
+    "filename": "FS-M-021_Frame1000_Marriage14_1883.pdf",
+    "size": 2970265
+  },
+  {
+    "rel": "FS-M-021/FS-M-021_Frame1000_Marriage14_1883_contrast.pdf",
+    "folder": "FS-M-021",
+    "filename": "FS-M-021_Frame1000_Marriage14_1883_contrast.pdf",
+    "size": 2657798
+  },
+  {
+    "rel": "FS-M-021/FS-M-021_Frame131_Bobrovitsa_NikiforBovda1774.pdf",
+    "folder": "FS-M-021",
+    "filename": "FS-M-021_Frame131_Bobrovitsa_NikiforBovda1774.pdf",
+    "size": 243361
+  },
+  {
+    "rel": "FS-M-021/FS-M-021_Frame709_Fedot1878_godparents.pdf",
+    "folder": "FS-M-021",
+    "filename": "FS-M-021_Frame709_Fedot1878_godparents.pdf",
+    "size": 566350
   },
   {
     "rel": "photos/01-tribunal-krasnoyarsk-1941.jpg",
