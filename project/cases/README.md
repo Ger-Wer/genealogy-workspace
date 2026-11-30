@@ -261,14 +261,14 @@ flowchart TD
 ## Что где лежит (дела)
 
 - `mikhailichenko-volkova-ww2/` — дело «Николай Михайличенко и Елена
-  Волкова» (линия Вадима). 40 лиц, 44 артефакта, 73 утверждения, 47 связей,
-  36 поисков (на 30.11.2026). Реестры — CSV. Отчёты: `final-report.md`,
+  Волкова» (линия Вадима). 50 лиц, 46 артефактов, 85 утверждений, 63 связи,
+  41 поиск (на 30.11.2026). Реестры — CSV. Отчёты: `final-report.md`,
   `research-state.md` (архивный срез), `transcriptions.md`.
 - `tetiana-maternal-grandfather/` — дело «Дедушка Татьяны по матери»
   (линия супруги). 30 лиц, 20 артефактов, 45 утверждений, 30 связей,
-  23 поиска (на 30.11.2026). Реестры правятся напрямую.
+  25 поисков (на 30.11.2026). Реестры правятся напрямую.
 - `../ops/MASTER-DOSSIER.md`, `../ops/STATE.md`, `../ops/archive-requests.csv` —
-  единое досье проекта, табло состояния и трекер 14 архивных запросов.
+  единое досье проекта, табло состояния и трекер 15 архивных запросов.
 - `shared/` — общие файлы: план поиска (`search-plan-2026-11-13.md`),
   учебник методов (`methods-textbook.md`), находки волны 1
   (`wave1-findings-2026-11-13.md`), второй круг M-01
@@ -279,14 +279,12 @@ flowchart TD
   пакеты для MyHeritage (`myheritage-profiles-2026-11-13.md`,
   `myheritage-life-paths-2026-11-13.md`), утренний отчёт 14.11.
 - `archive-requests/` — тексты запросов в архивы и актуальная матрица
-  (`../ops/archive-requests.csv`, 14 строк, синхронизировано по `M-011` 30.11.2026):
-  ГАРФ (`replied_negative`, № 11425-Т, рекомендован РГВА), Дрезден (`closed_negative`
-  24.11, с 2017 г. только ВО № 4; уточнение `07d` отправлено 30.11), ГАБО
-  (`replied_formal`), МККК (`closed_suspended`), ЦАМО 200 зсп/215 азсп
-  (`bounced_undelivered` 550 на `zapros@camo.ru`), ДАХО `04`/`05`/`04b`
-  (`blocked_postal_address` — требуется почтовый адрес), ГАВО (`action_required_form` —
-  требуется подпись/форма), Bundesarchiv (`confirmed_in_queue`), Arolsen (`sent_waiting`),
-  ЦАМО Бовда `08` (`draft_ready`). Счета архивов не платить без слова Вадима.
+  (`../ops/archive-requests.csv`, 15 строк, синхронизировано по `M-014` / `R-026` 30.11.2026):
+  ГАРФ (`replied_negative`, № 11425-Т, перенаправлен в РГВА `09` `draft_ready` → `MUSE-TASK-015`),
+  Дрезден (`closed_negative` 24.11; уточнение `07d` `sent` 30.11), ГАБО (`replied_formal`),
+  МККК (`closed_suspended`), ЦАМО `05`/`06`/`08` (`deferred_until_zleev_m012`),
+  ДАХО `04`/`05`/`04b` (`sent_unblocked` 30.11 10:06 EET), ГАВО (`paused_payment_sanctions` —
+  оплата РФ из Эстонии невозможна), Bundesarchiv (`confirmed_in_queue`), Arolsen (`sent_waiting`).
 - `gwar-probe/` — результаты прямой проверки gwar.mil.ru 29.11.2026:
   `live/` — первые страницы выдач по 5 фамилиям + Валуйский уезд,
   `live2/` — все страницы исправленного прогона (Волчанский и

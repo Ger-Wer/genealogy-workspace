@@ -52,3 +52,13 @@ R-0050,P-0041,mother,P-0042,biological,C-0075,A-0045,,familysearch-m012,single-s
 R-0051,P-0043,sibling,P-0038,biological,C-0076,A-0045,,familysearch-m012,hypothesis,,Вероятная сестра Федота Антоновича (совпадают отчество и приход).
 R-0052,P-0044,godparent,P-0042,social,C-0077,A-0045,,familysearch-m012,single-source,,"Восприемник при крещении 19.08.1912 (DGS 007783166, кадр 794)."
 R-0053,P-0044,relative,P-0038,biological,C-0077,A-0045,,familysearch-m012,hypothesis,,Возможный двоюродный брат или близкий родственник (казак д. Нового Злеева).
+R-0054,P-0045,father,P-0038,biological,C-0079,A-0046,,familysearch-m014,single-source,,Отец Федота Антоновича (17.10.1884) по метрике DGS 007783178 кадр 851.
+R-0055,P-0046,mother,P-0038,biological,C-0079,A-0046,,familysearch-m014,single-source,,Мать Федота Антоновича (17.10.1884) по метрике DGS 007783178 кадр 851.
+R-0056,P-0045,father,P-0043,biological,C-0080,A-0046,,familysearch-m014,single-source,,Отец Татьяны Антоновны (06.01.1886) по метрике DGS 007783178 кадр 941.
+R-0057,P-0046,mother,P-0043,biological,C-0080,A-0046,,familysearch-m014,single-source,,Мать Татьяны Антоновны (06.01.1886) по метрике DGS 007783178 кадр 941.
+R-0058,P-0045,spouse_of,P-0046,legal,C-0079,A-0046,,familysearch-m014,single-source,,Первая законная жена Антона Никифоровича (мать Федота и Татьяны).
+R-0059,P-0045,spouse_of,P-0047,legal,C-0081,A-0046,,familysearch-m014,single-source,,Вторая законная жена Антона Никифоровича (мать Параскевы 1894).
+R-0060,P-0045,father,P-0048,biological,C-0081,A-0046,,familysearch-m014,single-source,,Отец Параскевы Антоновны (09.10.1894) по метрике DGS 007783184 кадр 312.
+R-0061,P-0047,mother,P-0048,biological,C-0081,A-0046,,familysearch-m014,single-source,,Мать Параскевы Антоновны (09.10.1894) по метрике DGS 007783184 кадр 312.
+R-0062,P-0049,sibling,P-0045,biological,C-0082,A-0046,,familysearch-m014,hypothesis,,Вероятный родной брат Антона Никифоровича (казак д. Нового Злеева).
+R-0063,P-0050,sibling,P-0038,biological,C-0083,A-0046,,familysearch-m014,hypothesis,,Вероятный старший брат Федота Антоновича (ок. 1873 г.р.).
