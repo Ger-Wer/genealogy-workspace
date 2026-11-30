@@ -62,7 +62,7 @@
     <event handle="_ev_000008" change="0" id="E0008">
       <type>Military Service</type>
       <place hlink="_pl_000003"/>
-      <description>Военная служба / ВОВ: красноармеец</description>
+      <description>ВОВ / служба: красноармеец</description>
       <citationref hlink="_cit_000001"/>
       <citationref hlink="_cit_000002"/>
     </event>
@@ -76,7 +76,7 @@
     <event handle="_ev_000010" change="0" id="E0010">
       <type>Residence</type>
       <place hlink="_pl_000002"/>
-      <description>Местожительство: Григорий Михайличенко</description>
+      <description>Место: Григорий Михайличенко</description>
       <citationref hlink="_cit_000004"/>
     </event>
     <event handle="_ev_000011" change="0" id="E0011">
@@ -110,7 +110,7 @@
     <event handle="_ev_000015" change="0" id="E0015">
       <type>Military Service</type>
       <place hlink="_pl_000002"/>
-      <description>Военная служба / ВОВ: красноармеец</description>
+      <description>ВОВ / служба: красноармеец</description>
       <citationref hlink="_cit_000009"/>
       <citationref hlink="_cit_000010"/>
     </event>
@@ -125,7 +125,7 @@
     <event handle="_ev_000017" change="0" id="E0017">
       <type>Military Service</type>
       <place hlink="_pl_000005"/>
-      <description>Военная служба / ВОВ: Михайличенко Фёдор Григорьевич</description>
+      <description>ВОВ / служба: </description>
       <citationref hlink="_cit_000011"/>
       <citationref hlink="_cit_000012"/>
     </event>
@@ -140,14 +140,14 @@
     <event handle="_ev_000019" change="0" id="E0019">
       <type>Military Service</type>
       <place hlink="_pl_000006"/>
-      <description>Военная служба / ВОВ: красноармеец, 178 орзоп; демобилизована 31.07.1945</description>
+      <description>ВОВ / служба: красноармеец, 178 орзоп; демобилизована 31.07.1945</description>
       <citationref hlink="_cit_000013"/>
       <citationref hlink="_cit_000014"/>
     </event>
     <event handle="_ev_000020" change="0" id="E0020">
       <type>Residence</type>
       <place hlink="_pl_000007"/>
-      <description>Местожительство: Ульяна Алексеевна Волкова</description>
+      <description>Место: Ульяна Алексеевна Волкова</description>
       <citationref hlink="_cit_000018"/>
     </event>
     <event handle="_ev_000021" change="0" id="E0021">
@@ -214,7 +214,7 @@
     <event handle="_ev_000030" change="0" id="E0030">
       <type>Military Service</type>
       <place hlink="_pl_000011"/>
-      <description>Военная служба / ВОВ: красноармеец, санитар</description>
+      <description>ВОВ / служба: красноармеец, санитар</description>
       <citationref hlink="_cit_000027"/>
     </event>
     <event handle="_ev_000031" change="0" id="E0031">
@@ -236,31 +236,31 @@
     <event handle="_ev_000033" change="0" id="E0033">
       <type>Residence</type>
       <place hlink="_pl_000013"/>
-      <description>Местожительство: Василий Яковлевич Павленко</description>
+      <description>Место: Василий Яковлевич Павленко</description>
       <citationref hlink="_cit_000032"/>
     </event>
     <event handle="_ev_000034" change="0" id="E0034">
       <type>Residence</type>
       <place hlink="_pl_000013"/>
-      <description>Местожительство: Мария Калиновна Мазий (мать Виктора Васильевича Павленко)</description>
+      <description>Место: Мария Калиновна Мазий (мать Виктора Васильевича Павленко)</description>
       <citationref hlink="_cit_000033"/>
     </event>
     <event handle="_ev_000035" change="0" id="E0035">
       <type>Residence</type>
       <place hlink="_pl_000014"/>
-      <description>Местожительство: Тихон Степанович Яновский</description>
+      <description>Место: Тихон Степанович Яновский</description>
       <citationref hlink="_cit_000034"/>
     </event>
     <event handle="_ev_000036" change="0" id="E0036">
       <type>Residence</type>
       <place hlink="_pl_000014"/>
-      <description>Местожительство: Евдокия Михайловна Яновская</description>
+      <description>Место: Евдокия Михайловна Яновская</description>
       <citationref hlink="_cit_000035"/>
     </event>
     <event handle="_ev_000037" change="0" id="E0037">
       <type>Residence</type>
       <place hlink="_pl_000015"/>
-      <description>Местожительство: Медведева Екатерина Ивановна</description>
+      <description>Место: Медведева Екатерина Ивановна</description>
       <citationref hlink="_cit_000036"/>
     </event>
     <event handle="_ev_000038" change="0" id="E0038">
@@ -273,7 +273,7 @@
     <event handle="_ev_000039" change="0" id="E0039">
       <type>Military Service</type>
       <place hlink="_pl_000016"/>
-      <description>Военная служба / ВОВ: слесарь, 6–7 кл.; ст. сержант, 2 отд. моторазведрота РО ЛенФ, 771 сп, 18 азсп, 204 фзсп; 2 ордена Славы III ст.</description>
+      <description>ВОВ / служба: слесарь, 6–7 кл.; ст. сержант, 2 отд. моторазведрота РО ЛенФ, 771 сп, 18 азсп, 204 фзсп; 2 ордена Славы III ст.</description>
       <citationref hlink="_cit_000037"/>
     </event>
     <event handle="_ev_000040" change="0" id="E0040">
@@ -287,7 +287,7 @@
     <event handle="_ev_000041" change="0" id="E0041">
       <type>Residence</type>
       <place hlink="_pl_000018"/>
-      <description>Местожительство: Бовда (урожд. ?) Екатерина Никифоровна</description>
+      <description>Место: Бовда (урожд. ?) Екатерина Никифоровна</description>
       <citationref hlink="_cit_000041"/>
     </event>
     <event handle="_ev_000042" change="0" id="E0042">
@@ -315,13 +315,13 @@
     <event handle="_ev_000045" change="0" id="E0045">
       <type>Residence</type>
       <place hlink="_pl_000018"/>
-      <description>Местожительство: Бовда Виктор Феодосиевич</description>
+      <description>Место: Бовда Виктор Феодосиевич</description>
       <citationref hlink="_cit_000045"/>
     </event>
     <event handle="_ev_000046" change="0" id="E0046">
       <type>Residence</type>
       <place hlink="_pl_000018"/>
-      <description>Местожительство: Бовда Антон Никифорович</description>
+      <description>Место: Бовда Антон Никифорович</description>
       <citationref hlink="_cit_000046"/>
     </event>
     <event handle="_ev_000047" change="0" id="E0047">
@@ -341,7 +341,7 @@
     <event handle="_ev_000049" change="0" id="E0049">
       <type>Residence</type>
       <place hlink="_pl_000018"/>
-      <description>Местожительство: Бовда (урожд. ?) Матрона Емельянова</description>
+      <description>Место: Бовда (урожд. ?) Матрона Емельянова</description>
       <citationref hlink="_cit_000048"/>
     </event>
     <event handle="_ev_000050" change="0" id="E0050">
@@ -389,6 +389,46 @@
       <citationref hlink="_cit_000056"/>
     </event>
     <event handle="_ev_000056" change="0" id="E0056">
+      <type>Residence</type>
+      <place hlink="_pl_000018"/>
+      <description>Место: Бовда Никифор</description>
+    </event>
+    <event handle="_ev_000057" change="0" id="E0057">
+      <type>Residence</type>
+      <place hlink="_pl_000019"/>
+      <description>Место: Сильченко Захар</description>
+    </event>
+    <event handle="_ev_000058" change="0" id="E0058">
+      <type>Residence</type>
+      <place hlink="_pl_000020"/>
+      <description>Место: Волков Пётр</description>
+    </event>
+    <event handle="_ev_000059" change="0" id="E0059">
+      <type>Residence</type>
+      <place hlink="_pl_000021"/>
+      <description>Место: Павленко Яков</description>
+    </event>
+    <event handle="_ev_000060" change="0" id="E0060">
+      <type>Residence</type>
+      <place hlink="_pl_000021"/>
+      <description>Место: Мазий Калина</description>
+    </event>
+    <event handle="_ev_000061" change="0" id="E0061">
+      <type>Residence</type>
+      <place hlink="_pl_000021"/>
+      <description>Место: Яновский Степан</description>
+    </event>
+    <event handle="_ev_000062" change="0" id="E0062">
+      <type>Residence</type>
+      <place hlink="_pl_000021"/>
+      <description>Место: Гроза Фёдор</description>
+    </event>
+    <event handle="_ev_000063" change="0" id="E0063">
+      <type>Residence</type>
+      <place hlink="_pl_000022"/>
+      <description>Место: Островская Анна (ДНК-матч FT6685720)</description>
+    </event>
+    <event handle="_ev_000064" change="0" id="E0064">
       <type>Marriage</type>
       <dateval val="1875" type="before"/>
       <place hlink="_pl_000018"/>
@@ -409,17 +449,12 @@
       <eventref hlink="_ev_000001" role="Primary"/>
       <childof hlink="_fam_000002"/>
       <parentin hlink="_fam_000001"/>
-      <objref hlink="_obj_000039"/>
-      <objref hlink="_obj_000045"/>
-      <objref hlink="_obj_000082"/>
-      <objref hlink="_obj_000083"/>
-      <objref hlink="_obj_000087"/>
-      <objref hlink="_obj_000094"/>
-      <objref hlink="_obj_000104"/>
+      <personref hlink="_ind_000048" rel="DNA">
+        <noteref hlink="_note_000003"/>
+      </personref>
       <noteref hlink="_note_000004"/>
       <noteref hlink="_note_000001"/>
       <noteref hlink="_note_000002"/>
-      <noteref hlink="_note_000003"/>
       <tagref hlink="_tag_000001"/>
       <tagref hlink="_tag_000004"/>
     </person>
@@ -473,8 +508,8 @@
         <surname>Сильченко</surname>
       </name>
       <eventref hlink="_ev_000009" role="Primary"/>
+      <childof hlink="_fam_000017"/>
       <parentin hlink="_fam_000003"/>
-      <objref hlink="_obj_000054"/>
       <noteref hlink="_note_000008"/>
       <citationref hlink="_cit_000003"/>
       <tagref hlink="_tag_000001"/>
@@ -582,26 +617,16 @@
     <person handle="_ind_000013" change="0" id="I0013">
       <gender>M</gender>
       <name type="Birth Name">
-        <first>Алексей</first>
-        <surname>Бовда</surname>
-      </name>
-      <parentin hlink="_fam_000005"/>
-      <noteref hlink="_note_000016"/>
-      <tagref hlink="_tag_000001"/>
-    </person>
-    <person handle="_ind_000014" change="0" id="I0014">
-      <gender>M</gender>
-      <name type="Birth Name">
         <first>Сергей Викторович</first>
         <surname>Холод</surname>
       </name>
       <eventref hlink="_ev_000021" role="Primary"/>
       <childof hlink="_fam_000012"/>
       <parentin hlink="_fam_000011"/>
-      <noteref hlink="_note_000017"/>
+      <noteref hlink="_note_000016"/>
       <tagref hlink="_tag_000001"/>
     </person>
-    <person handle="_ind_000015" change="0" id="I0015">
+    <person handle="_ind_000014" change="0" id="I0014">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Надежда Витальевна</first>
@@ -609,20 +634,20 @@
       </name>
       <eventref hlink="_ev_000022" role="Primary"/>
       <parentin hlink="_fam_000012"/>
-      <noteref hlink="_note_000018"/>
+      <noteref hlink="_note_000017"/>
       <tagref hlink="_tag_000001"/>
     </person>
-    <person handle="_ind_000016" change="0" id="I0016">
+    <person handle="_ind_000015" change="0" id="I0015">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Холод</first>
       </name>
       <eventref hlink="_ev_000023" role="Primary"/>
       <parentin hlink="_fam_000011"/>
-      <noteref hlink="_note_000019"/>
+      <noteref hlink="_note_000018"/>
       <tagref hlink="_tag_000001"/>
     </person>
-    <person handle="_ind_000017" change="0" id="I0017" priv="1">
+    <person handle="_ind_000016" change="0" id="I0016" priv="1">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Татьяна Викторовна</first>
@@ -635,19 +660,17 @@
       <eventref hlink="_ev_000024" role="Primary"/>
       <childof hlink="_fam_000007"/>
       <parentin hlink="_fam_000001"/>
-      <objref hlink="_obj_000030"/>
-      <objref hlink="_obj_000080"/>
-      <objref hlink="_obj_000081"/>
-      <objref hlink="_obj_000086"/>
-      <objref hlink="_obj_000093"/>
-      <objref hlink="_obj_000103"/>
-      <noteref hlink="_note_000020"/>
+      <personref hlink="_ind_000049" rel="DNA">
+      </personref>
+      <personref hlink="_ind_000050" rel="DNA">
+      </personref>
+      <noteref hlink="_note_000019"/>
       <noteref hlink="_note_000001"/>
       <citationref hlink="_cit_000019"/>
       <tagref hlink="_tag_000001"/>
       <tagref hlink="_tag_000004"/>
     </person>
-    <person handle="_ind_000018" change="0" id="I0018">
+    <person handle="_ind_000017" change="0" id="I0017">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Мария Григорьевна</first>
@@ -657,14 +680,14 @@
       <eventref hlink="_ev_000026" role="Primary"/>
       <childof hlink="_fam_000009"/>
       <parentin hlink="_fam_000007"/>
-      <noteref hlink="_note_000021"/>
+      <noteref hlink="_note_000020"/>
       <citationref hlink="_cit_000020"/>
       <citationref hlink="_cit_000021"/>
       <citationref hlink="_cit_000022"/>
       <citationref hlink="_cit_000023"/>
       <tagref hlink="_tag_000001"/>
     </person>
-    <person handle="_ind_000019" change="0" id="I0019">
+    <person handle="_ind_000018" change="0" id="I0018">
       <gender>M</gender>
       <name type="Birth Name">
         <first>Виктор Васильевич</first>
@@ -674,13 +697,13 @@
       <eventref hlink="_ev_000028" role="Primary"/>
       <childof hlink="_fam_000008"/>
       <parentin hlink="_fam_000007"/>
-      <noteref hlink="_note_000022"/>
+      <noteref hlink="_note_000021"/>
       <citationref hlink="_cit_000024"/>
       <citationref hlink="_cit_000025"/>
       <citationref hlink="_cit_000026"/>
       <tagref hlink="_tag_000001"/>
     </person>
-    <person handle="_ind_000020" change="0" id="I0020">
+    <person handle="_ind_000019" change="0" id="I0019">
       <gender>M</gender>
       <name type="Birth Name">
         <first>Григорий Федорович</first>
@@ -688,17 +711,14 @@
       </name>
       <eventref hlink="_ev_000029" role="Primary"/>
       <eventref hlink="_ev_000030" role="Primary"/>
+      <childof hlink="_fam_000021"/>
       <parentin hlink="_fam_000009"/>
-      <objref hlink="_obj_000014"/>
-      <objref hlink="_obj_000015"/>
-      <objref hlink="_obj_000016"/>
-      <objref hlink="_obj_000017"/>
-      <noteref hlink="_note_000023"/>
+      <noteref hlink="_note_000022"/>
       <citationref hlink="_cit_000027"/>
       <tagref hlink="_tag_000001"/>
       <tagref hlink="_tag_000003"/>
     </person>
-    <person handle="_ind_000021" change="0" id="I0021">
+    <person handle="_ind_000020" change="0" id="I0020">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Елена Тихоновна</first>
@@ -708,55 +728,53 @@
       <eventref hlink="_ev_000032" role="Primary"/>
       <childof hlink="_fam_000010"/>
       <parentin hlink="_fam_000009"/>
-      <objref hlink="_obj_000019"/>
-      <noteref hlink="_note_000024"/>
+      <noteref hlink="_note_000023"/>
       <citationref hlink="_cit_000028"/>
       <citationref hlink="_cit_000029"/>
       <citationref hlink="_cit_000030"/>
       <citationref hlink="_cit_000031"/>
       <tagref hlink="_tag_000001"/>
     </person>
-    <person handle="_ind_000022" change="0" id="I0022">
+    <person handle="_ind_000021" change="0" id="I0021">
       <gender>M</gender>
       <name type="Birth Name">
         <first>Василий Яковлевич</first>
         <surname>Павленко</surname>
       </name>
       <eventref hlink="_ev_000033" role="Primary"/>
+      <childof hlink="_fam_000018"/>
       <parentin hlink="_fam_000008"/>
-      <objref hlink="_obj_000021"/>
-      <objref hlink="_obj_000024"/>
-      <objref hlink="_obj_000026"/>
-      <noteref hlink="_note_000025"/>
+      <noteref hlink="_note_000024"/>
       <citationref hlink="_cit_000032"/>
       <tagref hlink="_tag_000001"/>
     </person>
-    <person handle="_ind_000023" change="0" id="I0023">
+    <person handle="_ind_000022" change="0" id="I0022">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Мария Калиновна</first>
         <surname>Мазий</surname>
       </name>
       <eventref hlink="_ev_000034" role="Primary"/>
+      <childof hlink="_fam_000019"/>
       <parentin hlink="_fam_000008"/>
-      <objref hlink="_obj_000022"/>
-      <noteref hlink="_note_000026"/>
+      <noteref hlink="_note_000025"/>
       <citationref hlink="_cit_000033"/>
       <tagref hlink="_tag_000001"/>
     </person>
-    <person handle="_ind_000024" change="0" id="I0024">
+    <person handle="_ind_000023" change="0" id="I0023">
       <gender>M</gender>
       <name type="Birth Name">
         <first>Тихон Степанович</first>
         <surname>Яновский</surname>
       </name>
       <eventref hlink="_ev_000035" role="Primary"/>
+      <childof hlink="_fam_000020"/>
       <parentin hlink="_fam_000010"/>
-      <noteref hlink="_note_000027"/>
+      <noteref hlink="_note_000026"/>
       <citationref hlink="_cit_000034"/>
       <tagref hlink="_tag_000001"/>
     </person>
-    <person handle="_ind_000025" change="0" id="I0025">
+    <person handle="_ind_000024" change="0" id="I0024">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Евдокия Михайловна</first>
@@ -764,22 +782,22 @@
       </name>
       <eventref hlink="_ev_000036" role="Primary"/>
       <parentin hlink="_fam_000010"/>
-      <noteref hlink="_note_000028"/>
+      <noteref hlink="_note_000027"/>
       <citationref hlink="_cit_000035"/>
       <tagref hlink="_tag_000001"/>
     </person>
-    <person handle="_ind_000026" change="0" id="I0026">
+    <person handle="_ind_000025" change="0" id="I0025">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Екатерина Ивановна</first>
         <surname>Медведева</surname>
       </name>
       <eventref hlink="_ev_000037" role="Primary"/>
-      <noteref hlink="_note_000029"/>
+      <noteref hlink="_note_000028"/>
       <citationref hlink="_cit_000036"/>
       <tagref hlink="_tag_000001"/>
     </person>
-    <person handle="_ind_000027" change="0" id="I0027">
+    <person handle="_ind_000026" change="0" id="I0026">
       <gender>M</gender>
       <name type="Birth Name">
         <first>Алексей Федотович</first>
@@ -788,24 +806,13 @@
       <eventref hlink="_ev_000038" role="Primary"/>
       <eventref hlink="_ev_000039" role="Primary"/>
       <childof hlink="_fam_000013"/>
-      <objref hlink="_obj_000051"/>
-      <objref hlink="_obj_000052"/>
-      <objref hlink="_obj_000053"/>
-      <objref hlink="_obj_000057"/>
-      <objref hlink="_obj_000058"/>
-      <objref hlink="_obj_000059"/>
-      <objref hlink="_obj_000060"/>
-      <objref hlink="_obj_000061"/>
-      <objref hlink="_obj_000062"/>
-      <objref hlink="_obj_000063"/>
-      <objref hlink="_obj_000064"/>
-      <objref hlink="_obj_000065"/>
-      <noteref hlink="_note_000030"/>
+      <parentin hlink="_fam_000005"/>
+      <noteref hlink="_note_000029"/>
       <citationref hlink="_cit_000037"/>
       <tagref hlink="_tag_000002"/>
       <tagref hlink="_tag_000003"/>
     </person>
-    <person handle="_ind_000028" change="0" id="I0028">
+    <person handle="_ind_000027" change="0" id="I0027">
       <gender>M</gender>
       <name type="Birth Name">
         <first>Федот Антонович</first>
@@ -814,24 +821,24 @@
       <eventref hlink="_ev_000040" role="Primary"/>
       <childof hlink="_fam_000014"/>
       <parentin hlink="_fam_000013"/>
-      <noteref hlink="_note_000031"/>
+      <noteref hlink="_note_000030"/>
       <citationref hlink="_cit_000038"/>
       <citationref hlink="_cit_000039"/>
       <citationref hlink="_cit_000040"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000029" change="0" id="I0029">
+    <person handle="_ind_000028" change="0" id="I0028">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Бовда</first>
       </name>
       <eventref hlink="_ev_000041" role="Primary"/>
       <parentin hlink="_fam_000013"/>
-      <noteref hlink="_note_000032"/>
+      <noteref hlink="_note_000031"/>
       <citationref hlink="_cit_000041"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000030" change="0" id="I0030">
+    <person handle="_ind_000029" change="0" id="I0029">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Александра Федотовна</first>
@@ -840,34 +847,34 @@
       <eventref hlink="_ev_000042" role="Primary"/>
       <eventref hlink="_ev_000043" role="Primary"/>
       <childof hlink="_fam_000013"/>
-      <noteref hlink="_note_000033"/>
+      <noteref hlink="_note_000032"/>
       <citationref hlink="_cit_000042"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000031" change="0" id="I0031">
+    <person handle="_ind_000030" change="0" id="I0030">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Бовда</first>
       </name>
       <eventref hlink="_ev_000044" role="Primary"/>
       <childof hlink="_fam_000014"/>
-      <noteref hlink="_note_000034"/>
+      <noteref hlink="_note_000033"/>
       <citationref hlink="_cit_000043"/>
       <citationref hlink="_cit_000044"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000032" change="0" id="I0032">
+    <person handle="_ind_000031" change="0" id="I0031">
       <gender>M</gender>
       <name type="Birth Name">
         <first>Виктор Феодосиевич</first>
         <surname>Бовда</surname>
       </name>
       <eventref hlink="_ev_000045" role="Primary"/>
-      <noteref hlink="_note_000035"/>
+      <noteref hlink="_note_000034"/>
       <citationref hlink="_cit_000045"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000033" change="0" id="I0033">
+    <person handle="_ind_000032" change="0" id="I0032">
       <gender>M</gender>
       <name type="Birth Name">
         <first>Антон Никифорович</first>
@@ -877,11 +884,11 @@
       <childof hlink="_fam_000016"/>
       <parentin hlink="_fam_000014"/>
       <parentin hlink="_fam_000015"/>
-      <noteref hlink="_note_000036"/>
+      <noteref hlink="_note_000035"/>
       <citationref hlink="_cit_000046"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000034" change="0" id="I0034">
+    <person handle="_ind_000033" change="0" id="I0033">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Бовда</first>
@@ -889,22 +896,22 @@
       <eventref hlink="_ev_000047" role="Primary"/>
       <eventref hlink="_ev_000048" role="Primary"/>
       <parentin hlink="_fam_000014"/>
-      <noteref hlink="_note_000037"/>
+      <noteref hlink="_note_000036"/>
       <citationref hlink="_cit_000047"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000035" change="0" id="I0035">
+    <person handle="_ind_000034" change="0" id="I0034">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Бовда</first>
       </name>
       <eventref hlink="_ev_000049" role="Primary"/>
       <parentin hlink="_fam_000015"/>
-      <noteref hlink="_note_000038"/>
+      <noteref hlink="_note_000037"/>
       <citationref hlink="_cit_000048"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000036" change="0" id="I0036">
+    <person handle="_ind_000035" change="0" id="I0035">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Параскева Антоновна</first>
@@ -912,23 +919,23 @@
       </name>
       <eventref hlink="_ev_000050" role="Primary"/>
       <childof hlink="_fam_000015"/>
-      <noteref hlink="_note_000039"/>
+      <noteref hlink="_note_000038"/>
       <citationref hlink="_cit_000049"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000037" change="0" id="I0037">
+    <person handle="_ind_000036" change="0" id="I0036">
       <gender>M</gender>
       <name type="Birth Name">
         <first>Бовда</first>
       </name>
       <eventref hlink="_ev_000051" role="Primary"/>
       <childof hlink="_fam_000016"/>
-      <noteref hlink="_note_000040"/>
+      <noteref hlink="_note_000039"/>
       <citationref hlink="_cit_000050"/>
       <citationref hlink="_cit_000051"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000038" change="0" id="I0038">
+    <person handle="_ind_000037" change="0" id="I0037">
       <gender>M</gender>
       <name type="Birth Name">
         <first>Андрей Антонович</first>
@@ -936,50 +943,155 @@
       </name>
       <eventref hlink="_ev_000052" role="Primary"/>
       <childof hlink="_fam_000014"/>
-      <noteref hlink="_note_000041"/>
+      <noteref hlink="_note_000040"/>
       <citationref hlink="_cit_000052"/>
       <citationref hlink="_cit_000053"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000039" change="0" id="I0039">
+    <person handle="_ind_000038" change="0" id="I0038">
       <gender>M</gender>
       <name type="Birth Name">
         <first>Тимофей Антонович</first>
         <surname>Бовда</surname>
       </name>
       <eventref hlink="_ev_000053" role="Primary"/>
-      <noteref hlink="_note_000042"/>
+      <noteref hlink="_note_000041"/>
       <citationref hlink="_cit_000054"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000040" change="0" id="I0040">
+    <person handle="_ind_000039" change="0" id="I0039">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Бовдина</first>
       </name>
       <eventref hlink="_ev_000054" role="Primary"/>
       <childof hlink="_fam_000014"/>
-      <noteref hlink="_note_000043"/>
+      <noteref hlink="_note_000042"/>
       <citationref hlink="_cit_000055"/>
       <tagref hlink="_tag_000002"/>
     </person>
-    <person handle="_ind_000041" change="0" id="I0041">
+    <person handle="_ind_000040" change="0" id="I0040">
       <gender>F</gender>
       <name type="Birth Name">
         <first>Бовда/Бобда</first>
       </name>
       <eventref hlink="_ev_000055" role="Primary"/>
       <childof hlink="_fam_000016"/>
-      <noteref hlink="_note_000044"/>
+      <noteref hlink="_note_000043"/>
       <citationref hlink="_cit_000056"/>
       <tagref hlink="_tag_000002"/>
+    </person>
+    <person handle="_ind_000041" change="0" id="I0041">
+      <gender>M</gender>
+      <name type="Birth Name">
+        <first>Никифор</first>
+        <surname>Бовда</surname>
+      </name>
+      <eventref hlink="_ev_000056" role="Primary"/>
+      <parentin hlink="_fam_000016"/>
+      <noteref hlink="_note_000044"/>
+      <tagref hlink="_tag_000002"/>
+    </person>
+    <person handle="_ind_000042" change="0" id="I0042">
+      <gender>M</gender>
+      <name type="Birth Name">
+        <first>Захар</first>
+        <surname>Сильченко</surname>
+      </name>
+      <eventref hlink="_ev_000057" role="Primary"/>
+      <parentin hlink="_fam_000017"/>
+      <noteref hlink="_note_000045"/>
+      <tagref hlink="_tag_000001"/>
+    </person>
+    <person handle="_ind_000043" change="0" id="I0043">
+      <gender>M</gender>
+      <name type="Birth Name">
+        <first>Пётр</first>
+        <surname>Волков</surname>
+      </name>
+      <eventref hlink="_ev_000058" role="Primary"/>
+      <parentin hlink="_fam_000006"/>
+      <noteref hlink="_note_000046"/>
+      <tagref hlink="_tag_000001"/>
+    </person>
+    <person handle="_ind_000044" change="0" id="I0044">
+      <gender>M</gender>
+      <name type="Birth Name">
+        <first>Яков</first>
+        <surname>Павленко</surname>
+      </name>
+      <eventref hlink="_ev_000059" role="Primary"/>
+      <parentin hlink="_fam_000018"/>
+      <noteref hlink="_note_000047"/>
+      <tagref hlink="_tag_000001"/>
+    </person>
+    <person handle="_ind_000045" change="0" id="I0045">
+      <gender>M</gender>
+      <name type="Birth Name">
+        <first>Калина</first>
+        <surname>Мазий</surname>
+      </name>
+      <eventref hlink="_ev_000060" role="Primary"/>
+      <parentin hlink="_fam_000019"/>
+      <noteref hlink="_note_000048"/>
+      <tagref hlink="_tag_000001"/>
+    </person>
+    <person handle="_ind_000046" change="0" id="I0046">
+      <gender>M</gender>
+      <name type="Birth Name">
+        <first>Степан</first>
+        <surname>Яновский</surname>
+      </name>
+      <eventref hlink="_ev_000061" role="Primary"/>
+      <parentin hlink="_fam_000020"/>
+      <noteref hlink="_note_000049"/>
+      <tagref hlink="_tag_000001"/>
+    </person>
+    <person handle="_ind_000047" change="0" id="I0047">
+      <gender>M</gender>
+      <name type="Birth Name">
+        <first>Фёдор</first>
+        <surname>Гроза</surname>
+      </name>
+      <eventref hlink="_ev_000062" role="Primary"/>
+      <parentin hlink="_fam_000021"/>
+      <noteref hlink="_note_000050"/>
+      <tagref hlink="_tag_000001"/>
+    </person>
+    <person handle="_ind_000048" change="0" id="I0048" priv="1">
+      <gender>F</gender>
+      <name type="Birth Name">
+        <first>Островская</first>
+        <surname>Анна</surname>
+      </name>
+      <eventref hlink="_ev_000063" role="Primary"/>
+      <noteref hlink="_note_000051"/>
+      <tagref hlink="_tag_000004"/>
+    </person>
+    <person handle="_ind_000049" change="0" id="I0049" priv="1">
+      <gender>F</gender>
+      <name type="Birth Name">
+        <first>Таборидзе</first>
+        <surname>Наталья</surname>
+      </name>
+      <noteref hlink="_note_000052"/>
+      <tagref hlink="_tag_000004"/>
+    </person>
+    <person handle="_ind_000050" change="0" id="I0050" priv="1">
+      <gender>F</gender>
+      <name type="Birth Name">
+        <first>Маглакелидзе</first>
+        <surname>Нино</surname>
+      </name>
+      <noteref hlink="_note_000053"/>
+      <tagref hlink="_tag_000004"/>
     </person>
   </people>
   <families>
     <family handle="_fam_000001" change="0" id="F0001">
       <rel type="Married"/>
       <father hlink="_ind_000001"/>
-      <mother hlink="_ind_000017"/>
+      <mother hlink="_ind_000016"/>
       <tagref hlink="_tag_000001"/>
     </family>
     <family handle="_fam_000002" change="0" id="F0002">
@@ -1008,89 +1120,121 @@
     </family>
     <family handle="_fam_000005" change="0" id="F0005">
       <rel type="Married"/>
-      <father hlink="_ind_000013"/>
+      <father hlink="_ind_000026"/>
       <mother hlink="_ind_000011"/>
       <childref hlink="_ind_000003"/>
-      <tagref hlink="_tag_000001"/>
+      <tagref hlink="_tag_000002"/>
     </family>
     <family handle="_fam_000006" change="0" id="F0006">
-      <rel type="Unknown"/>
+      <rel type="Married"/>
+      <father hlink="_ind_000043"/>
       <mother hlink="_ind_000012"/>
       <childref hlink="_ind_000011"/>
       <tagref hlink="_tag_000001"/>
     </family>
     <family handle="_fam_000007" change="0" id="F0007">
       <rel type="Married"/>
-      <father hlink="_ind_000019"/>
-      <mother hlink="_ind_000018"/>
-      <childref hlink="_ind_000017"/>
+      <father hlink="_ind_000018"/>
+      <mother hlink="_ind_000017"/>
+      <childref hlink="_ind_000016"/>
       <tagref hlink="_tag_000001"/>
     </family>
     <family handle="_fam_000008" change="0" id="F0008">
       <rel type="Married"/>
-      <father hlink="_ind_000022"/>
-      <mother hlink="_ind_000023"/>
-      <childref hlink="_ind_000019"/>
+      <father hlink="_ind_000021"/>
+      <mother hlink="_ind_000022"/>
+      <childref hlink="_ind_000018"/>
       <tagref hlink="_tag_000001"/>
     </family>
     <family handle="_fam_000009" change="0" id="F0009">
       <rel type="Married"/>
-      <father hlink="_ind_000020"/>
-      <mother hlink="_ind_000021"/>
-      <childref hlink="_ind_000018"/>
+      <father hlink="_ind_000019"/>
+      <mother hlink="_ind_000020"/>
+      <childref hlink="_ind_000017"/>
       <tagref hlink="_tag_000001"/>
     </family>
     <family handle="_fam_000010" change="0" id="F0010">
       <rel type="Married"/>
-      <father hlink="_ind_000024"/>
-      <mother hlink="_ind_000025"/>
-      <childref hlink="_ind_000021"/>
+      <father hlink="_ind_000023"/>
+      <mother hlink="_ind_000024"/>
+      <childref hlink="_ind_000020"/>
       <tagref hlink="_tag_000001"/>
     </family>
     <family handle="_fam_000011" change="0" id="F0011">
       <rel type="Married"/>
-      <father hlink="_ind_000014"/>
-      <mother hlink="_ind_000016"/>
+      <father hlink="_ind_000013"/>
+      <mother hlink="_ind_000015"/>
       <tagref hlink="_tag_000001"/>
     </family>
     <family handle="_fam_000012" change="0" id="F0012">
       <rel type="Unknown"/>
-      <mother hlink="_ind_000015"/>
-      <childref hlink="_ind_000014"/>
+      <mother hlink="_ind_000014"/>
+      <childref hlink="_ind_000013"/>
       <tagref hlink="_tag_000001"/>
     </family>
     <family handle="_fam_000013" change="0" id="F0013">
       <rel type="Married"/>
-      <father hlink="_ind_000028"/>
-      <mother hlink="_ind_000029"/>
-      <childref hlink="_ind_000027"/>
-      <childref hlink="_ind_000030"/>
+      <father hlink="_ind_000027"/>
+      <mother hlink="_ind_000028"/>
+      <childref hlink="_ind_000026"/>
+      <childref hlink="_ind_000029"/>
       <tagref hlink="_tag_000002"/>
     </family>
     <family handle="_fam_000014" change="0" id="F0014">
       <rel type="Married"/>
-      <father hlink="_ind_000033"/>
-      <mother hlink="_ind_000034"/>
-      <eventref hlink="_ev_000056" role="Family"/>
-      <childref hlink="_ind_000028"/>
-      <childref hlink="_ind_000031"/>
-      <childref hlink="_ind_000038"/>
-      <childref hlink="_ind_000040"/>
+      <father hlink="_ind_000032"/>
+      <mother hlink="_ind_000033"/>
+      <eventref hlink="_ev_000064" role="Family"/>
+      <childref hlink="_ind_000027"/>
+      <childref hlink="_ind_000030"/>
+      <childref hlink="_ind_000037"/>
+      <childref hlink="_ind_000039"/>
       <tagref hlink="_tag_000002"/>
     </family>
     <family handle="_fam_000015" change="0" id="F0015">
       <rel type="Married"/>
-      <father hlink="_ind_000033"/>
-      <mother hlink="_ind_000035"/>
-      <childref hlink="_ind_000036"/>
+      <father hlink="_ind_000032"/>
+      <mother hlink="_ind_000034"/>
+      <childref hlink="_ind_000035"/>
       <tagref hlink="_tag_000002"/>
     </family>
     <family handle="_fam_000016" change="0" id="F0016">
       <rel type="Unknown"/>
-      <childref hlink="_ind_000033"/>
-      <childref hlink="_ind_000037"/>
-      <childref hlink="_ind_000041"/>
+      <father hlink="_ind_000041"/>
+      <childref hlink="_ind_000032"/>
+      <childref hlink="_ind_000036"/>
+      <childref hlink="_ind_000040"/>
       <tagref hlink="_tag_000002"/>
+    </family>
+    <family handle="_fam_000017" change="0" id="F0017">
+      <rel type="Unknown"/>
+      <father hlink="_ind_000042"/>
+      <childref hlink="_ind_000005"/>
+      <tagref hlink="_tag_000001"/>
+    </family>
+    <family handle="_fam_000018" change="0" id="F0018">
+      <rel type="Unknown"/>
+      <father hlink="_ind_000044"/>
+      <childref hlink="_ind_000021"/>
+      <tagref hlink="_tag_000001"/>
+    </family>
+    <family handle="_fam_000019" change="0" id="F0019">
+      <rel type="Unknown"/>
+      <father hlink="_ind_000045"/>
+      <childref hlink="_ind_000022"/>
+      <tagref hlink="_tag_000001"/>
+    </family>
+    <family handle="_fam_000020" change="0" id="F0020">
+      <rel type="Unknown"/>
+      <father hlink="_ind_000046"/>
+      <childref hlink="_ind_000023"/>
+      <tagref hlink="_tag_000001"/>
+    </family>
+    <family handle="_fam_000021" change="0" id="F0021">
+      <rel type="Unknown"/>
+      <father hlink="_ind_000047"/>
+      <childref hlink="_ind_000019"/>
+      <tagref hlink="_tag_000001"/>
     </family>
   </families>
   <citations>
@@ -1223,6 +1367,7 @@
       <page>T:A-0008</page>
       <confidence>2</confidence>
       <sourceref hlink="_src_000056"/>
+      <objref hlink="_obj_000019"/>
     </citation>
     <citation handle="_cit_000027" change="0" id="C0027">
       <page>T:A-0001</page>
@@ -1248,6 +1393,10 @@
       <page>T:A-0009</page>
       <confidence>2</confidence>
       <sourceref hlink="_src_000057"/>
+      <objref hlink="_obj_000014"/>
+      <objref hlink="_obj_000015"/>
+      <objref hlink="_obj_000016"/>
+      <objref hlink="_obj_000017"/>
     </citation>
     <citation handle="_cit_000032" change="0" id="C0032">
       <page>T:A-0002</page>
@@ -1278,11 +1427,41 @@
       <page>M:A-0044</page>
       <confidence>2</confidence>
       <sourceref hlink="_src_000044"/>
+      <objref hlink="_obj_000051"/>
+      <objref hlink="_obj_000052"/>
+      <objref hlink="_obj_000053"/>
+      <objref hlink="_obj_000055"/>
+      <objref hlink="_obj_000056"/>
+      <objref hlink="_obj_000057"/>
+      <objref hlink="_obj_000058"/>
+      <objref hlink="_obj_000059"/>
+      <objref hlink="_obj_000060"/>
+      <objref hlink="_obj_000061"/>
+      <objref hlink="_obj_000062"/>
+      <objref hlink="_obj_000063"/>
+      <objref hlink="_obj_000064"/>
+      <objref hlink="_obj_000065"/>
+      <objref hlink="_obj_000066"/>
     </citation>
     <citation handle="_cit_000038" change="0" id="C0038">
       <page>M:A-0044</page>
       <confidence>2</confidence>
       <sourceref hlink="_src_000044"/>
+      <objref hlink="_obj_000051"/>
+      <objref hlink="_obj_000052"/>
+      <objref hlink="_obj_000053"/>
+      <objref hlink="_obj_000055"/>
+      <objref hlink="_obj_000056"/>
+      <objref hlink="_obj_000057"/>
+      <objref hlink="_obj_000058"/>
+      <objref hlink="_obj_000059"/>
+      <objref hlink="_obj_000060"/>
+      <objref hlink="_obj_000061"/>
+      <objref hlink="_obj_000062"/>
+      <objref hlink="_obj_000063"/>
+      <objref hlink="_obj_000064"/>
+      <objref hlink="_obj_000065"/>
+      <objref hlink="_obj_000066"/>
     </citation>
     <citation handle="_cit_000039" change="0" id="C0039">
       <page>M:A-0045</page>
@@ -1697,57 +1876,91 @@
   <places>
     <placeobj handle="_pl_000001" change="0" id="P0001" type="Unknown">
       <ptitle>Луганск</ptitle>
+      <coord lat="48.5740" long="39.3078"/>
     </placeobj>
     <placeobj handle="_pl_000002" change="0" id="P0002" type="Unknown">
       <ptitle>Уразово</ptitle>
+      <coord lat="50.0750" long="38.0400"/>
     </placeobj>
     <placeobj handle="_pl_000003" change="0" id="P0003" type="Unknown">
       <ptitle>Уразово; Ворошиловград</ptitle>
+      <coord lat="50.0750" long="38.0400"/>
     </placeobj>
     <placeobj handle="_pl_000004" change="0" id="P0004" type="Unknown">
       <ptitle>сл. Уразово, Валуйский уезд, Воронежская губ.; г. Луганск</ptitle>
+      <coord lat="50.0750" long="38.0400"/>
     </placeobj>
     <placeobj handle="_pl_000005" change="0" id="P0005" type="Unknown">
       <ptitle>с. Уразово</ptitle>
+      <coord lat="50.0750" long="38.0400"/>
     </placeobj>
     <placeobj handle="_pl_000006" change="0" id="P0006" type="Unknown">
       <ptitle>Веселенькое (Веселенькая); Ворошиловград</ptitle>
+      <coord lat="48.6272" long="39.4611"/>
     </placeobj>
     <placeobj handle="_pl_000007" change="0" id="P0007" type="Unknown">
       <ptitle>Веселенькое</ptitle>
+      <coord lat="48.6272" long="39.4611"/>
     </placeobj>
     <placeobj handle="_pl_000008" change="0" id="P0008" type="Unknown">
       <ptitle>Ворошиловград (Луганск)</ptitle>
+      <coord lat="48.5740" long="39.3078"/>
     </placeobj>
     <placeobj handle="_pl_000009" change="0" id="P0009" type="Unknown">
       <ptitle>с. Хатнее Великобурлукского р-на Харьковской обл.; г. Луганск</ptitle>
+      <coord lat="50.1056" long="37.5472"/>
     </placeobj>
     <placeobj handle="_pl_000010" change="0" id="P0010" type="Unknown">
       <ptitle>с. Хатнее; г. Луганск</ptitle>
+      <coord lat="50.1056" long="37.5472"/>
     </placeobj>
     <placeobj handle="_pl_000011" change="0" id="P0011" type="Unknown">
       <ptitle>с. Хатнее; г. Харьков</ptitle>
+      <coord lat="50.1056" long="37.5472"/>
     </placeobj>
     <placeobj handle="_pl_000012" change="0" id="P0012" type="Unknown">
       <ptitle>с. Хатнее (рождение); с. Ольховатка (регистрация); г. Ворошиловград (смерть)</ptitle>
+      <coord lat="50.1056" long="37.5472"/>
     </placeobj>
     <placeobj handle="_pl_000013" change="0" id="P0013" type="Unknown">
       <ptitle>с. Хатнее</ptitle>
+      <coord lat="50.1056" long="37.5472"/>
     </placeobj>
     <placeobj handle="_pl_000014" change="0" id="P0014" type="Unknown">
       <ptitle>с. Ольховатка</ptitle>
+      <coord lat="50.1852" long="37.5181"/>
     </placeobj>
     <placeobj handle="_pl_000015" change="0" id="P0015" type="Unknown">
       <ptitle>г. Харьков</ptitle>
+      <coord lat="49.9935" long="36.2304"/>
     </placeobj>
     <placeobj handle="_pl_000016" change="0" id="P0016" type="Unknown">
       <ptitle>с. Малый Злеев, Репкинский р-н, Черниговская обл.; с. Веселовское, Александровский р-н, Ворошиловградская обл.</ptitle>
+      <coord lat="51.7086" long="30.8925"/>
     </placeobj>
     <placeobj handle="_pl_000017" change="0" id="P0017" type="Unknown">
       <ptitle>д. Новый Злеев, Городнянский уезд, Черниговская губ.; с. Веселовское, Александровский р-н, Ворошиловградская обл.</ptitle>
+      <coord lat="51.7086" long="30.8925"/>
     </placeobj>
     <placeobj handle="_pl_000018" change="0" id="P0018" type="Unknown">
       <ptitle>д. Новый Злеев, Городнянский уезд, Черниговская губ.</ptitle>
+      <coord lat="51.7086" long="30.8925"/>
+    </placeobj>
+    <placeobj handle="_pl_000019" change="0" id="P0019" type="Unknown">
+      <ptitle>сл. Уразово, Валуйский уезд, Воронежская губ.</ptitle>
+      <coord lat="50.0750" long="38.0400"/>
+    </placeobj>
+    <placeobj handle="_pl_000020" change="0" id="P0020" type="Unknown">
+      <ptitle>с. Весёленькое, Луганская обл.</ptitle>
+      <coord lat="48.6272" long="39.4611"/>
+    </placeobj>
+    <placeobj handle="_pl_000021" change="0" id="P0021" type="Unknown">
+      <ptitle>с. Хатнее, Волчанский уезд, Харьковская губ.</ptitle>
+      <coord lat="50.1056" long="37.5472"/>
+    </placeobj>
+    <placeobj handle="_pl_000022" change="0" id="P0022" type="Unknown">
+      <ptitle>с. Андреевка, Харьковская обл.</ptitle>
+      <coord lat="49.5333" long="36.6333"/>
     </placeobj>
   </places>
   <objects>
@@ -2074,24 +2287,21 @@
     <note handle="_note_000001" change="0" id="N0001" type="Research">
       <text>СВОДКА ДНК-ЯКОРЕЙ (Mykhailichenko / Pavlenko):
 1. Вадим Mykhailichenko (GEDmatch RZ8618873, GEDCOM 9154019):
-   - Анна Островская (FT6685720): Chr 4 B37 54,657,093–81,111,837, 23.5 cM, 4052 SNP, MRCA ~4.6 (с Татьяной 0 cM).
-   - Ветви Островской: Канченко (с 1791) / Чаговець (с 1685, Андріївка), Пожидаев/Жухарёва, Островский/Воловик, Мокрицкий/Коваленко.
+   - Анна Островская (FT6685720): Chr 4 B37 54,657,093–81,111,837, 23.5 cM, 4052 SNP, MRCA ~4.6.
 2. Татьяна Mykhailichenko / Павленко (GEDmatch KV7695467, GEDCOM 9027546):
-   - 25% кавказской ДНК: Natalia Taboridze (275.8 cM, 12 сегментов — золотой матч по линии деда/прадеда).
-   - GH3324738 (*Jana, 34.1 cM — Минская/Брестская обл.); ZD7649683 (Maglakelidze) — 0 cM.</text>
+   - Наталья Таборидзе (275.8 cM, 12 сегментов); Нино Маглакелидзе (16.5 cM).</text>
     </note>
     <note handle="_note_000002" change="0" id="N0002" type="Research">
-      <text>СТАТУС 15 АРХИВНЫХ ЗАПРОСОВ (на 2026-11-30):
-- Отправлены и ожидают ответа: ДАХО (REQ-0004/0005/0012, контроль 2026-12-20), РГВА (REQ-0015, отправлено 30.11.2026, контроль 2026-12-30), Дрезден (REQ-0013), Arolsen (REQ-0008), Bundesarchiv PA (REQ-0009).
-- Отложены/закрыты: ГАВО (санкции оплаты), ЦАМО (отложено до брака Федота Бовды), ГАРФ (replied_negative -&gt; РГВА), ГАБО (формальный отказ), МККК (приостановлено).</text>
+      <text>ПРОВЕРЕННЫЕ ТУПИКИ (NEGATIVE PROOFS):
+- ДАХО 40-128-88 (1916) и 40-128-56 (1903), Ольховатка: Хатнее не входило в приход.
+- ДАХО 40-110-200 (1818), с. Хатнее: все 27/27 браков прочитаны — целевых 4 фамилий нет.
+- ДАЛуО 62-1-1 (1811): с. Весёлое А. К. Юзбаша, д. Юрьевка, с. Николаевка — Волковых нет.
+- РГАДА ф. 1263 оп. 7 (Вязёмы) и оп. 4 (Сулость): Уразово нет.
+- M:P-0053 (Никифор Бовда-мл.): ОТОЗВАН в M-019 (венчался И.Т. Лысенко).</text>
     </note>
-    <note handle="_note_000003" change="0" id="N0003" type="Research">
-      <text>ПРОВЕРЕННЫЕ ТУПИКИ (NEGATIVE PROOFS — не дублировать в дереве):
-- ДАХО 40-128-88 (1916) и 40-128-56 (1903), Ольховатка: Хатнее не входило в приход (0 находок Яновской/Грозы).
-- ДАХО 40-110-200 (1818), с. Хатнее (Сошественская ц.): все 27/27 браков прочитаны — целевых 4 фамилий нет (0/27).
-- ДАЛуО 62-1-1 (1811): стр. 52 — с. Весёлое А. К. Юзбаша (не Весёленькое); стр. 57–59 — д. Юрьевка; стр. 60–72 — с. Николаевка. Волковых нет (0).
-- РГАДА ф. 1263 оп. 7 (Вязёмы) и оп. 4 (Сулость): Уразово нет. Описи 2, 3, 5 в работе.
-- P-0053 (Никифор Бовда-мл., 19.10.1886): ОТОЗВАН в M-019 (ошибка нумерации подгруппы M-017; венчался И.Т. Лысенко).</text>
+    <note handle="_note_000003" change="0" id="N0003" type="General">
+      <text>Chromosome,Start,End,cM,SNPs
+4,54657093,81111837,23.5,4052</text>
     </note>
     <note handle="_note_000004" change="0" id="N0004" type="Person Note">
       <text>ID: M:P-0016 (Слой 1)
@@ -2110,7 +2320,7 @@
     </note>
     <note handle="_note_000007" change="0" id="N0007" type="Person Note">
       <text>ID: M:P-0001 (Слой 1)
-Статус/род занятий: красноармеец
+Статус: красноармеец
 Факты: Даты 22.11.1915 и 1980 — из дерева MyHeritage (см. память чата 13.11.2026); отчество и Уразово подтверждены A-0001 и A-0015.
 Примечание: Дед Вадима по отцовской линии.</text>
     </note>
@@ -2135,7 +2345,7 @@
     </note>
     <note handle="_note_000012" change="0" id="N0012" type="Person Note">
       <text>ID: M:P-0008 (Слой 1)
-Статус/род занятий: красноармеец
+Статус: красноармеец
 Факты: Пропал без вести в марте 1943. Братство с P-0001 подтверждено фото A-0004 и словом Вадима 13.11.2026.
 Примечание: Брат Николая; опознан на фото A-0004 (будёновка, петлицы «20», значок «Ворошиловский стрелок»).</text>
     </note>
@@ -2146,7 +2356,7 @@
     </note>
     <note handle="_note_000014" change="0" id="N0014" type="Person Note">
       <text>ID: M:P-0002 (Слой 1)
-Статус/род занятий: красноармеец, 178 орзоп; демобилизована 31.07.1945
+Статус: красноармеец, 178 орзоп; демобилизована 31.07.1945
 Примечание: Бабушка Вадима по материнской линии (слово Вадима 13.11.2026). Жива в 1985 (награда). Похоронена на кладбище с. Весёленькое.</text>
     </note>
     <note handle="_note_000015" change="0" id="N0015" type="Person Note">
@@ -2154,170 +2364,201 @@
 Примечание: Мать Елены (красноармейская книжка, п. 8). Мать Елены (род. ок. 1890-1906, умерла).</text>
     </note>
     <note handle="_note_000016" change="0" id="N0016" type="Person Note">
-      <text>ID: M:P-0015 (Слой 1)
-Факты: Дерево MyHeritage «Mykhailichenko Family Tree»: Алексей Бовда — отец Натальи; отчество Натальи «Алексеевна» сходится.
-Примечание: Муж Елены Петровны Волковой (вывод из C-0029); отец Натальи.</text>
-    </note>
-    <note handle="_note_000017" change="0" id="N0017" type="Person Note">
       <text>ID: M:P-0011 (Слой 1)
 Факты: Стоит справа на семейном фото A-0026; сводный брат (по матери) Натальи — слово Вадима 13.11.2026.
 Примечание: Год рождения неизвестен.</text>
     </note>
-    <note handle="_note_000018" change="0" id="N0018" type="Person Note">
+    <note handle="_note_000017" change="0" id="N0017" type="Person Note">
       <text>ID: M:P-0012 (Слой 1)
 Факты: Сидит слева на семейном фото A-0026 — слово Вадима 13.11.2026.
 Примечание: Девичья фамилия неизвестна. Дата рождения 29.08.1957 — слово Вадима 13.11.2026, документа нет.</text>
     </note>
-    <note handle="_note_000019" change="0" id="N0019" type="Person Note">
+    <note handle="_note_000018" change="0" id="N0018" type="Person Note">
       <text>ID: M:P-0013 (Слой 1)
 Факты: Внизу в центре семейного фото A-0026 (девочка с большим бантом) — слово Вадима 13.11.2026.
 Примечание: Девичья фамилия Холод, в замужестве Черникова. Дата рождения 29.04.1976 — слово Вадима 13.11.2026, документа нет.</text>
     </note>
-    <note handle="_note_000020" change="0" id="N0020" type="Person Note">
+    <note handle="_note_000019" change="0" id="N0019" type="Person Note">
       <text>ID: T:P-0001 (Слой 1)
 Примечание: Дата и место рождения — из свидетельства о рождении (A-0006); ранее — из свидетельства о браке (дело archive-photos-2026-10-31).</text>
     </note>
-    <note handle="_note_000021" change="0" id="N0021" type="Person Note">
+    <note handle="_note_000020" change="0" id="N0020" type="Person Note">
       <text>ID: T:P-0002 (Слой 1)
-Статус/род занятий: ученица Хатнянской СШ № 8; колхоз «1 Травня»
+Статус: ученица Хатнянской СШ № 8; колхоз «1 Травня»
 Примечание: Дата рождения: 01.05.1942 по A-0001; A-0005 и A-0007 (исправлено 13.11.2026: прежнее чтение 01.02.1942 было ошибкой чтения). Паспорт ([данные скрыты]) подтверждает дату и место рождения. Брак с Виктором Васильевичем Павленко — 26.04.1962, Луганск. Место жительства — Луганск, [адрес скрыт] (исправлено 13.11.2026 по слову Вадима).</text>
     </note>
-    <note handle="_note_000022" change="0" id="N0022" type="Person Note">
+    <note handle="_note_000021" change="0" id="N0021" type="Person Note">
       <text>ID: T:P-0003 (Слой 1)
 Примечание: Дата рождения 02.07.1939 по A-0002; согласуется с возрастом 75 лет в A-0008.</text>
     </note>
-    <note handle="_note_000023" change="0" id="N0023" type="Person Note">
+    <note handle="_note_000022" change="0" id="N0022" type="Person Note">
       <text>ID: T:P-0004 (Слой 1)
-Статус/род занятий: красноармеец, санитар
+Статус: красноармеец, санитар
 Факты: Материнский дедушка Татьяны. Фамилия Гроза — прямая запись в свидетельстве о рождении Марии (A-0001); прежние чтения («Яновский», затем «без фамилии») были ошибками, исправлено 13.11.2026. Год рождения 1903, санитар, связь прекратилась 10.1941, дата выбытия 11.1943 — из рукописной пометки «XI-43» (A-0014, A-0015). Призыв: в скане «Кагановичский РВК 24.6.41» (в сводке — Дзержинский РВК). Жена по списку потерь — Медведева Екатерина Ивановна ([архивный адрес 1941 г. скрыт]); противоречие: в A-0001 жена Григория — Елена Тихоновна Яновская.
 Примечание: Материнский дедушка Татьяны. Фамилия Гроза — прямая запись в A-0001. Род. 1903, пропал без вести (связь с 10.1941; XI-43 по пометке).</text>
     </note>
-    <note handle="_note_000024" change="0" id="N0024" type="Person Note">
+    <note handle="_note_000023" change="0" id="N0023" type="Person Note">
       <text>ID: T:P-0005 (Слой 1)
 Примечание: Рождение — восстановленная запись 1938 г. (A-0003), происхождение слабее обычного. Смерть 04.02.1987 в возрасте 70 лет подтверждена двумя документами (A-0004 и A-0009) об одной актовой записи № 180. Исправлено 13.11.2026: прежнее чтение 1957/40 лет было ошибкой чтения.</text>
     </note>
-    <note handle="_note_000025" change="0" id="N0025" type="Person Note">
+    <note handle="_note_000024" change="0" id="N0024" type="Person Note">
       <text>ID: T:P-0006 (Слой 1)
 Примечание: Отцовский дедушка Татьяны. Даты жизни неизвестны.</text>
     </note>
-    <note handle="_note_000026" change="0" id="N0026" type="Person Note">
+    <note handle="_note_000025" change="0" id="N0025" type="Person Note">
       <text>ID: T:P-0007 (Слой 1)
 Примечание: Девичья фамилия — Мазий; в замужестве Павленко. Исправлено 13.11.2026: прежнее чтение «Камиловна» без фамилии было ошибкой чтения.</text>
     </note>
-    <note handle="_note_000027" change="0" id="N0027" type="Person Note">
+    <note handle="_note_000026" change="0" id="N0026" type="Person Note">
       <text>ID: T:P-0008 (Слой 1)
 Примечание: Материнский прадедушка Татьяны. Даты жизни неизвестны.</text>
     </note>
-    <note handle="_note_000028" change="0" id="N0028" type="Person Note">
+    <note handle="_note_000027" change="0" id="N0027" type="Person Note">
       <text>ID: T:P-0009 (Слой 1)
 Примечание: Материнская прабабушка Татьяны. Имя читается предположительно (Евдокия). Даты жизни неизвестны.</text>
     </note>
-    <note handle="_note_000029" change="0" id="N0029" type="Person Note">
+    <note handle="_note_000028" change="0" id="N0028" type="Person Note">
       <text>ID: T:P-0012 (Слой 1)
 Факты: Жена Григория Грозы — по именному списку потерь (ЦАМО ф. 58, оп. 977521, д. 584): «жена — Медведева Екатерина Ивановна, [адрес скрыт].11.2026: прежнее чтение улицы «Восточно-российская» было ошибкой). Противоречие: в свидетельстве о рождении Марии (A-0001) жена Григория — Елена Тихоновна Яновская.
 Примечание: Жена Григория Грозы по списку потерь; противоречие с A-0001 не разобрано.</text>
     </note>
-    <note handle="_note_000030" change="0" id="N0030" type="Person Note">
-      <text>ID: M:P-0037 (Слой 2)
-Статус/род занятий: слесарь, 6–7 кл.; ст. сержант, 2 отд. моторазведрота РО ЛенФ, 771 сп, 18 азсп, 204 фзсп; 2 ордена Славы III ст.
+    <note handle="_note_000029" change="0" id="N0029" type="Person Note">
+      <text>[КАНДИДАТ №1 — документальный мостик к Наталье 02.01.1949 ожидает подтверждения актом ЗАГС Луганска или ДНК]
+ID: M:P-0037 (Слой 2)
+Статус: слесарь, 6–7 кл.; ст. сержант, 2 отд. моторазведрота РО ЛенФ, 771 сп, 18 азсп, 204 фзсп; 2 ордена Славы III ст.
 Факты: Главный кандидат №1 на роль дедушки Вадима (отца Натальи Бовды P-0009). Род. 1922 (в карточке госпиталя 1921), с. М. Злеев Черниговской обл., проживал в с. Веселовское Александровского р-на, призван 20.09.1941 Александровским РВК. Два ордена Славы III ст., представление к ОВ II ст. 21.05.1945.
-Примечание: Выявлен M-005/M-006 на «Памяти народа» (person-hero38385032 и person-hero125630334). Единственный Алексей Бовда из Ворошиловградской области.
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+Примечание: Выявлен M-005/M-006 на «Памяти народа» (person-hero38385032 и person-hero125630334). Единственный Алексей Бовда из Ворошиловградской области.</text>
+    </note>
+    <note handle="_note_000030" change="0" id="N0030" type="Person Note">
+      <text>ID: M:P-0038 (Слой 2)
+Статус: казак д. Нового Злеева
+Факты: Отец Алексея Федотовича Бовды (P-0037) по ВПП 18 азсп/204 фзсп (A-0044). По метрике 1912 г. (A-0045, DGS 007783166, кадр 794) — казак д. Нового Злеева, муж Екатерины Никифоровой (P-0041). По метрике рождения (FS-M-014, A-0046, DGS 007783178, кадр 851, № 62 муж., ark:/61903/1:1:6XQD-Q4T1): род. 17.10.1884, крещ. 18.10.1884, родители — казак Антон Никифорович Бовда (P-0045) и Василиса Савельева (P-0046). Не путать с тёзкой Феодотом Платоновичем Бовдой (05.06.1884).
+Примечание: Потенциальный прадедушка Вадима по материнской линии; дата рождения и родители подтверждены сканом FS-M-014.</text>
     </note>
     <note handle="_note_000031" change="0" id="N0031" type="Person Note">
-      <text>ID: M:P-0038 (Слой 2)
-Статус/род занятий: казак д. Нового Злеева
-Факты: Отец Алексея Федотовича Бовды (P-0037) по ВПП 18 азсп/204 фзсп (A-0044). По метрике 1912 г. (A-0045, DGS 007783166, кадр 794) — казак д. Нового Злеева, муж Екатерины Никифоровой (P-0041). По метрике рождения (FS-M-014, A-0046, DGS 007783178, кадр 851, № 62 муж., ark:/61903/1:1:6XQD-Q4T1): род. 17.10.1884, крещ. 18.10.1884, родители — казак Антон Никифорович Бовда (P-0045) и Василиса Савельева (P-0046). Не путать с тёзкой Феодотом Платоновичем Бовдой (05.06.1884).
-Примечание: Потенциальный прадедушка Вадима по материнской линии; дата рождения и родители подтверждены сканом FS-M-014.
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+      <text>ID: M:P-0041 (Слой 2)
+Статус: казачка (жена казака)
+Факты: Законная жена казака д. Нового Злеева Федота Антоновича Бовды (P-0038), мать Александры (1912) по метрической записи о рождении 18.08.1912 (DGS 007783166, кадр 794, FS-M-012).
+Примечание: Девичья фамилия уточняется по браку P-0038 в д. 2049 (1901–1909).</text>
     </note>
     <note handle="_note_000032" change="0" id="N0032" type="Person Note">
-      <text>ID: M:P-0041 (Слой 2)
-Статус/род занятий: казачка (жена казака)
-Факты: Законная жена казака д. Нового Злеева Федота Антоновича Бовды (P-0038), мать Александры (1912) по метрической записи о рождении 18.08.1912 (DGS 007783166, кадр 794, FS-M-012).
-Примечание: Девичья фамилия уточняется по браку P-0038 в д. 2049 (1901–1909).
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
-    </note>
-    <note handle="_note_000033" change="0" id="N0033" type="Person Note">
       <text>ID: M:P-0042 (Слой 2)
 Факты: Род. 18.08.1912 (крещ. 19.08.1912, DGS 007783166, кадр 794), ум. 19.12.1912 (погреб. 20.12.1912 в возрасте 4 мес., DGS 007783166, кадр 834). Дочь казака д. Нового Злеева Федота Антоновича Бовды.
-Примечание: Умерла в младенчестве (FS-M-012).
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+Примечание: Умерла в младенчестве (FS-M-012).</text>
     </note>
-    <note handle="_note_000034" change="0" id="N0034" type="Person Note">
+    <note handle="_note_000033" change="0" id="N0033" type="Person Note">
       <text>ID: M:P-0043 (Слой 2)
 Факты: Род. 06.01.1886, крещена 07.01.1886 (DGS 007783178, кадр 941, № 4 жен., FS-M-014); родители — казак Антон Никифорович Бовда (P-0045) и Василиса Савельева (P-0046). Венчалась 06.02.1905 в возрасте 19 лет с Тимофеем Стефановичем Прищепой (DGS 007783171, кадр 295, № 2, FS-M-012). Родная сестра P-0038 подтверждена документально.
-Примечание: Родная сестра Федота Антоновича Бовды (FS-M-014).
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+Примечание: Родная сестра Федота Антоновича Бовды (FS-M-014).</text>
+    </note>
+    <note handle="_note_000034" change="0" id="N0034" type="Person Note">
+      <text>ID: M:P-0044 (Слой 2)
+Статус: казак д. Нового Злеева
+Факты: Казак д. Нового Злеева, восприемник (крёстный) при крещении Александры Федотовны Бовды 19.08.1912 (DGS 007783166, кадр 794, FS-M-012). Возможный двоюродный брат или близкий родственник P-0038.
+Примечание: Уточнить степень родства с P-0038 по метрикам 1875–1900 гг.</text>
     </note>
     <note handle="_note_000035" change="0" id="N0035" type="Person Note">
-      <text>ID: M:P-0044 (Слой 2)
-Статус/род занятий: казак д. Нового Злеева
-Факты: Казак д. Нового Злеева, восприемник (крёстный) при крещении Александры Федотовны Бовды 19.08.1912 (DGS 007783166, кадр 794, FS-M-012). Возможный двоюродный брат или близкий родственник P-0038.
-Примечание: Уточнить степень родства с P-0038 по метрикам 1875–1900 гг.
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+      <text>ID: M:P-0045 (Слой 2)
+Статус: казак д. Нового Злеева
+Факты: Казак д. Нового Злеева, отец Федота (17.10.1884, DGS 007783178 кадр 851), Татьяны (06.01.1886, кадр 941) и Параскевы (09.10.1894, DGS 007783184 кадр 312) по метрикам Воскресенской ц. с. Новый Злеев (FS-M-014).
+Примечание: Прапрадед Вадима по линии Бовды (при подтверждении тождества P-0037 = P-0015).</text>
     </note>
     <note handle="_note_000036" change="0" id="N0036" type="Person Note">
-      <text>ID: M:P-0045 (Слой 2)
-Статус/род занятий: казак д. Нового Злеева
-Факты: Казак д. Нового Злеева, отец Федота (17.10.1884, DGS 007783178 кадр 851), Татьяны (06.01.1886, кадр 941) и Параскевы (09.10.1894, DGS 007783184 кадр 312) по метрикам Воскресенской ц. с. Новый Злеев (FS-M-014).
-Примечание: Прапрадед Вадима по линии Бовды (при подтверждении тождества P-0037 = P-0015).
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+      <text>ID: M:P-0046 (Слой 2)
+Статус: казачка (жена казака)
+Факты: Первая законная жена казака Антона Никифоровича Бовды (P-0045), мать Федота (17.10.1884) и Татьяны (06.01.1886) по метрикам FS-M-014. Умерла между 01.1886 и 10.1894 (к рождению Параскевы в 1894 г. у Антона вторая жена Матрона Емельянова).
+Примечание: Найти запись о смерти (1886–1894) и браке с P-0045.</text>
     </note>
     <note handle="_note_000037" change="0" id="N0037" type="Person Note">
-      <text>ID: M:P-0046 (Слой 2)
-Статус/род занятий: казачка (жена казака)
-Факты: Первая законная жена казака Антона Никифоровича Бовды (P-0045), мать Федота (17.10.1884) и Татьяны (06.01.1886) по метрикам FS-M-014. Умерла между 01.1886 и 10.1894 (к рождению Параскевы в 1894 г. у Антона вторая жена Матрона Емельянова).
-Примечание: Найти запись о смерти (1886–1894) и браке с P-0045.
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+      <text>ID: M:P-0047 (Слой 2)
+Статус: казачка (жена казака)
+Факты: Вторая законная жена казака Антона Никифоровича Бовды (P-0045), мать Параскевы (09.10.1894, DGS 007783184, кадр 312, № 67 жен., FS-M-014).
+Примечание: Мачеха Федота Антоновича (P-0038).</text>
     </note>
     <note handle="_note_000038" change="0" id="N0038" type="Person Note">
-      <text>ID: M:P-0047 (Слой 2)
-Статус/род занятий: казачка (жена казака)
-Факты: Вторая законная жена казака Антона Никифоровича Бовды (P-0045), мать Параскевы (09.10.1894, DGS 007783184, кадр 312, № 67 жен., FS-M-014).
-Примечание: Мачеха Федота Антоновича (P-0038).
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
-    </note>
-    <note handle="_note_000039" change="0" id="N0039" type="Person Note">
       <text>ID: M:P-0048 (Слой 2)
 Факты: Род. и крещена 09.10.1894 (DGS 007783184, кадр 312, № 67 жен., FS-M-014). Дочь казака Антона Никифоровича Бовды (P-0045) и его второй жены Матроны Емельяновой (P-0047).
-Примечание: Единокровная сестра P-0038.
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+Примечание: Единокровная сестра P-0038.</text>
+    </note>
+    <note handle="_note_000039" change="0" id="N0039" type="Person Note">
+      <text>ID: M:P-0049 (Слой 2)
+Статус: казак д. Нового Злеева
+Факты: Казак д. Нового Злеева, род. ок. 1857 г., венчался 24.05.1876 (19 лет) с Анной Михайловной Бовдиной (20 лет, род. ок. 1856) по записи DGS 007783157, кадр 614, № 19 (подтверждено сканами FS-M-019); отец Емелиана (05.01.1886, DGS 007783178, кадр 941). Брат P-0045 и P-0054.
+Примечание: Проверить рождение ~1857 г. и ревизию.</text>
     </note>
     <note handle="_note_000040" change="0" id="N0040" type="Person Note">
-      <text>ID: M:P-0049 (Слой 2)
-Статус/род занятий: казак д. Нового Злеева
-Факты: Казак д. Нового Злеева, род. ок. 1857 г., венчался 24.05.1876 (19 лет) с Анной Михайловной Бовдиной (20 лет, род. ок. 1856) по записи DGS 007783157, кадр 614, № 19 (подтверждено сканами FS-M-019); отец Емелиана (05.01.1886, DGS 007783178, кадр 941). Брат P-0045 и P-0054.
-Примечание: Проверить рождение ~1857 г. и ревизию.
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+      <text>ID: M:P-0050 (Слой 2)
+Статус: казак д. Нового Злеева
+Факты: Казак д. Нового Злеева, венчался первым браком 21.04.1896 в возрасте 23 лет (род. ок. 1872–1873) с девицей Иустинией Михайловой Леоненко (19 лет по основному кадру M-017 vs 20 в M-016) по записи Воскресенской ц. с. Новый Злеев (DGS 007783184, кадр 458, № 11, FS-M-016/M-017). Отчество отца в записи не указано — связь с P-0045 остаётся hypothesis.
+Примечание: Проверить рождение ~1872–1873 г. для уточнения отчества отца (Антон Никифорович или тёзка).</text>
     </note>
     <note handle="_note_000041" change="0" id="N0041" type="Person Note">
-      <text>ID: M:P-0050 (Слой 2)
-Статус/род занятий: казак д. Нового Злеева
-Факты: Казак д. Нового Злеева, венчался первым браком 21.04.1896 в возрасте 23 лет (род. ок. 1872–1873) с девицей Иустинией Михайловой Леоненко (19 лет по основному кадру M-017 vs 20 в M-016) по записи Воскресенской ц. с. Новый Злеев (DGS 007783184, кадр 458, № 11, FS-M-016/M-017). Отчество отца в записи не указано — связь с P-0045 остаётся hypothesis.
-Примечание: Проверить рождение ~1872–1873 г. для уточнения отчества отца (Антон Никифорович или тёзка).
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+      <text>ID: M:P-0051 (Слой 2)
+Статус: казак д. Нового Злеева
+Факты: Казак д. Нового Злеева, жена Матрона Емельянова, дети: Татьяна (род. 05.01.1897, крещ. 06.01.1897, DGS 007783184, кадр 480, № 2, FS-M-016/M-017), Михаил (род. 29.07.1906, индекс FS M-017), Ольга (индекс FS M-017). Загадка совпадения имени жены с 2-й женой P-0045 (P-0047): из-за православного запрета брака с мачехой вероятны два разных Антона Бовды в селе.
+Примечание: НЕ сливать с сыновьями P-0045 до проверки брака и рождений до 1884 г.</text>
     </note>
     <note handle="_note_000042" change="0" id="N0042" type="Person Note">
-      <text>ID: M:P-0051 (Слой 2)
-Статус/род занятий: казак д. Нового Злеева
-Факты: Казак д. Нового Злеева, жена Матрона Емельянова, дети: Татьяна (род. 05.01.1897, крещ. 06.01.1897, DGS 007783184, кадр 480, № 2, FS-M-016/M-017), Михаил (род. 29.07.1906, индекс FS M-017), Ольга (индекс FS M-017). Загадка совпадения имени жены с 2-й женой P-0045 (P-0047): из-за православного запрета брака с мачехой вероятны два разных Антона Бовды в селе.
-Примечание: НЕ сливать с сыновьями P-0045 до проверки брака и рождений до 1884 г.
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+      <text>ID: M:P-0052 (Слой 2)
+Статус: казачка д. Нового Злеева
+Факты: Казачка д. Нового Злеева, род. ок. 1876 г., венчалась первым браком 21.04.1896 в 20 лет (DGS 007783184, кадр 458, № 10 — в один день и на одном листе с P-0050 № 11, M-017) с Михаилом Федоровичем Конычем (21 г.). Вероятная сестра P-0050 и P-0038.
+Примечание: Проверить рождение ~1876 г. для уточнения отчества отца.</text>
     </note>
     <note handle="_note_000043" change="0" id="N0043" type="Person Note">
-      <text>ID: M:P-0052 (Слой 2)
-Статус/род занятий: казачка д. Нового Злеева
-Факты: Казачка д. Нового Злеева, род. ок. 1876 г., венчалась первым браком 21.04.1896 в 20 лет (DGS 007783184, кадр 458, № 10 — в один день и на одном листе с P-0050 № 11, M-017) с Михаилом Федоровичем Конычем (21 г.). Вероятная сестра P-0050 и P-0038.
-Примечание: Проверить рождение ~1876 г. для уточнения отчества отца.
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+      <text>ID: M:P-0054 (Слой 2)
+Статус: казачка д. Нового Злеева
+Факты: Казачка д. Нового Злеева, род. ок. 1865 г., венчалась 30.10.1883 (18 лет) с Яковом Семёновичем Титенко (18 лет) по записи DGS 007783157, кадр 1003, № 23 (FS-M-019). Сестра Антона (P-0045) и Василия (P-0049) Никифоровичей Бовд.
+Примечание: Проверить рождение ~1865 г. и восприемников.</text>
     </note>
     <note handle="_note_000044" change="0" id="N0044" type="Person Note">
-      <text>ID: M:P-0054 (Слой 2)
-Статус/род занятий: казачка д. Нового Злеева
-Факты: Казачка д. Нового Злеева, род. ок. 1865 г., венчалась 30.10.1883 (18 лет) с Яковом Семёновичем Титенко (18 лет) по записи DGS 007783157, кадр 1003, № 23 (FS-M-019). Сестра Антона (P-0045) и Василия (P-0049) Никифоровичей Бовд.
-Примечание: Проверить рождение ~1865 г. и восприемников.
-ВНИМАНИЕ (Слой 2 — кандидат): связь с confirmed ядром ожидает подтверждения актовой записи ЗАГС 1949 г. (рождение Натальи Бовды).</text>
+      <text>ID: FAT:BOVDA_NIKIFOR (Слой 2)
+Статус: Известен документально по отчеству детей
+Факты: Известен документально по отчеству детей; даты жизни требуют архивного поиска.</text>
+    </note>
+    <note handle="_note_000045" change="0" id="N0045" type="Person Note">
+      <text>ID: FAT:SILCHENKO_ZAKHAR (Слой 1)
+Статус: Известен документально по отчеству детей
+Факты: Известен документально по отчеству детей; даты жизни требуют архивного поиска.</text>
+    </note>
+    <note handle="_note_000046" change="0" id="N0046" type="Person Note">
+      <text>ID: FAT:VOLKOV_PYOTR (Слой 1)
+Статус: Известен документально по отчеству детей
+Факты: Известен документально по отчеству детей; даты жизни требуют архивного поиска.</text>
+    </note>
+    <note handle="_note_000047" change="0" id="N0047" type="Person Note">
+      <text>ID: FAT:PAVLENKO_YAKOV (Слой 1)
+Статус: Известен документально по отчеству детей
+Факты: Известен документально по отчеству детей; даты жизни требуют архивного поиска.</text>
+    </note>
+    <note handle="_note_000048" change="0" id="N0048" type="Person Note">
+      <text>ID: FAT:MAZIY_KALINA (Слой 1)
+Статус: Известен документально по отчеству детей
+Факты: Известен документально по отчеству детей; даты жизни требуют архивного поиска.</text>
+    </note>
+    <note handle="_note_000049" change="0" id="N0049" type="Person Note">
+      <text>ID: FAT:YANOVSKY_STEPAN (Слой 1)
+Статус: Известен документально по отчеству детей
+Факты: Известен документально по отчеству детей; даты жизни требуют архивного поиска.</text>
+    </note>
+    <note handle="_note_000050" change="0" id="N0050" type="Person Note">
+      <text>ID: FAT:GROZA_FYODOR (Слой 1)
+Статус: Известен документально по отчеству детей
+Факты: Известен документально по отчеству детей; даты жизни требуют архивного поиска.</text>
+    </note>
+    <note handle="_note_000051" change="0" id="N0051" type="Person Note">
+      <text>ID: DNA:OSTROVSKA (Слой 3)
+Статус: ДНК-матч
+Факты: ДНК-матч Вадима Mykhailichenko (GEDmatch FT6685720, дерево 6713952). Общий сегмент: Chr 4 B37 54,657,093–81,111,837, 23.5 cM, 4052 SNP, MRCA ~4.6 поколений. Ветви: Чаговец (с 1685), Канченко (с 1791), Пожидаев, Островский, Мокрицкий.</text>
+    </note>
+    <note handle="_note_000052" change="0" id="N0052" type="Person Note">
+      <text>ID: DNA:TABORIDZE (Слой 3)
+Статус: ДНК-матч
+Факты: Золотой ДНК-матч Татьяны Mykhailichenko / Павленко (275.8 cM, 12 сегментов; гипотеза H-005 — кавказская ветка по деду/прадеду).</text>
+    </note>
+    <note handle="_note_000053" change="0" id="N0053" type="Person Note">
+      <text>ID: DNA:MAGLAKELIDZE (Слой 3)
+Статус: ДНК-матч
+Факты: ДНК-матч Татьяны Mykhailichenko / Павленко (16.5 cM, грузинский кластер).</text>
     </note>
   </notes>
 </database>
