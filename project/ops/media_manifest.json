@@ -1102,5 +1102,131 @@
     "folder": "restored-photos",
     "filename": "sergey-kholod-portrait.jpg",
     "size": 1303804
+  },
+  {
+    "rel": "CDIAC-57-1-6/CDIAC_57-1-6_ark900v_901_1696_Vasko_Bovda.jpg",
+    "folder": "CDIAC-57-1-6",
+    "filename": "CDIAC_57-1-6_ark900v_901_1696_Vasko_Bovda.jpg",
+    "size": 971983
+  },
+  {
+    "rel": "DAHO-40-110-200/DAHO_40-110-200_p1465_Groza_1818_crop.png",
+    "folder": "DAHO-40-110-200",
+    "filename": "DAHO_40-110-200_p1465_Groza_1818_crop.png",
+    "size": 150216
+  },
+  {
+    "rel": "FS-M-022/FS-M-022_Frame716_IosifBovda1767.pdf",
+    "folder": "FS-M-022",
+    "filename": "FS-M-022_Frame716_IosifBovda1767.pdf",
+    "size": 611248
+  },
+  {
+    "rel": "FS-M-022/FS-M-022_Frame851_Marriages1880.pdf",
+    "folder": "FS-M-022",
+    "filename": "FS-M-022_Frame851_Marriages1880.pdf",
+    "size": 2037861
+  },
+  {
+    "rel": "FS-M-023/FS-M-023_Fedot1884_Rec62_Left.pdf",
+    "folder": "FS-M-023",
+    "filename": "FS-M-023_Fedot1884_Rec62_Left.pdf",
+    "size": 1116768
+  },
+  {
+    "rel": "FS-M-023/FS-M-023_Fedot1884_Rec62_Right.pdf",
+    "folder": "FS-M-023",
+    "filename": "FS-M-023_Fedot1884_Rec62_Right.pdf",
+    "size": 1308302
+  },
+  {
+    "rel": "FS-M-023/FS-M-023_Lopatina_Title_1767_Frame709.pdf",
+    "folder": "FS-M-023",
+    "filename": "FS-M-023_Lopatina_Title_1767_Frame709.pdf",
+    "size": 477726
+  },
+  {
+    "rel": "FS-M-023/FS-M-023_SimonBovda_Lopatina_1760_Frame694.pdf",
+    "folder": "FS-M-023",
+    "filename": "FS-M-023_SimonBovda_Lopatina_1760_Frame694.pdf",
+    "size": 1764261
+  },
+  {
+    "rel": "FS-M-023/FS-M-023_Zmei_Title_1740_Frame942.pdf",
+    "folder": "FS-M-023",
+    "filename": "FS-M-023_Zmei_Title_1740_Frame942.pdf",
+    "size": 1511941
+  },
+  {
+    "rel": "FS-M-023/FS-M-023_Zmei_Title_1760_Frame731.pdf",
+    "folder": "FS-M-023",
+    "filename": "FS-M-023_Zmei_Title_1760_Frame731.pdf",
+    "size": 1238640
+  },
+  {
+    "rel": "FS-M-023/FS-M-023_Zmei_Title_1771_Frame229.pdf",
+    "folder": "FS-M-023",
+    "filename": "FS-M-023_Zmei_Title_1771_Frame229.pdf",
+    "size": 399337
+  },
+  {
+    "rel": "FS-M-024/FS-M-024_Lopatina1760_Frame693.pdf",
+    "folder": "FS-M-024",
+    "filename": "FS-M-024_Lopatina1760_Frame693.pdf",
+    "size": 675145
+  },
+  {
+    "rel": "FS-M-024/FS-M-024_Lopatina1760_Frame694.pdf",
+    "folder": "FS-M-024",
+    "filename": "FS-M-024_Lopatina1760_Frame694.pdf",
+    "size": 904073
+  },
+  {
+    "rel": "FS-M-024/FS-M-024_Lopatina1760_Frame696.pdf",
+    "folder": "FS-M-024",
+    "filename": "FS-M-024_Lopatina1760_Frame696.pdf",
+    "size": 878250
+  },
+  {
+    "rel": "FS-M-024/FS-M-024_Lopatina1760_Frame706.pdf",
+    "folder": "FS-M-024",
+    "filename": "FS-M-024_Lopatina1760_Frame706.pdf",
+    "size": 915353
+  },
+  {
+    "rel": "FS-M-024/FS-M-024_Lopatina1760_Frame708.pdf",
+    "folder": "FS-M-024",
+    "filename": "FS-M-024_Lopatina1760_Frame708.pdf",
+    "size": 891784
+  },
+  {
+    "rel": "FS-M-024/FS-M-024_Lopatina1767_Frame716.pdf",
+    "folder": "FS-M-024",
+    "filename": "FS-M-024_Lopatina1767_Frame716.pdf",
+    "size": 730104
+  },
+  {
+    "rel": "FS-M-024/FS-M-024_Lopatina1767_Title709_Fit.pdf",
+    "folder": "FS-M-024",
+    "filename": "FS-M-024_Lopatina1767_Title709_Fit.pdf",
+    "size": 620936
+  },
+  {
+    "rel": "FS-M-024/FS-M-024_Lopatina1767_Title709_Zoom.pdf",
+    "folder": "FS-M-024",
+    "filename": "FS-M-024_Lopatina1767_Title709_Zoom.pdf",
+    "size": 661734
+  },
+  {
+    "rel": "FS-M-025/FS-M-025_Andrey1896_Rec13_Left.pdf",
+    "folder": "FS-M-025",
+    "filename": "FS-M-025_Andrey1896_Rec13_Left.pdf",
+    "size": 1196686
+  },
+  {
+    "rel": "FS-M-025/FS-M-025_Andrey1896_Rec13_Right.pdf",
+    "folder": "FS-M-025",
+    "filename": "FS-M-025_Andrey1896_Rec13_Right.pdf",
+    "size": 1642700
   }
 ]
