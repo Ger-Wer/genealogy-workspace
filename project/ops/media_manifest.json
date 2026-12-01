@@ -1228,5 +1228,125 @@
     "folder": "FS-M-025",
     "filename": "FS-M-025_Andrey1896_Rec13_Right.pdf",
     "size": 1642700
+  },
+  {
+    "rel": "DAHO-31-141-128/arb_p528.jpg",
+    "folder": "DAHO-31-141-128",
+    "filename": "arb_p528.jpg",
+    "size": 1340562
+  },
+  {
+    "rel": "DAHO-31-141-128/arb_p552.jpg",
+    "folder": "DAHO-31-141-128",
+    "filename": "arb_p552.jpg",
+    "size": 1315053
+  },
+  {
+    "rel": "DAHO-31-141-128/arb_p554.jpg",
+    "folder": "DAHO-31-141-128",
+    "filename": "arb_p554.jpg",
+    "size": 1384012
+  },
+  {
+    "rel": "DAHO-31-141-128/arb_p558.jpg",
+    "folder": "DAHO-31-141-128",
+    "filename": "arb_p558.jpg",
+    "size": 1134054
+  },
+  {
+    "rel": "DAHO-31-141-128/arb_p559.jpg",
+    "folder": "DAHO-31-141-128",
+    "filename": "arb_p559.jpg",
+    "size": 1164410
+  },
+  {
+    "rel": "DAHO-31-141-128/arb_p560.jpg",
+    "folder": "DAHO-31-141-128",
+    "filename": "arb_p560.jpg",
+    "size": 1190617
+  },
+  {
+    "rel": "DAHO-31-141-128/arb_p564.jpg",
+    "folder": "DAHO-31-141-128",
+    "filename": "arb_p564.jpg",
+    "size": 1172212
+  },
+  {
+    "rel": "FS-M-026/FS-M-026_Mikhailovka1850_Maziyev_Frame196_M.pdf",
+    "folder": "FS-M-026",
+    "filename": "FS-M-026_Mikhailovka1850_Maziyev_Frame196_M.pdf",
+    "size": 240807
+  },
+  {
+    "rel": "FS-M-026/FS-M-026_Mikhailovka1850_Title_Frame195.pdf",
+    "folder": "FS-M-026",
+    "filename": "FS-M-026_Mikhailovka1850_Title_Frame195.pdf",
+    "size": 429295
+  },
+  {
+    "rel": "FS-M-026/FS-M-026_Rogozianka1850_Add_Title_Frame242.pdf",
+    "folder": "FS-M-026",
+    "filename": "FS-M-026_Rogozianka1850_Add_Title_Frame242.pdf",
+    "size": 234528
+  },
+  {
+    "rel": "FS-M-026/FS-M-026_Rogozianka1858_Groza_Gavriil_Frame335_M.pdf",
+    "folder": "FS-M-026",
+    "filename": "FS-M-026_Rogozianka1858_Groza_Gavriil_Frame335_M.pdf",
+    "size": 223969
+  },
+  {
+    "rel": "FS-M-026/FS-M-026_Rogozianka1858_Groza_Gavriil_Frame336_F.pdf",
+    "folder": "FS-M-026",
+    "filename": "FS-M-026_Rogozianka1858_Groza_Gavriil_Frame336_F.pdf",
+    "size": 460997
+  },
+  {
+    "rel": "FS-M-026/FS-M-026_Rogozianka1858_Groza_Kirill_Frame287_M.pdf",
+    "folder": "FS-M-026",
+    "filename": "FS-M-026_Rogozianka1858_Groza_Kirill_Frame287_M.pdf",
+    "size": 477181
+  },
+  {
+    "rel": "FS-M-026/FS-M-026_Rogozianka1858_Groza_Kirill_Frame288_F.pdf",
+    "folder": "FS-M-026",
+    "filename": "FS-M-026_Rogozianka1858_Groza_Kirill_Frame288_F.pdf",
+    "size": 500173
+  },
+  {
+    "rel": "FS-M-026/FS-M-026_Rogozianka1858_Title_Part1_Frame280.pdf",
+    "folder": "FS-M-026",
+    "filename": "FS-M-026_Rogozianka1858_Title_Part1_Frame280.pdf",
+    "size": 333921
+  },
+  {
+    "rel": "FS-M-026/FS-M-026_Rogozianka1858_Title_Part2_Frame321.pdf",
+    "folder": "FS-M-026",
+    "filename": "FS-M-026_Rogozianka1858_Title_Part2_Frame321.pdf",
+    "size": 202644
+  },
+  {
+    "rel": "FS-M-029/FS-M-029_DGS102203179_NovayaAleksandrovka_Title_Frame2.pdf",
+    "folder": "FS-M-029",
+    "filename": "FS-M-029_DGS102203179_NovayaAleksandrovka_Title_Frame2.pdf",
+    "size": 285820
+  },
+  {
+    "rel": "FS-M-029/FS-M-029_GWAR_Moisey_Markovich_Card.pdf",
+    "folder": "FS-M-029",
+    "filename": "FS-M-029_GWAR_Moisey_Markovich_Card.pdf",
+    "size": 499224
+  },
+  {
+    "rel": "FS-M-029/FS-M-029_GWAR_Tikhon_Stepanovich_Card.pdf",
+    "folder": "FS-M-029",
+    "filename": "FS-M-029_GWAR_Tikhon_Stepanovich_Card.pdf",
+    "size": 446683
+  },
+  {
+    "rel": "FS-M-029/FS-M-029_GWAR_Timofey_Stepanovich_Card.pdf",
+    "folder": "FS-M-029",
+    "filename": "FS-M-029_GWAR_Timofey_Stepanovich_Card.pdf",
+    "size": 1562031
   }
 ]
