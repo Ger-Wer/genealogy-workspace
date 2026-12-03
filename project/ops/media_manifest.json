@@ -1378,5 +1378,35 @@
     "folder": "FS-M-042",
     "filename": "M042-k552-crop.pdf",
     "size": 443985
+  },
+  {
+    "rel": "FS-M-043/M043-khatnie-k320-fam40.pdf",
+    "folder": "FS-M-043",
+    "filename": "M043-khatnie-k320-fam40.pdf",
+    "size": 107752
+  },
+  {
+    "rel": "FS-M-043/M043-khatnie-pavlenko-female.pdf",
+    "folder": "FS-M-043",
+    "filename": "M043-khatnie-pavlenko-female.pdf",
+    "size": 97579
+  },
+  {
+    "rel": "FS-M-043/M043-khatnie-k325.pdf",
+    "folder": "FS-M-043",
+    "filename": "M043-khatnie-k325.pdf",
+    "size": 104474
+  },
+  {
+    "rel": "FS-M-043/M043-rogozianka-k366-totals.pdf",
+    "folder": "FS-M-043",
+    "filename": "M043-rogozianka-k366-totals.pdf",
+    "size": 106953
+  },
+  {
+    "rel": "FS-M-043/M043-k547-fam3.pdf",
+    "folder": "FS-M-043",
+    "filename": "M043-k547-fam3.pdf",
+    "size": 138106
   }
 ]
