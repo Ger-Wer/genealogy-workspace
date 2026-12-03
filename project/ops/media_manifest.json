@@ -1426,5 +1426,29 @@
     "folder": "FS-M-044",
     "filename": "M044-d1101-inventory-k800-fit.pdf",
     "size": 1167969
+  },
+  {
+    "rel": "FS-M-045/M045-khatnie-d233-groza-k352-clean.pdf",
+    "folder": "FS-M-045",
+    "filename": "M045-khatnie-d233-groza-k352-clean.pdf",
+    "size": 1368718
+  },
+  {
+    "rel": "FS-M-045/M045-khatnie-d233-female-k201.pdf",
+    "folder": "FS-M-045",
+    "filename": "M045-khatnie-d233-female-k201.pdf",
+    "size": 1447498
+  },
+  {
+    "rel": "FS-M-045/M045-khatnie-d233-groza-k359-clean.pdf",
+    "folder": "FS-M-045",
+    "filename": "M045-khatnie-d233-groza-k359-clean.pdf",
+    "size": 2470673
+  },
+  {
+    "rel": "FS-M-045/M045-khatnie-d233-k203-fam359-female.pdf",
+    "folder": "FS-M-045",
+    "filename": "M045-khatnie-d233-k203-fam359-female.pdf",
+    "size": 1279815
   }
 ]
