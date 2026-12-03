@@ -1408,5 +1408,23 @@
     "folder": "FS-M-043",
     "filename": "M043-k547-fam3.pdf",
     "size": 138106
+  },
+  {
+    "rel": "FS-M-044/M044-khatnie-d233-groza-k352-zoom.pdf",
+    "folder": "FS-M-044",
+    "filename": "M044-khatnie-d233-groza-k352-zoom.pdf",
+    "size": 1158447
+  },
+  {
+    "rel": "FS-M-044/M044-khatnie-d233-groza-k359-zoom.pdf",
+    "folder": "FS-M-044",
+    "filename": "M044-khatnie-d233-groza-k359-zoom.pdf",
+    "size": 1164227
+  },
+  {
+    "rel": "FS-M-044/M044-d1101-inventory-k800-fit.pdf",
+    "folder": "FS-M-044",
+    "filename": "M044-d1101-inventory-k800-fit.pdf",
+    "size": 1167969
   }
 ]
