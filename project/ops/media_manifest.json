@@ -1654,5 +1654,245 @@
     "folder": "M-054-commons",
     "filename": "M054-747-p384-marriage1-back.jpg",
     "size": 606536
+  },
+  {
+    "rel": "M-055-commons/M055-759-p331-death3-rubizhansky-face.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-759-p331-death3-rubizhansky-face.jpg",
+    "size": 715424
+  },
+  {
+    "rel": "M-055-commons/M055-759-p332-death3-rubizhansky-back.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-759-p332-death3-rubizhansky-back.jpg",
+    "size": 672407
+  },
+  {
+    "rel": "M-055-commons/M055-759-p345-death10-pavlenko-face.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-759-p345-death10-pavlenko-face.jpg",
+    "size": 740336
+  },
+  {
+    "rel": "M-055-commons/M055-759-p346-death10-pavlenko-back.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-759-p346-death10-pavlenko-back.jpg",
+    "size": 729432
+  },
+  {
+    "rel": "M-055-commons/M055-7612-p34-death5-pavlenko-face.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-7612-p34-death5-pavlenko-face.jpg",
+    "size": 727466
+  },
+  {
+    "rel": "M-055-commons/M055-7612-p35-death5-pavlenko-back.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-7612-p35-death5-pavlenko-back.jpg",
+    "size": 713117
+  },
+  {
+    "rel": "M-055-commons/M055-7612-p42-death9-pavlenko-face.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-7612-p42-death9-pavlenko-face.jpg",
+    "size": 699834
+  },
+  {
+    "rel": "M-055-commons/M055-7612-p43-death9-pavlenko-back.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-7612-p43-death9-pavlenko-back.jpg",
+    "size": 691666
+  },
+  {
+    "rel": "M-055-commons/M055-7612-p58-death17-rubizhansky-face.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-7612-p58-death17-rubizhansky-face.jpg",
+    "size": 575242
+  },
+  {
+    "rel": "M-055-commons/M055-7612-p59-death17-rubizhansky-back.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-7612-p59-death17-rubizhansky-back.jpg",
+    "size": 548125
+  },
+  {
+    "rel": "M-055-commons/M055-7613-p319-marr8-gaydamaka-face.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-7613-p319-marr8-gaydamaka-face.jpg",
+    "size": 705761
+  },
+  {
+    "rel": "M-055-commons/M055-7613-p320-marr8-gaydamaka-back.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-7613-p320-marr8-gaydamaka-back.jpg",
+    "size": 694371
+  },
+  {
+    "rel": "M-055-commons/M055-7713-p412-death12-rubizhansky-face.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-7713-p412-death12-rubizhansky-face.jpg",
+    "size": 580072
+  },
+  {
+    "rel": "M-055-commons/M055-7713-p413-death12-rubizhansky-back.jpg",
+    "folder": "M-055-commons",
+    "filename": "M055-7713-p413-death12-rubizhansky-back.jpg",
+    "size": 561331
+  },
+  {
+    "rel": "M-055-commons/arb-1a-act37-patronymic.jpg",
+    "folder": "M-055-commons",
+    "filename": "arb-1a-act37-patronymic.jpg",
+    "size": 132209
+  },
+  {
+    "rel": "M-055-commons/arb-1b-act37-applicant.jpg",
+    "folder": "M-055-commons",
+    "filename": "arb-1b-act37-applicant.jpg",
+    "size": 253691
+  },
+  {
+    "rel": "M-055-commons/arb-1c-act37-signature.jpg",
+    "folder": "M-055-commons",
+    "filename": "arb-1c-act37-signature.jpg",
+    "size": 120738
+  },
+  {
+    "rel": "M-055-commons/arb-2a-act15-bride-village.jpg",
+    "folder": "M-055-commons",
+    "filename": "arb-2a-act15-bride-village.jpg",
+    "size": 147672
+  },
+  {
+    "rel": "M-055-commons/arb-2b-act16-groom-name.jpg",
+    "folder": "M-055-commons",
+    "filename": "arb-2b-act16-groom-name.jpg",
+    "size": 229225
+  },
+  {
+    "rel": "M-055-commons/arb-2c-act16-bride-name.jpg",
+    "folder": "M-055-commons",
+    "filename": "arb-2c-act16-bride-name.jpg",
+    "size": 211869
+  },
+  {
+    "rel": "M-055-commons/arb-3-act8-child-name.jpg",
+    "folder": "M-055-commons",
+    "filename": "arb-3-act8-child-name.jpg",
+    "size": 199124
+  },
+  {
+    "rel": "M-055-commons/arb-4a-act11-month.jpg",
+    "folder": "M-055-commons",
+    "filename": "arb-4a-act11-month.jpg",
+    "size": 75440
+  },
+  {
+    "rel": "M-055-commons/arb-4b-act12-month-control.jpg",
+    "folder": "M-055-commons",
+    "filename": "arb-4b-act12-month-control.jpg",
+    "size": 102912
+  },
+  {
+    "rel": "M-057-commons/M057-10073-p2-title.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-10073-p2-title.jpg",
+    "size": 501381
+  },
+  {
+    "rel": "M-057-commons/M057-10073-p3-inventory.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-10073-p3-inventory.jpg",
+    "size": 449695
+  },
+  {
+    "rel": "M-057-commons/M057-7394-p307-act108-hura-nadiya.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-7394-p307-act108-hura-nadiya.jpg",
+    "size": 1360387
+  },
+  {
+    "rel": "M-057-commons/M057-7394-p320-act39-pavlenko-varvara.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-7394-p320-act39-pavlenko-varvara.jpg",
+    "size": 1401766
+  },
+  {
+    "rel": "M-057-commons/M057-7394-p321-act41-42-pavlenko-yevheniy-petro.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-7394-p321-act41-42-pavlenko-yevheniy-petro.jpg",
+    "size": 1420784
+  },
+  {
+    "rel": "M-057-commons/M057-7394-p322-act43-44-pavlenko-serhiy-pavlo.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-7394-p322-act43-44-pavlenko-serhiy-pavlo.jpg",
+    "size": 1485979
+  },
+  {
+    "rel": "M-057-commons/M057-7394-p323-act46-47-pavlenko-hryhoriy-maziy-marusia.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-7394-p323-act46-47-pavlenko-hryhoriy-maziy-marusia.jpg",
+    "size": 1372762
+  },
+  {
+    "rel": "M-057-commons/M057-7394-p331-act72-sakhno-pavlenko-mother.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-7394-p331-act72-sakhno-pavlenko-mother.jpg",
+    "size": 1471766
+  },
+  {
+    "rel": "M-057-commons/M057-7394-p334-act81-maziy-marusia.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-7394-p334-act81-maziy-marusia.jpg",
+    "size": 1407580
+  },
+  {
+    "rel": "M-057-commons/M057-7394-p335-act82-pavlenko-kateryna.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-7394-p335-act82-pavlenko-kateryna.jpg",
+    "size": 1427482
+  },
+  {
+    "rel": "M-057-commons/M057-7394-p339-act96-hroza-lyubka.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-7394-p339-act96-hroza-lyubka.jpg",
+    "size": 1463039
+  },
+  {
+    "rel": "M-057-commons/M057-7394-p342-shypuvatska-start.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-7394-p342-shypuvatska-start.jpg",
+    "size": 1320909
+  },
+  {
+    "rel": "M-057-commons/M057-744-p13-act3-duplicate.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-744-p13-act3-duplicate.jpg",
+    "size": 931736
+  },
+  {
+    "rel": "M-057-commons/M057-744-p43-act18-maziy-vasyl-face.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-744-p43-act18-maziy-vasyl-face.jpg",
+    "size": 997742
+  },
+  {
+    "rel": "M-057-commons/M057-744-p44-act18-maziy-vasyl-reverse.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-744-p44-act18-maziy-vasyl-reverse.jpg",
+    "size": 843647
+  },
+  {
+    "rel": "M-057-commons/M057-744-p45-next-council-start.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-744-p45-next-council-start.jpg",
+    "size": 982216
+  },
+  {
+    "rel": "M-057-commons/M057-744-p7-act1-late-registration-1937.jpg",
+    "folder": "M-057-commons",
+    "filename": "M057-744-p7-act1-late-registration-1937.jpg",
+    "size": 934213
   }
 ]
