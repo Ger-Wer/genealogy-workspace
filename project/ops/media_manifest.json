@@ -1480,5 +1480,47 @@
     "folder": "FS-M-047",
     "filename": "M047-d164-k303-rogozianka1816-title-zoom.pdf",
     "size": 144293
+  },
+  {
+    "rel": "M-052-commons/M052-7395-p462-acts53-56.jpg",
+    "folder": "M-052-commons",
+    "filename": "M052-7395-p462-acts53-56.jpg",
+    "size": 1398816
+  },
+  {
+    "rel": "M-052-commons/M052-73114-p249-maziy-mykhailo-front.jpg",
+    "folder": "M-052-commons",
+    "filename": "M052-73114-p249-maziy-mykhailo-front.jpg",
+    "size": 576912
+  },
+  {
+    "rel": "M-052-commons/M052-73114-p250-maziy-mykhailo-back.jpg",
+    "folder": "M-052-commons",
+    "filename": "M052-73114-p250-maziy-mykhailo-back.jpg",
+    "size": 390446
+  },
+  {
+    "rel": "M-052-commons/M052-7395-p461-acts49-52.jpg",
+    "folder": "M-052-commons",
+    "filename": "M052-7395-p461-acts49-52.jpg",
+    "size": 1410215
+  },
+  {
+    "rel": "M-052-commons/M052-7395-p230-acts68-71.jpg",
+    "folder": "M-052-commons",
+    "filename": "M052-7395-p230-acts68-71.jpg",
+    "size": 1338142
+  },
+  {
+    "rel": "M-052-commons/M052-7395-p224-acts44-47.jpg",
+    "folder": "M-052-commons",
+    "filename": "M052-7395-p224-acts44-47.jpg",
+    "size": 1386337
+  },
+  {
+    "rel": "M-052-commons/M052-7395-p229-acts64-67.jpg",
+    "folder": "M-052-commons",
+    "filename": "M052-7395-p229-acts64-67.jpg",
+    "size": 1326880
   }
 ]
