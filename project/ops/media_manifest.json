@@ -2392,5 +2392,17 @@
     "folder": "M-059-commons",
     "filename": "arb-778-p458-actnum-3x.jpg",
     "size": 89486
+  },
+  {
+    "rel": "M-060-commons/M060-r194-bovda-marriage1949-no4-p425-face-1920.jpg",
+    "folder": "M-060-commons",
+    "filename": "M060-r194-bovda-marriage1949-no4-p425-face-1920.jpg",
+    "size": 669773
+  },
+  {
+    "rel": "M-060-commons/M060-r194-bovda-marriage1949-no4-p426-back-1920.jpg",
+    "folder": "M-060-commons",
+    "filename": "M060-r194-bovda-marriage1949-no4-p426-back-1920.jpg",
+    "size": 734959
   }
 ]
