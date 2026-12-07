@@ -88,22 +88,22 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
-      {/* Верхняя навигация в лёгком стиле SoFA */}
-      <header className="sticky top-0 z-30 h-16 border-b border-slate-200/80 dark:border-[var(--border)] bg-white/90 dark:bg-[var(--surface)]/95 backdrop-blur px-3 sm:px-5 flex items-center justify-between gap-2">
+      {/* Единая навигационная шапка SoFA (56px) */}
+      <header className="sticky top-0 z-30 h-14 border-b border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-md px-3 sm:px-5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-3 lg:gap-5 min-w-0">
           <button
             type="button"
             onClick={() => setTab('overview')}
-            className="flex items-center gap-2 text-left cursor-pointer shrink-0"
+            className="flex items-center gap-2.5 text-left cursor-pointer shrink-0"
           >
-            <div className="w-8 h-8 rounded-xl bg-slate-900 dark:bg-[#1B6B4A] text-white flex items-center justify-center font-serif-display text-lg font-bold">
-              М
+            <div className="w-8 h-8 rounded-lg bg-[#2563eb] text-white flex items-center justify-center text-sm font-bold tracking-tight">
+              M
             </div>
             <div className="hidden xl:block">
-              <div className="font-serif-display text-lg font-bold leading-none">
+              <div className="text-sm font-semibold tracking-tight leading-none text-[var(--text)]">
                 Mykhailichenko &amp; Pavlenko
               </div>
-              <div className="text-[10px] text-[var(--muted)] tracking-wide">1742–2026</div>
+              <div className="text-[11px] text-[var(--muted)] tabular-nums mt-0.5">1742–2026</div>
             </div>
           </button>
 
@@ -115,13 +115,13 @@ export default function App() {
                   key={id}
                   type="button"
                   onClick={() => setTab(id)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                     active
-                      ? 'bg-slate-900 dark:bg-slate-700 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-[var(--muted)] hover:text-slate-900 dark:hover:text-[var(--text)] hover:bg-slate-100 dark:hover:bg-[var(--surface-2)]'
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] font-semibold'
+                      : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] border border-transparent'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{label}</span>
                 </button>
               );
@@ -136,22 +136,22 @@ export default function App() {
               const target = selectedPerson?.id ?? (relationToId || 'FAT:BOVDA_NIKIFOR');
               openRelationOnCanvas(target);
             }}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
               tab === 'tree' && treeMode === 'relation'
-                ? 'border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-200'
-                : 'border-slate-200 dark:border-[var(--border)] bg-slate-50 dark:bg-[var(--surface-2)] text-slate-700 dark:text-slate-200 hover:bg-slate-100'
+                ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
+                : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-secondary)] hover:bg-[var(--border)]/50'
             }`}
           >
-            <GitMerge className="w-3.5 h-3.5" />
+            <GitMerge className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Связь</span>
           </button>
 
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-[var(--border)] bg-slate-50 dark:bg-[var(--surface-2)] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--text)] transition cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--text)] transition cursor-pointer"
           >
-            <Search className="w-3.5 h-3.5" />
+            <Search className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Поиск</span>
             <kbd className="hidden sm:inline rounded bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-mono border border-[var(--border)]">
               ⌘K
@@ -162,9 +162,9 @@ export default function App() {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Включить светлую тему' : 'Включить тёмную тему'}
-            className="rounded-xl border border-slate-200 dark:border-[var(--border)] bg-slate-50 dark:bg-[var(--surface-2)] p-2 hover:bg-slate-100 dark:hover:bg-[var(--border)]/50 transition cursor-pointer"
+            className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-1.5 hover:bg-[var(--border)]/50 transition cursor-pointer"
           >
-            {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+            {isDark ? <Sun className="w-4 h-4 text-blue-400" /> : <Moon className="w-4 h-4 text-[var(--muted)]" />}
           </button>
         </div>
       </header>
@@ -226,7 +226,7 @@ export default function App() {
         )}
       </main>
 
-      {/* Правая панель-досье персоны */}
+      {/* Чистое белое досье персоны в стиле SoFA */}
       <PersonDrawer
         person={selectedPerson}
         personsById={personsById}
@@ -243,7 +243,7 @@ export default function App() {
         }}
       />
 
-      {/* Модальный просмотрщик сканов (Split-view + SVG-подсветки + Линии-выноски + Разметка) */}
+      {/* Модальный просмотрщик сканов */}
       <MediaViewerModal
         media={activeMedia}
         gallery={

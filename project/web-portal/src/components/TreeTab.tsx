@@ -1225,7 +1225,7 @@ export function TreeTab({
   const toPerson = personsById[relationToId];
 
   return (
-    <div className="relative h-[calc(100vh-4rem)] w-full overflow-hidden select-none bg-[#ffffff] dark:bg-[#111318]">
+    <div className="relative h-[calc(100vh-3.5rem)] w-full overflow-hidden select-none bg-[var(--surface)]">
       {/* Лёгкий точечный фон холста в стиле macOS / SoFA */}
       <div
         aria-hidden="true"
@@ -1350,7 +1350,7 @@ export function TreeTab({
                   y1={m.y}
                   x2={m.x2}
                   y2={m.y}
-                  stroke={m.isCandidate ? '#f59e0b' : '#cbd5e1'}
+                  stroke={m.isCandidate ? '#94a3b8' : '#cbd5e1'}
                   strokeWidth={isHighlighted ? 2.2 : 1.5}
                   strokeOpacity={opacity}
                   strokeDasharray={m.isCandidate ? '4 3' : undefined}
@@ -1362,9 +1362,9 @@ export function TreeTab({
               const isHighlighted =
                 hoveredId !== null && ed.relatedIds.includes(hoveredId);
               const strokeColor = isHighlighted
-                ? '#3b82f6'
+                ? '#2563eb'
                 : ed.isCandidate
-                ? '#d97706'
+                ? '#94a3b8'
                 : '#cbd5e1';
               const opacity = hoveredId === null ? (ed.isCandidate ? 0.85 : 0.95) : isHighlighted ? 1 : 0.2;
               return (
@@ -1387,14 +1387,14 @@ export function TreeTab({
                         width={56}
                         height={18}
                         rx={9}
-                        fill="#fffbeb"
-                        stroke="#f59e0b"
+                        fill="#f8fafc"
+                        stroke="#cbd5e1"
                         strokeWidth={1}
                       />
                       <text
                         textAnchor="middle"
                         y={3.5}
-                        fill="#b45309"
+                        fill="#64748b"
                         fontSize={10}
                         fontWeight={600}
                       >
@@ -1454,12 +1454,12 @@ export function TreeTab({
                     dimmed ? 'opacity-25' : 'opacity-100'
                   } ${
                     isRootCard || isSelected
-                      ? 'bg-[#eff6ff] dark:bg-blue-950/60 border-[1.5px] border-[#60a5fa] shadow-[0_2px_8px_rgba(59,130,246,0.16)]'
+                      ? 'bg-[#eff6ff] dark:bg-blue-950/60 border-[1.5px] border-[#2563eb] shadow-[0_2px_8px_rgba(37,99,235,0.14)]'
                       : isRelated
-                      ? 'bg-white dark:bg-slate-900 border-[1.5px] border-blue-400 shadow-md'
+                      ? 'bg-white dark:bg-slate-900 border-[1.5px] border-[#2563eb] shadow-md'
                       : isCandidate
-                      ? 'bg-white dark:bg-slate-900 border border-dashed border-amber-400/90 shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:shadow-md'
-                      : 'bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-700 shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:shadow-md hover:border-slate-300'
+                      ? 'bg-[#f8fafc] dark:bg-slate-900/90 border border-dashed border-[#cbd5e1] dark:border-slate-600 shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-md'
+                      : 'bg-white dark:bg-slate-900 border border-[#e5e7eb] dark:border-slate-700 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-slate-300'
                   }`}
                 >
                   {/* 1. Квадратный аватар 32×32 */}
@@ -1651,7 +1651,7 @@ export function TreeTab({
                       onClick={() => setShowCandidates((v) => !v)}
                       className={`min-h-[28px] inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium cursor-pointer ${
                         showCandidates
-                          ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'
+                          ? 'border-[#bfdbfe] bg-[#eff6ff] dark:bg-blue-950/60 text-[#2563eb] dark:text-blue-300'
                           : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600'
                       }`}
                     >
@@ -1682,8 +1682,8 @@ export function TreeTab({
                   }}
                   className={`min-h-[28px] inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition ${
                     isGrowing
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90'
+                      ? 'bg-slate-600 text-white'
+                      : 'bg-[#2563eb] text-white hover:bg-[#1d4ed8]'
                   }`}
                 >
                   {isGrowing ? (

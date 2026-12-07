@@ -430,7 +430,7 @@ export function MediaViewerModal({
                     }}
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                       annotateMode
-                        ? 'border-[#1B6B4A] bg-[#1B6B4A] text-white'
+                        ? 'border-[#2563eb] bg-[#2563eb] text-white'
                         : 'border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-2)]'
                     }`}
                   >
@@ -523,7 +523,7 @@ export function MediaViewerModal({
                 }
                 panDragRef.current.active = false;
               }}
-              className={`relative lg:w-[68%] h-[50vh] lg:h-full bg-slate-100 dark:bg-stone-950/95 flex overflow-hidden select-none ${
+              className={`relative lg:w-[68%] h-[50vh] lg:h-full bg-slate-100 dark:bg-slate-950/95 flex overflow-hidden select-none ${
                 annotateMode ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing'
               }`}
             >
@@ -543,7 +543,7 @@ export function MediaViewerModal({
                       alt={media.title}
                       draggable={false}
                       onLoad={() => setImgLoadedTick((t) => t + 1)}
-                      className="block max-h-[78vh] max-w-full w-auto h-auto object-contain rounded-lg shadow-lg ring-1 ring-slate-200/90 dark:ring-stone-700"
+                      className="block max-h-[78vh] max-w-full w-auto h-auto object-contain rounded-lg shadow-lg ring-1 ring-slate-200/90 dark:ring-slate-700"
                     />
 
                     {/* SVG оверлей жёлтых рамок внутри трансформируемого скана */}
@@ -606,8 +606,8 @@ export function MediaViewerModal({
                             y={Math.min(drawing.startY, drawing.curY)}
                             width={Math.abs(drawing.curX - drawing.startX)}
                             height={Math.abs(drawing.curY - drawing.startY)}
-                            fill="rgba(27, 107, 74, 0.25)"
-                            stroke="#1B6B4A"
+                            fill="rgba(37, 99, 235, 0.22)"
+                            stroke="#2563eb"
                             strokeWidth={0.45}
                             strokeDasharray="1 0.8"
                             vectorEffect="non-scaling-stroke"
@@ -620,7 +620,7 @@ export function MediaViewerModal({
                             width={draftRect.w}
                             height={draftRect.h}
                             fill="rgba(250, 204, 21, 0.38)"
-                            stroke="#1B6B4A"
+                            stroke="#2563eb"
                             strokeWidth={0.5}
                             vectorEffect="non-scaling-stroke"
                           />
@@ -643,7 +643,7 @@ export function MediaViewerModal({
               {showCalloutRail && (
                 <div
                   ref={railRef}
-                  className="hidden lg:block w-[236px] shrink-0 relative bg-slate-50/70 dark:bg-stone-900/60 border-l border-slate-200/70 dark:border-stone-800"
+                  className="hidden lg:block w-[236px] shrink-0 relative bg-slate-50/70 dark:bg-slate-900/60 border-l border-slate-200/70 dark:border-slate-800"
                 >
                   {callouts.map((c) => {
                     const p = personsById[c.hl.personId];
@@ -745,7 +745,7 @@ export function MediaViewerModal({
               )}
 
               {annotateMode && (
-                <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg bg-[#1B6B4A]/95 text-white px-3 py-1.5 text-xs shadow-lg">
+                <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg bg-[#2563eb]/95 text-white px-3 py-1.5 text-xs shadow-lg">
                   Зажмите левую кнопку мыши и обведите строку или лицо на скане
                 </div>
               )}
@@ -756,10 +756,10 @@ export function MediaViewerModal({
               {/* Паспорт скана */}
               <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/60 p-3.5 space-y-1.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#1B6B4A] text-white px-2.5 py-0.5 text-[10px] font-semibold">
+                  <span className="rounded-full bg-[#eff6ff] border border-[#bfdbfe] text-[#2563eb] px-2.5 py-0.5 text-[10px] font-semibold">
                     {ann?.docType || (media.type === 'pdf' ? 'Архивный PDF' : 'Архивный скан / фото')}
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--muted)]">
+                  <span className="tabular-nums text-[11px] text-[var(--muted)]">
                     {ann?.date || media.year || 'Без даты'}
                   </span>
                 </div>
@@ -770,8 +770,8 @@ export function MediaViewerModal({
 
               {/* Форма сохранения новой разметки (если нарисована рамка) */}
               {annotateMode && draftRect && (
-                <div className="rounded-xl border-2 border-[#1B6B4A] bg-[#1B6B4A]/5 p-3.5 space-y-2.5 text-xs">
-                  <div className="font-semibold text-[#1B6B4A] dark:text-emerald-300">
+                <div className="rounded-xl border-2 border-[#2563eb] bg-[#eff6ff]/70 dark:bg-blue-950/30 p-3.5 space-y-2.5 text-xs">
+                  <div className="font-semibold text-[#2563eb] dark:text-blue-300">
                     Новая подсветка ({draftRect.x}%, {draftRect.y}%, {draftRect.w}×{draftRect.h}%)
                   </div>
                   <select
@@ -804,7 +804,7 @@ export function MediaViewerModal({
                     <button
                       type="button"
                       onClick={handleAddHighlight}
-                      className="rounded-lg bg-[#1B6B4A] text-white px-3 py-1.5 font-medium cursor-pointer hover:opacity-90"
+                      className="rounded-lg bg-[#2563eb] text-white px-3 py-1.5 font-medium cursor-pointer hover:bg-[#1d4ed8]"
                     >
                       Добавить рамку
                     </button>
@@ -826,9 +826,9 @@ export function MediaViewerModal({
                   <button
                     type="button"
                     onClick={handleCopyJson}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] px-2.5 py-1 font-medium hover:border-[#1B6B4A] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] px-2.5 py-1 font-medium hover:border-[#2563eb] cursor-pointer"
                   >
-                    {copiedJson ? <Check className="w-3.5 h-3.5 text-[#1B6B4A]" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedJson ? <Check className="w-3.5 h-3.5 text-[#2563eb]" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedJson ? 'Скопировано!' : 'Скопировать JSON'}</span>
                   </button>
                 </div>
@@ -836,7 +836,7 @@ export function MediaViewerModal({
 
               {/* Упомянутые на скане / Хто є хто */}
               <section className="space-y-2">
-                <h2 className="font-serif-display text-lg font-bold border-b border-[var(--border)] pb-1">
+                <h2 className="text-base font-semibold border-b border-[var(--border)] pb-1.5">
                   {combinedHighlights.length > 0
                     ? `Предки на странице (${combinedHighlights.length})`
                     : `Связанные персоны (${linkedPersons.length})`}
@@ -874,11 +874,11 @@ export function MediaViewerModal({
                                 <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-amber-600 text-white text-[10px] font-bold shrink-0">
                                   {idx + 1}
                                 </span>
-                                <span className="text-xs font-semibold truncate hover:text-[#1B6B4A]">
+                                <span className="text-xs font-semibold truncate hover:text-[#2563eb]">
                                   {hl.label}
                                 </span>
                               </div>
-                              <div className="text-[11px] text-[#C26D1F] font-medium mt-0.5 pl-5">
+                              <div className="text-[11px] text-[#2563eb] font-medium mt-0.5 pl-5">
                                 {hl.role}
                               </div>
                               {hl.quote && (
@@ -917,10 +917,10 @@ export function MediaViewerModal({
                           onClose();
                           onSelectPerson(p);
                         }}
-                        className="w-full flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] px-3 py-2 text-left text-xs font-medium hover:border-[#1B6B4A] hover:bg-[var(--surface-2)] transition cursor-pointer"
+                        className="w-full flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] px-3 py-2 text-left text-xs font-medium hover:border-[#2563eb] hover:bg-[var(--surface-2)] transition cursor-pointer"
                       >
                         <span className="inline-flex items-center gap-1.5 truncate">
-                          <User className="w-3.5 h-3.5 text-[#1B6B4A] shrink-0" />
+                          <User className="w-3.5 h-3.5 text-[#2563eb] shrink-0" />
                           {p.fullName}
                         </span>
                         <span className="text-[11px] text-[var(--muted)] shrink-0">
@@ -936,17 +936,17 @@ export function MediaViewerModal({
 
               {/* Транскрипция и расшифровка */}
               <section className="space-y-2">
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-1">
-                  <h2 className="font-serif-display text-lg font-bold flex items-center gap-1.5">
-                    <FileText className="w-4 h-4 text-[#1B6B4A]" />
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                  <h2 className="text-base font-semibold flex items-center gap-1.5">
+                    <FileText className="w-4 h-4 text-[#2563eb]" />
                     Транскрипция
                   </h2>
                   <button
                     type="button"
                     onClick={() => handleCopyText(displayTranscription)}
-                    className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[11px] hover:border-[#1B6B4A] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[11px] hover:border-[#2563eb] cursor-pointer"
                   >
-                    {copiedText ? <Check className="w-3 h-3 text-[#1B6B4A]" /> : <Copy className="w-3 h-3" />}
+                    {copiedText ? <Check className="w-3 h-3 text-[#2563eb]" /> : <Copy className="w-3 h-3" />}
                     <span>{copiedText ? 'Скопировано' : 'Копировать текст'}</span>
                   </button>
                 </div>

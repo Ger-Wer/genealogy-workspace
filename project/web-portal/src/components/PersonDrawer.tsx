@@ -1,5 +1,7 @@
-import { Calendar, Clock, Crosshair, FileText, GitMerge, MapPin, ShieldAlert, Users, X } from 'lucide-react';
+import { useMemo } from 'react';
+import { ArrowLeft, ArrowUpRight, FileText, X } from 'lucide-react';
 import type { MediaItem, Person } from '../types';
+import { getInitials } from '../utils/personFormat';
 
 interface PersonDrawerProps {
   person: Person | null;
@@ -17,6 +19,15 @@ function extractSortYear(dateStr: string): number {
   return m ? parseInt(m[1], 10) : 9999;
 }
 
+function getLeadSummary(text: string): string {
+  const clean = text.trim();
+  if (!clean) return '';
+  const sentences = clean.split(/(?<=[.!?])\s+/);
+  const picked = sentences.slice(0, 2).join(' ');
+  if (picked.length <= 240) return picked;
+  return `${picked.slice(0, 237).trimEnd()}…`;
+}
+
 export function PersonDrawer({
   person,
   personsById,
@@ -27,20 +38,23 @@ export function PersonDrawer({
   onFindRelation,
   onSetAsRoot,
 }: PersonDrawerProps) {
-  if (!person) return null;
+  const sortedMedia = useMemo(() => {
+    if (!person) return [];
+    const list = person.mediaIds.map((id) => mediaById[id]).filter(Boolean);
+    return [...list].sort((a, b) => {
+      const aScore = (a.annotation ? 4 : 0) + (a.type === 'image' ? 2 : 0);
+      const bScore = (b.annotation ? 4 : 0) + (b.type === 'image' ? 2 : 0);
+      return bScore - aScore;
+    });
+  }, [person, mediaById]);
 
-  const statusColor =
-    person.layer === 1
-      ? 'bg-[#1B6B4A] text-white'
-      : person.layer === 2
-      ? 'bg-[#C26D1F] text-white'
-      : 'bg-[#6B3FA0] text-white';
+  if (!person) return null;
 
   const statusLabel =
     person.layer === 1
-      ? 'Подтверждено документально'
+      ? 'Подтверждено'
       : person.layer === 2
-      ? 'Рабочий слой / Кандидат'
+      ? 'Рабочий слой'
       : 'ДНК-якорь';
 
   const familyLinks = [
@@ -50,292 +64,318 @@ export function PersonDrawer({
     ...person.childrenIds.map((id) => ({ role: 'Ребёнок', p: personsById[id] })),
   ].filter((x): x is { role: string; p: Person } => Boolean(x && x.p));
 
-  const attachedMedia = person.mediaIds.map((id) => mediaById[id]).filter(Boolean);
-
   const sortedEvents = [...person.events].sort(
     (a, b) => extractSortYear(a.date) - extractSortYear(b.date),
   );
 
+  const lifeDatesStr = `${person.birthDate || '—'} — ${
+    person.deathDate || (person.isLiving ? 'ныне здравствует' : '?')
+  }`;
+  const mainPlaceStr = person.place || '';
+  const headerSubtitle = mainPlaceStr ? `${lifeDatesStr} · ${mainPlaceStr}` : lifeDatesStr;
+
   return (
-    <aside
-      aria-label={`Досье: ${person.fullName}`}
-      className="fixed inset-y-0 right-0 z-40 w-full max-w-4xl border-l border-[var(--border)] bg-[var(--surface)] shadow-2xl flex flex-col overflow-hidden"
-    >
-      {/* Шапка */}
-      <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] p-5 bg-[var(--surface-2)]">
-        <div className="flex items-center gap-4 min-w-0">
-          {person.portraitUrl ? (
-            <img
-              src={person.portraitUrl}
-              alt={person.fullName}
-              className="w-16 h-16 rounded-xl object-cover object-[50%_15%] border border-[var(--border)] shrink-0 shadow-sm"
-            />
-          ) : (
-            <div className="w-16 h-16 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center font-serif-display text-2xl font-bold text-[var(--muted)] shrink-0">
-              {person.fullName
-                .split(' ')
-                .slice(0, 2)
-                .map((w) => w[0])
-                .join('')}
-            </div>
-          )}
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5 mb-1">
-              <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium ${statusColor}`}>
-                {statusLabel}
-              </span>
-              <span className="text-[11px] font-mono text-[var(--muted)]">{person.id}</span>
-            </div>
-            <h2 className="font-serif-display text-2xl font-bold leading-tight">
-              {person.fullName}
-            </h2>
-            {person.latName && <p className="text-xs text-[var(--muted)]">{person.latName}</p>}
-          </div>
+    <div className="fixed inset-0 z-40 flex justify-end bg-slate-900/20 backdrop-blur-[2px]">
+      <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
+      <aside
+        aria-label={`Жизнеописание: ${person.fullName}`}
+        className="relative z-10 w-full max-w-[960px] h-full border-l border-[var(--border)] bg-[var(--surface)] shadow-2xl flex flex-col overflow-hidden"
+      >
+        {/* Верхняя навигационная строка досье */}
+        <div className="flex items-center justify-between gap-4 px-6 sm:px-8 py-3.5 border-b border-[#f3f4f6] dark:border-[var(--border)]">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--text)] transition cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Назад к порталу</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Закрыть досье"
+            className="rounded-lg p-1.5 text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition cursor-pointer"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Закрыть досье"
-          className="rounded-lg p-1.5 hover:bg-[var(--surface)] transition cursor-pointer shrink-0"
-        >
-          <X className="w-5 h-5" />
-        </button>
-      </div>
 
-      {/* Двухколоночное тело досье (на мобильном стекается вертикально) */}
-      <div className="flex-1 overflow-y-auto overscroll-contain p-5">
-        {person.isCandidateBridge && (
-          <div className="mb-5 rounded-xl border border-[#C26D1F]/40 bg-[#C26D1F]/10 p-3.5 flex items-start gap-2.5 text-xs">
-            <ShieldAlert className="w-4 h-4 text-[#C26D1F] shrink-0 mt-0.5" />
-            <div>
-              <strong className="font-semibold">Соединённый узел:</strong> документальный мост между слоями.
-            </div>
-          </div>
-        )}
+        {/* Основное содержимое: просторный белый лист SoFA */}
+        <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-10 py-7 sm:py-8 space-y-8">
+          {/* Шапка досье без тяжёлых коробок */}
+          <header className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div className="flex items-center gap-4 min-w-0">
+                {person.portraitUrl ? (
+                  <img
+                    src={person.portraitUrl}
+                    alt={person.fullName}
+                    className="w-14 h-14 rounded-xl object-cover object-[50%_15%] bg-[#f3f4f6] shrink-0"
+                  />
+                ) : (
+                  <div className="w-14 h-14 rounded-xl bg-[#f3f4f6] dark:bg-slate-800 flex items-center justify-center text-lg font-semibold text-[#374151] dark:text-slate-200 shrink-0">
+                    {getInitials(person.fullName)}
+                  </div>
+                )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-6 items-start">
-          {/* ЛЕВАЯ КОЛОНКА — Хронология жизни + Жизнеописание */}
-          <div className="space-y-6 min-w-0">
-            {/* Вертикальный таймлайн событий */}
-            <section className="space-y-3">
-              <h3 className="font-serif-display text-lg font-bold border-b border-[var(--border)] pb-1 flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#1B6B4A]" />
-                Хронология жизни
-              </h3>
-              {sortedEvents.length > 0 ? (
-                <ol className="relative border-l-2 border-[#1B6B4A]/30 ml-2.5 pl-4 space-y-4">
-                  {sortedEvents.map((ev, i) => {
-                    const yr = extractSortYear(ev.date);
-                    const matchingMedia =
-                      yr < 9999
-                        ? attachedMedia.filter((m) => m.year.includes(String(yr))).slice(0, 3)
-                        : [];
-                    return (
-                      <li key={i} className="relative">
-                        <span className="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-[#1B6B4A] border-2 border-[var(--surface)]" />
-                        <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)]/50 p-3 space-y-1">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-xs font-bold text-[#1B6B4A] dark:text-emerald-300">
-                              {ev.date || 'Дата уточняется'}
-                            </span>
-                            <span className="rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-[10px] font-medium">
-                              {ev.type}
-                            </span>
-                          </div>
-                          {ev.place && (
-                            <p className="text-xs text-[var(--muted)] leading-snug">{ev.place}</p>
-                          )}
-                          {matchingMedia.length > 0 && (
-                            <div className="flex flex-wrap gap-1.5 pt-1">
-                              {matchingMedia.map((m) => (
-                                <button
-                                  key={m.id}
-                                  type="button"
-                                  onClick={() => onOpenMedia(m)}
-                                  className="inline-flex items-center gap-1 rounded-md border border-[#1B6B4A]/30 bg-[#1B6B4A]/10 px-2 py-0.5 text-[10px] font-medium text-[#1B6B4A] dark:text-emerald-300 hover:bg-[#1B6B4A] hover:text-white transition cursor-pointer"
-                                >
-                                  <FileText className="w-3 h-3" />
-                                  <span className="truncate max-w-[160px]">{m.filename}</span>
-                                </button>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-              ) : (
-                <p className="text-xs text-[var(--muted)]">События хронологии уточняются.</p>
-              )}
-            </section>
-
-            {/* Биография и архивная сводка */}
-            <section className="space-y-3">
-              <h3 className="font-serif-display text-lg font-bold border-b border-[var(--border)] pb-1">
-                Биография и архивные заметки
-              </h3>
-              <div className="space-y-3 text-sm leading-relaxed">
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-0.5">
-                    Краткая сводка
-                  </div>
-                  <p>{person.bio.summary}</p>
-                </div>
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-0.5">
-                    Жизненный путь / Военная служба / Сословие
-                  </div>
-                  <p>{person.bio.lifeAndStatus}</p>
-                </div>
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-0.5">
-                    Документальные источники и шифры
-                  </div>
-                  <pre className="whitespace-pre-wrap font-sans text-xs text-[var(--muted)] bg-[var(--surface-2)] rounded-xl p-3">
-                    {person.bio.sources}
-                  </pre>
-                </div>
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-0.5">
-                    Открытые вопросы
-                  </div>
-                  <p className="text-xs text-[var(--muted)]">{person.bio.openQuestions}</p>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          {/* ПРАВАЯ КОЛОНКА — Паспорт персоны, семья и сканы */}
-          <div className="space-y-5 min-w-0">
-            {/* Паспорт персоны */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/50 p-4 space-y-3 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2">
-                <span className="font-serif-display text-base font-bold">Паспорт персоны</span>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {onSetAsRoot && person.layer !== 3 && (
-                    <button
-                      type="button"
-                      onClick={() => onSetAsRoot(person.id)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-blue-400/70 bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-200 px-2 py-1 text-[11px] font-medium hover:bg-blue-100 transition cursor-pointer"
-                    >
-                      <Crosshair className="w-3 h-3" />
-                      <span>Сделать корнем</span>
-                    </button>
-                  )}
-                  {person.id !== 'M:P-0016' && (
-                    <button
-                      type="button"
-                      onClick={() => onFindRelation(person.id)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#1B6B4A] text-white px-2.5 py-1 text-[11px] font-medium hover:opacity-90 transition cursor-pointer"
-                    >
-                      <GitMerge className="w-3 h-3" />
-                      <span>Связь от центра</span>
-                    </button>
-                  )}
+                <div className="min-w-0">
+                  <h2 className="text-[26px] sm:text-[28px] font-semibold tracking-tight leading-tight text-[var(--text)]">
+                    {person.fullName}
+                  </h2>
+                  <p className="text-[14px] text-[#6b7280] dark:text-slate-400 tabular-nums mt-1">
+                    {headerSubtitle}
+                  </p>
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <div>
-                  <div className="flex items-center gap-1.5 text-[var(--muted)]">
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>Годы жизни</span>
-                  </div>
-                  <div className="font-medium mt-0.5">
-                    {person.birthDate || '—'} — {person.deathDate || (person.isLiving ? 'ныне здравствует' : '—')}
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-1.5 text-[var(--muted)]">
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>Место рождения / жительства</span>
-                  </div>
-                  <div className="font-medium mt-0.5">{person.place || 'Уточняется'}</div>
-                </div>
-
-                {person.badges.length > 0 && (
-                  <div className="flex flex-wrap gap-1 pt-1">
-                    {person.badges.map((b) => (
-                      <span
-                        key={b}
-                        className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[10px] font-medium"
-                      >
-                        {b}
-                      </span>
-                    ))}
-                  </div>
+              <div className="flex flex-wrap items-center gap-3 shrink-0 sm:pt-1">
+                <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                  {statusLabel}
+                </span>
+                {onSetAsRoot && person.layer !== 3 && (
+                  <button
+                    type="button"
+                    onClick={() => onSetAsRoot(person.id)}
+                    className="text-xs font-medium text-[#6b7280] hover:text-[#2563eb] transition cursor-pointer"
+                  >
+                    Сделать корнем
+                  </button>
+                )}
+                {person.id !== 'M:P-0016' && (
+                  <button
+                    type="button"
+                    onClick={() => onFindRelation(person.id)}
+                    className="text-xs font-medium text-[#2563eb] hover:text-[#1d4ed8] transition cursor-pointer"
+                  >
+                    Показать связь
+                  </button>
                 )}
               </div>
             </div>
 
-            {/* Семья */}
-            {familyLinks.length > 0 && (
-              <section className="space-y-2">
-                <h3 className="font-serif-display text-base font-bold border-b border-[var(--border)] pb-1 flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[var(--muted)]" />
-                  Семья и связи ({familyLinks.length})
-                </h3>
-                <div className="grid grid-cols-1 gap-1.5">
-                  {familyLinks.map(({ role, p }, i) => (
-                    <button
-                      key={`${p.id}-${i}`}
-                      type="button"
-                      onClick={() => onSelectPerson(p)}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] px-3 py-2 text-left hover:bg-[var(--surface-2)] transition cursor-pointer"
-                    >
-                      <div className="min-w-0">
-                        <span className="text-[11px] text-[var(--muted)] mr-1.5">{role}:</span>
-                        <span className="text-xs font-medium">{p.fullName}</span>
-                      </div>
-                      <span className="text-[11px] text-[var(--muted)] shrink-0">
-                        {p.birthYear ? `${p.birthYear}` : ''}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </section>
+            {person.bio.summary && (
+              <p className="text-[15px] leading-relaxed text-[#1f2937] dark:text-slate-200 max-w-3xl">
+                {getLeadSummary(person.bio.summary)}
+              </p>
             )}
+          </header>
 
-            {/* Галерея сканов */}
-            {attachedMedia.length > 0 && (
+          {/* Две воздушные колонки без рамок и карточек */}
+          <div className="grid grid-cols-1 lg:grid-cols-[68fr_28fr] gap-10 items-start pt-2 border-t border-[#f3f4f6] dark:border-[var(--border)]">
+            {/* ЛЕВАЯ КОЛОНКА (68%): Хронология + Архивные заметки + Галерея миниатюр */}
+            <div className="space-y-8 min-w-0">
               <section className="space-y-2">
-                <h3 className="font-serif-display text-base font-bold border-b border-[var(--border)] pb-1">
-                  Прикреплённые сканы и фото ({attachedMedia.length})
+                <h3
+                  id="bio-timeline-heading"
+                  className="text-[16px] font-semibold text-[var(--text)]"
+                >
+                  Хронология
                 </h3>
-                <div className="grid grid-cols-2 gap-2">
-                  {attachedMedia.map((m) => (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => onOpenMedia(m)}
-                      className="group rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/50 p-2 text-left hover:border-[#1B6B4A] transition cursor-pointer flex flex-col gap-1.5"
-                    >
-                      {m.type === 'image' ? (
-                        <img
-                          src={m.url}
-                          alt={m.title}
-                          loading="lazy"
-                          className="w-full h-20 object-cover object-[50%_15%] rounded-lg"
-                        />
-                      ) : (
-                        <div className="w-full h-20 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex flex-col items-center justify-center gap-1 text-[var(--muted)]">
-                          <FileText className="w-5 h-5 text-[#C26D1F]" />
-                          <span className="text-[10px] font-mono">PDF</span>
+
+                {sortedEvents.length > 0 ? (
+                  <div
+                    role="region"
+                    aria-labelledby="bio-timeline-heading"
+                    tabIndex={0}
+                    className="overflow-x-auto"
+                  >
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-[#e5e7eb] dark:border-[var(--border)] text-[12px] font-medium text-[#9ca3af]">
+                          <th scope="col" className="py-2 pr-4 font-medium w-[112px]">
+                            Год
+                          </th>
+                          <th scope="col" className="py-2 font-medium">
+                            Событие
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sortedEvents.map((ev, idx) => {
+                          const yr = extractSortYear(ev.date);
+                          const matchedScan =
+                            yr < 9999
+                              ? sortedMedia.find((m) => m.year.includes(String(yr))) || null
+                              : null;
+                          const eventText = ev.place ? `${ev.type} — ${ev.place}` : ev.type;
+
+                          return (
+                            <tr
+                              key={idx}
+                              className="border-b border-[#f3f4f6] dark:border-[var(--border)]/60 last:border-b-0"
+                            >
+                              <td className="py-3 pr-4 align-top tabular-nums text-[13.5px] text-[#6b7280] dark:text-slate-400 whitespace-nowrap">
+                                {ev.date || 'Уточняется'}
+                              </td>
+                              <td className="py-3 align-top text-[14px] leading-relaxed text-[var(--text)]">
+                                <span>{eventText}</span>
+                                {matchedScan && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onOpenMedia(matchedScan)}
+                                    className="inline-flex items-center gap-0.5 ml-2 text-[12.5px] font-medium text-[#2563eb] hover:text-[#1d4ed8] transition cursor-pointer align-baseline whitespace-nowrap"
+                                  >
+                                    <span>Скан</span>
+                                    <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                                  </button>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="text-sm text-[#6b7280]">События хронологии уточняются.</p>
+                )}
+              </section>
+
+              {/* Архивные заметки (сворачиваемый чистый блок) */}
+              {(person.bio.lifeAndStatus || person.bio.sources || person.bio.openQuestions) && (
+                <section className="pt-2 border-t border-[#f3f4f6] dark:border-[var(--border)]">
+                  <details className="group" open>
+                    <summary className="text-[15px] font-semibold text-[var(--text)] cursor-pointer select-none list-none flex items-center justify-between py-1">
+                      <span>Архивные заметки и источники</span>
+                      <span className="text-xs font-normal text-[#6b7280] group-open:hidden">
+                        Показать
+                      </span>
+                    </summary>
+                    <div className="mt-3 space-y-4 text-[13.5px] leading-relaxed text-[#4b5563] dark:text-slate-300">
+                      {person.bio.summary && <p>{person.bio.summary}</p>}
+                      {person.bio.lifeAndStatus && <p>{person.bio.lifeAndStatus}</p>}
+                      {person.bio.sources && (
+                        <div className="rounded-xl bg-[#f8fafc] dark:bg-[var(--surface-2)] border border-[#e5e7eb] dark:border-[var(--border)] p-3.5 text-xs whitespace-pre-wrap text-[#4b5563] dark:text-slate-300">
+                          {person.bio.sources}
                         </div>
                       )}
-                      <div className="text-[11px] font-medium line-clamp-2 group-hover:text-[#1B6B4A]">
-                        {m.title}
-                      </div>
-                    </button>
-                  ))}
+                      {person.bio.openQuestions && (
+                        <p className="text-xs text-[#6b7280]">
+                          Открытые вопросы: {person.bio.openQuestions}
+                        </p>
+                      )}
+                    </div>
+                  </details>
+                </section>
+              )}
+
+              {/* Галерея миниатюр документов и фото */}
+              {sortedMedia.length > 0 && (
+                <section
+                  id="bio-media-gallery"
+                  className="space-y-3 pt-2 border-t border-[#f3f4f6] dark:border-[var(--border)]"
+                >
+                  <div className="flex items-baseline justify-between">
+                    <h3 className="text-[15px] font-semibold text-[var(--text)]">
+                      Документы и фото ({sortedMedia.length})
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {sortedMedia.map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => onOpenMedia(m)}
+                        className="group text-left rounded-xl border border-[#e5e7eb] dark:border-[var(--border)] bg-[var(--surface)] hover:border-[#2563eb] transition overflow-hidden cursor-pointer flex flex-col"
+                      >
+                        {m.type === 'image' ? (
+                          <img
+                            src={m.url}
+                            alt={m.title}
+                            loading="lazy"
+                            className="w-full h-24 object-cover object-[50%_15%] bg-[#f5f5f7]"
+                          />
+                        ) : (
+                          <div className="w-full h-24 bg-[#f8fafc] dark:bg-[var(--surface-2)] flex flex-col items-center justify-center gap-1">
+                            <FileText className="w-5 h-5 text-[#6b7280]" aria-hidden="true" />
+                            <span className="text-[10px] font-medium text-[#9ca3af]">PDF</span>
+                          </div>
+                        )}
+                        <div className="p-2.5">
+                          <div className="text-xs font-medium text-[var(--text)] line-clamp-2 group-hover:text-[#2563eb]">
+                            {m.title}
+                          </div>
+                          <div className="text-[10px] text-[#6b7280] tabular-nums mt-0.5 truncate">
+                            {m.year || m.folder}
+                          </div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
+
+            {/* ПРАВАЯ КОЛОНКА (28%): Чистая вертикальная мета-колонка без внешних рамок */}
+            <aside className="space-y-5 min-w-0 text-[13.5px]">
+              <div>
+                <div className="text-[12px] font-medium text-[#9ca3af]">Рождение</div>
+                <div className="mt-1 text-[var(--text)] tabular-nums">
+                  {person.birthDate || 'Дата уточняется'}
                 </div>
-              </section>
-            )}
+                {person.place && (
+                  <div className="text-xs text-[#6b7280] mt-0.5">{person.place}</div>
+                )}
+              </div>
+
+              {(person.deathDate || person.isLiving) && (
+                <div>
+                  <div className="text-[12px] font-medium text-[#9ca3af]">Смерть</div>
+                  <div className="mt-1 text-[var(--text)] tabular-nums">
+                    {person.deathDate || (person.isLiving ? 'Ныне здравствует' : 'Дата уточняется')}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <div className="text-[12px] font-medium text-[#9ca3af]">Сословие и статус</div>
+                <div className="mt-1 text-[var(--text)]">
+                  {person.badges.length > 0 ? person.badges.join(' · ') : statusLabel}
+                </div>
+              </div>
+
+              {familyLinks.length > 0 && (
+                <div>
+                  <div className="text-[12px] font-medium text-[#9ca3af] mb-1.5">Семья</div>
+                  <ul className="space-y-2">
+                    {familyLinks.map(({ role, p }) => (
+                      <li key={`${role}-${p.id}`} className="flex flex-col">
+                        <span className="text-[11px] text-[#9ca3af]">{role}</span>
+                        <button
+                          type="button"
+                          onClick={() => onSelectPerson(p)}
+                          className="text-left text-[13.5px] font-medium text-[var(--text)] hover:text-[#2563eb] transition cursor-pointer"
+                        >
+                          {p.fullName}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div>
+                <div className="text-[12px] font-medium text-[#9ca3af]">Архивных материалов</div>
+                <div className="mt-1 tabular-nums">
+                  {sortedMedia.length > 0 ? (
+                    <a
+                      href="#bio-media-gallery"
+                      className="text-[13.5px] font-medium text-[#2563eb] hover:text-[#1d4ed8] transition"
+                    >
+                      {sortedMedia.length} сканов →
+                    </a>
+                  ) : (
+                    <span className="text-[var(--muted)]">Нет привязанных сканов</span>
+                  )}
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+    </div>
   );
 }

@@ -4,39 +4,45 @@
 @layer base {
   :root {
     color-scheme: light dark;
-    --bg: #F7F4EE;
-    --surface: #FFFDF9;
-    --surface-2: #EFEAE0;
-    --text: #1C1917;
-    --muted: #6B655E;
-    --border: #E2DACB;
-    --emerald: #1B6B4A;
-    --amber: #C26D1F;
-    --sapphire: #235789;
-    --plum: #6B3FA0;
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface-2: #f5f5f7;
+    --text: #111827;
+    --text-secondary: #4b5563;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
   }
 
   html.dark {
     color-scheme: dark;
-    --bg: #111318;
-    --surface: #1A1D24;
-    --surface-2: #222631;
-    --text: #F3F1EC;
-    --muted: #9BA1AE;
-    --border: #2C3240;
+    --bg: #0f1117;
+    --surface: #161922;
+    --surface-2: #1f2430;
+    --text: #f3f4f6;
+    --text-secondary: #d1d5db;
+    --muted: #9ca3af;
+    --border: #2a303c;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: rgba(37, 99, 235, 0.16);
+    --accent-border: rgba(96, 165, 250, 0.45);
   }
 
   body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
     margin: 0;
     -webkit-font-smoothing: antialiased;
   }
 }
 
-.font-serif-display {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 dialog:modal {
@@ -44,14 +50,32 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(17, 19, 24, 0.72);
+  background: rgba(15, 23, 42, 0.56);
   backdrop-filter: blur(4px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
 html.dark .leaflet-tile-pane {
-  filter: brightness(0.82) contrast(1.08) saturate(0.85);
+  filter: brightness(0.84) contrast(1.06) saturate(0.88);
+}
+
+.sofa-map-pin-wrap {
+  background: transparent;
+  border: 0;
+}
+
+.sofa-map-label {
+  text-shadow:
+    0 0 3px rgba(255, 255, 255, 0.98),
+    0 0 6px rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+html.dark .sofa-map-label {
+  text-shadow:
+    0 0 3px rgba(15, 23, 42, 0.95),
+    0 0 6px rgba(15, 23, 42, 0.95);
 }
 
 @keyframes sofaCardReveal {
