@@ -1,12 +1,34 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Eye, EyeOff, Maximize2, Minus, Pause, Play, Plus, Users } from 'lucide-react';
+import {
+  ArrowRightLeft,
+  Crosshair,
+  Eye,
+  EyeOff,
+  Maximize2,
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  Users,
+} from 'lucide-react';
 import type { FamilyData, Person } from '../types';
 import type { TreeFilter } from './OverviewTab';
+import { describeRelation, findRelationPath } from '../utils/relationPath';
+import { formatCompactName, formatLifeYears, getInitials, pluralizeGenerations } from '../utils/personFormat';
+
+export type TreeViewMode = 'ancestors' | 'descendants' | 'pedigree' | 'relation';
 
 interface TreeTabProps {
   data: FamilyData;
   filter: TreeFilter;
   onChangeFilter: (f: TreeFilter) => void;
+  mode: TreeViewMode;
+  onChangeMode: (m: TreeViewMode) => void;
+  rootId: string;
+  onChangeRootId: (id: string) => void;
+  relationFromId: string;
+  relationToId: string;
+  onChangeRelationPair: (fromId: string, toId: string) => void;
   selectedPersonId: string | null;
   onSelectPerson: (person: Person) => void;
 }
@@ -15,6 +37,11 @@ interface PositionedNode {
   person: Person;
   x: number;
   y: number;
+  w: number;
+  h: number;
+  gen: number;
+  roleLabel?: string;
+  isRoot?: boolean;
 }
 
 interface MarriageLine {
@@ -29,13 +56,12 @@ interface MarriageLine {
 
 interface OrthoEdge {
   id: string;
-  childId: string;
-  parentIds: string[];
+  relatedIds: string[];
   d: string;
   isCandidate: boolean;
-  label?: string;
-  labelX?: number;
-  labelY?: number;
+  pillText?: string;
+  pillX?: number;
+  pillY?: number;
 }
 
 interface SiblingBadge {
@@ -45,13 +71,17 @@ interface SiblingBadge {
   y: number;
 }
 
-const CARD_W = 176;
-const CARD_H = 88;
-const SPOUSE_GAP = 12;
-const SIBLING_GAP = 16;
-const FAMILY_GAP = 54;
+const SOFA_W = 192;
+const SOFA_H = 52;
+const LADDER_W = 208;
+const LADDER_H = 62;
+const SPOUSE_GAP = 16;
+const SIBLING_GAP = 18;
+const FAMILY_GAP = 42;
 const SUBTREE_GAP = 22;
-const ROW_GAP = 158;
+const ROW_GAP = 104;
+const LADDER_STEP_X = 116;
+const LADDER_STEP_Y = 82;
 
 const DIRECT_ANCESTORS = new Set<string>([
   'M:P-0016', 'T:P-0001',
@@ -140,10 +170,90 @@ const SPOUSE_GROUPS: string[][] = [
   ['M:P-0045', 'M:P-0046', 'M:P-0047'],
 ];
 
+const MODE_OPTIONS: Array<{ id: TreeViewMode; label: string }> = [
+  { id: 'ancestors', label: 'Дерево' },
+  { id: 'descendants', label: 'Потомки' },
+  { id: 'pedigree', label: 'Родословная' },
+  { id: 'relation', label: 'Связь' },
+];
+
+function buildOrthoCurve(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  midY: number,
+  r = 7,
+): string {
+  const dx = x2 - x1;
+  if (Math.abs(dx) < 1) return `M ${x1} ${y1} V ${y2}`;
+  const dirX = dx > 0 ? 1 : -1;
+  const dirY1 = midY >= y1 ? 1 : -1;
+  const dirY2 = y2 >= midY ? 1 : -1;
+  const cr = Math.min(r, Math.abs(dx) / 2, Math.abs(midY - y1), Math.abs(y2 - midY));
+  if (cr < 1) return `M ${x1} ${y1} V ${midY} H ${x2} V ${y2}`;
+  return [
+    `M ${x1} ${y1}`,
+    `V ${midY - dirY1 * cr}`,
+    `Q ${x1} ${midY} ${x1 + dirX * cr} ${midY}`,
+    `H ${x2 - dirX * cr}`,
+    `Q ${x2} ${midY} ${x2} ${midY + dirY2 * cr}`,
+    `V ${y2}`,
+  ].join(' ');
+}
+
+function getMaxAncestorDepth(startId: string, byId: Record<string, Person>): number {
+  const visited = new Set<string>();
+  const walk = (id: string, depth: number): number => {
+    if (visited.has(id)) return depth;
+    visited.add(id);
+    const p = byId[id];
+    if (!p) return depth;
+    let best = depth;
+    if (p.fatherId && byId[p.fatherId]) best = Math.max(best, walk(p.fatherId, depth + 1));
+    if (p.motherId && byId[p.motherId]) best = Math.max(best, walk(p.motherId, depth + 1));
+    return best;
+  };
+  return walk(startId, 1);
+}
+
+function findDeepestDescendantRoot(startId: string, byId: Record<string, Person>): string {
+  const start = byId[startId];
+  if (start && start.childrenIds.some((cid) => Boolean(byId[cid]))) {
+    return startId;
+  }
+  // Поднимаемся вверх к предкам этого корня и выбираем самого глубокого предка с детьми
+  const ancestors: Array<{ id: string; depth: number }> = [];
+  const seen = new Set<string>();
+  const queue: Array<{ id: string; depth: number }> = [{ id: startId, depth: 0 }];
+  while (queue.length > 0) {
+    const cur = queue.shift()!;
+    if (seen.has(cur.id)) continue;
+    seen.add(cur.id);
+    const p = byId[cur.id];
+    if (!p) continue;
+    if (p.childrenIds.some((cid) => Boolean(byId[cid]))) {
+      ancestors.push(cur);
+    }
+    if (p.fatherId && byId[p.fatherId]) queue.push({ id: p.fatherId, depth: cur.depth + 1 });
+    if (p.motherId && byId[p.motherId]) queue.push({ id: p.motherId, depth: cur.depth + 1 });
+  }
+  if (ancestors.length === 0) return 'FAT:BOVDA_NIKIFOR';
+  ancestors.sort((a, b) => b.depth - a.depth);
+  return ancestors[0].id;
+}
+
 export function TreeTab({
   data,
   filter,
   onChangeFilter,
+  mode,
+  onChangeMode,
+  rootId,
+  onChangeRootId,
+  relationFromId,
+  relationToId,
+  onChangeRelationPair,
   selectedPersonId,
   onSelectPerson,
 }: TreeTabProps) {
@@ -152,10 +262,12 @@ export function TreeTab({
   const [maxGenDepth, setMaxGenDepth] = useState<number>(6);
   const [isGrowing, setIsGrowing] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [scale, setScale] = useState(0.68);
-  const [pan, setPan] = useState({ x: 30, y: 20 });
+  const [scale, setScale] = useState(0.85);
+  const [pan, setPan] = useState({ x: 40, y: 40 });
+  const [isDragging, setIsDragging] = useState(false);
 
   const canvasRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const scaleRef = useRef(scale);
   const panRef = useRef(pan);
   scaleRef.current = scale;
@@ -168,6 +280,51 @@ export function TreeTab({
     origX: 0,
     origY: 0,
   });
+
+  const personsById = useMemo(() => {
+    const map: Record<string, Person> = {};
+    data.persons.forEach((p) => {
+      map[p.id] = p;
+    });
+    return map;
+  }, [data.persons]);
+
+  const rootOptions = useMemo(() => {
+    const core = data.persons.filter((p) => p.layer !== 3);
+    return [...core].sort((a, b) => a.fullName.localeCompare(b.fullName, 'ru'));
+  }, [data.persons]);
+
+  const effectiveDescendantRootId = useMemo(() => {
+    if (mode !== 'descendants') return rootId;
+    return findDeepestDescendantRoot(rootId, personsById);
+  }, [mode, rootId, personsById]);
+
+  const maxDepthAvailable = useMemo(() => {
+    if (mode === 'ancestors') {
+      return Math.max(2, getMaxAncestorDepth(rootId, personsById));
+    }
+    if (mode === 'descendants') {
+      const seen = new Set<string>();
+      const walk = (id: string, d: number): number => {
+        if (seen.has(id)) return d;
+        seen.add(id);
+        const p = personsById[id];
+        if (!p) return d;
+        let best = d;
+        p.childrenIds.forEach((cid) => {
+          if (personsById[cid]) best = Math.max(best, walk(cid, d + 1));
+        });
+        return best;
+      };
+      return Math.max(2, walk(effectiveDescendantRootId, 1));
+    }
+    return 6;
+  }, [mode, rootId, effectiveDescendantRootId, personsById]);
+
+  useEffect(() => {
+    setIsGrowing(false);
+    setMaxGenDepth(maxDepthAvailable);
+  }, [mode, rootId, maxDepthAvailable]);
 
   const handleFilterChange = (next: TreeFilter) => {
     onChangeFilter(next);
@@ -211,18 +368,434 @@ export function TreeTab({
     if (!isGrowing) return;
     const timer = window.setInterval(() => {
       setMaxGenDepth((prev) => {
-        if (prev >= 6) {
+        if (prev >= maxDepthAvailable) {
           setIsGrowing(false);
-          return 6;
+          return maxDepthAvailable;
         }
         return prev + 1;
       });
     }, 700);
     return () => window.clearInterval(timer);
-  }, [isGrowing]);
+  }, [isGrowing, maxDepthAvailable]);
 
-  const visiblePersons = useMemo(() => {
-    return data.persons.filter((p) => {
+  // Режим "Связь" — кратчайший путь
+  const relationPath = useMemo(() => {
+    if (mode !== 'relation') return null;
+    return findRelationPath(relationFromId, relationToId, personsById);
+  }, [mode, relationFromId, relationToId, personsById]);
+
+  const relationSummary = useMemo(() => describeRelation(relationPath), [relationPath]);
+
+  // Вычисление раскладки для всех 4 режимов
+  const layout = useMemo(() => {
+    // 1. РЕЖИМ "СВЯЗЬ" — ДИАГОНАЛЬНАЯ ЛЕСТНИЦА (снизу-влево вверх-вправо)
+    if (mode === 'relation') {
+      if (!relationPath || relationPath.length === 0) {
+        return {
+          nodes: [] as PositionedNode[],
+          marriages: [] as MarriageLine[],
+          edges: [] as OrthoEdge[],
+          siblingBadges: [] as SiblingBadge[],
+          canvasW: 600,
+          canvasH: 360,
+          visibleCount: 0,
+          genCount: 0,
+          minYear: null as number | null,
+        };
+      }
+      const len = relationPath.length;
+      const nodes: PositionedNode[] = [];
+      const edges: OrthoEdge[] = [];
+
+      relationPath.forEach((step, idx) => {
+        const x = 40 + idx * LADDER_STEP_X;
+        const y = 30 + (len - 1 - idx) * LADDER_STEP_Y;
+        nodes.push({
+          person: step.person,
+          x,
+          y,
+          w: LADDER_W,
+          h: LADDER_H,
+          gen: idx,
+          roleLabel: step.stepRoleLabel,
+          isRoot: idx === 0,
+        });
+      });
+
+      for (let i = 0; i < nodes.length - 1; i++) {
+        const cur = nodes[i];
+        const nxt = nodes[i + 1];
+        const sx = cur.x + 48;
+        const sy = cur.y;
+        const ex = nxt.x;
+        const ey = nxt.y + LADDER_H / 2;
+        const r = Math.min(8, Math.abs(ex - sx) / 2, Math.abs(sy - ey) / 2);
+        const d = `M ${sx} ${sy} V ${ey + r} Q ${sx} ${ey} ${sx + r} ${ey} H ${ex}`;
+        edges.push({
+          id: `rel-edge-${cur.person.id}-${nxt.person.id}`,
+          relatedIds: [cur.person.id, nxt.person.id],
+          d,
+          isCandidate: cur.person.layer === 2 || nxt.person.layer === 2,
+        });
+      }
+
+      const years = nodes.map((n) => n.person.birthYear).filter((y): y is number => y !== null);
+      return {
+        nodes,
+        marriages: [] as MarriageLine[],
+        edges,
+        siblingBadges: [] as SiblingBadge[],
+        canvasW: Math.max(460, 80 + (len - 1) * LADDER_STEP_X + LADDER_W),
+        canvasH: Math.max(300, 60 + (len - 1) * LADDER_STEP_Y + LADDER_H),
+        visibleCount: nodes.length,
+        genCount: nodes.length,
+        minYear: years.length > 0 ? Math.min(...years) : null,
+      };
+    }
+
+    // 2. РЕЖИМ "ДЕРЕВО" — СИММЕТРИЧНАЯ ПИРАМИДА ПРЕДКОВ СНИЗУ ВВЕРХ ОТ КОРНЯ
+    if (mode === 'ancestors') {
+      const root = personsById[rootId] || personsById['M:P-0016'] || data.persons[0];
+      if (!root) {
+        return {
+          nodes: [] as PositionedNode[],
+          marriages: [] as MarriageLine[],
+          edges: [] as OrthoEdge[],
+          siblingBadges: [] as SiblingBadge[],
+          canvasW: 600,
+          canvasH: 400,
+          visibleCount: 0,
+          genCount: 0,
+          minYear: null as number | null,
+        };
+      }
+
+      interface AncestorItem {
+        nodeKey: string;
+        person: Person;
+        depth: number;
+        fatherKey?: string;
+        motherKey?: string;
+        x: number;
+      }
+
+      const itemsByKey: Record<string, AncestorItem> = {};
+      const seenPath = new Set<string>();
+
+      const buildTree = (pid: string, depth: number, keyPrefix: string, branchVisited: Set<string>): string | undefined => {
+        if (depth >= maxGenDepth) return undefined;
+        if (branchVisited.has(pid)) return undefined;
+        const p = personsById[pid];
+        if (!p || p.layer === 3) return undefined;
+        const nextVisited = new Set(branchVisited);
+        nextVisited.add(pid);
+
+        const nodeKey = `${keyPrefix}:${pid}`;
+        if (seenPath.has(nodeKey)) return nodeKey;
+        seenPath.add(nodeKey);
+
+        const fKey = p.fatherId ? buildTree(p.fatherId, depth + 1, `${keyPrefix}F`, nextVisited) : undefined;
+        const mKey = p.motherId ? buildTree(p.motherId, depth + 1, `${keyPrefix}M`, nextVisited) : undefined;
+        itemsByKey[nodeKey] = {
+          nodeKey,
+          person: p,
+          depth,
+          fatherKey: fKey,
+          motherKey: mKey,
+          x: 0,
+        };
+        return nodeKey;
+      };
+
+      const rootKey = buildTree(root.id, 0, 'R', new Set());
+      if (!rootKey) {
+        return {
+          nodes: [] as PositionedNode[],
+          marriages: [] as MarriageLine[],
+          edges: [] as OrthoEdge[],
+          siblingBadges: [] as SiblingBadge[],
+          canvasW: 600,
+          canvasH: 400,
+          visibleCount: 0,
+          genCount: 0,
+          minYear: null as number | null,
+        };
+      }
+
+      const widthCache: Record<string, number> = {};
+      const getW = (key: string): number => {
+        if (widthCache[key] !== undefined) return widthCache[key];
+        const item = itemsByKey[key];
+        if (!item) return 0;
+        let w = SOFA_W;
+        if (item.fatherKey && item.motherKey) {
+          w = Math.max(2 * SOFA_W + SPOUSE_GAP, getW(item.fatherKey) + SUBTREE_GAP + getW(item.motherKey));
+        } else if (item.fatherKey) {
+          w = Math.max(SOFA_W, getW(item.fatherKey));
+        } else if (item.motherKey) {
+          w = Math.max(SOFA_W, getW(item.motherKey));
+        }
+        widthCache[key] = w;
+        return w;
+      };
+
+      const place = (key: string, leftX: number) => {
+        const item = itemsByKey[key];
+        if (!item) return;
+        const totalW = getW(key);
+        const fKey = item.fatherKey;
+        const mKey = item.motherKey;
+
+        if (fKey && mKey) {
+          const fw = getW(fKey);
+          const mw = getW(mKey);
+          const pairW = fw + SUBTREE_GAP + mw;
+          const start = leftX + (totalW - pairW) / 2;
+          place(fKey, start);
+          place(mKey, start + fw + SUBTREE_GAP);
+          const fCenter = itemsByKey[fKey].x + SOFA_W / 2;
+          const mCenter = itemsByKey[mKey].x + SOFA_W / 2;
+          item.x = (fCenter + mCenter) / 2 - SOFA_W / 2;
+        } else if (fKey) {
+          place(fKey, leftX);
+          item.x = itemsByKey[fKey].x;
+        } else if (mKey) {
+          place(mKey, leftX);
+          item.x = itemsByKey[mKey].x;
+        } else {
+          item.x = leftX + totalW / 2 - SOFA_W / 2;
+        }
+      };
+
+      place(rootKey, 40);
+
+      const allItems = Object.values(itemsByKey);
+      const maxD = Math.max(...allItems.map((it) => it.depth));
+      const xs = allItems.map((it) => it.x);
+      const minX = Math.min(...xs);
+      const maxX = Math.max(...xs) + SOFA_W;
+      const shiftX = 40 - minX;
+
+      const nodesByKey: Record<string, PositionedNode> = {};
+      const nodes: PositionedNode[] = [];
+      allItems.forEach((it) => {
+        const x = it.x + shiftX;
+        // Снизу вверх: depth 0 внизу, maxD наверху
+        const y = 30 + (maxD - it.depth) * ROW_GAP;
+        const node: PositionedNode = {
+          person: it.person,
+          x,
+          y,
+          w: SOFA_W,
+          h: SOFA_H,
+          gen: it.depth,
+          isRoot: it.nodeKey === rootKey,
+        };
+        nodesByKey[it.nodeKey] = node;
+        nodes.push(node);
+      });
+
+      const edges: OrthoEdge[] = [];
+      allItems.forEach((it) => {
+        const child = nodesByKey[it.nodeKey];
+        const fNode = it.fatherKey ? nodesByKey[it.fatherKey] : undefined;
+        const mNode = it.motherKey ? nodesByKey[it.motherKey] : undefined;
+        if (!fNode && !mNode) return;
+
+        const targetX = child.x + SOFA_W / 2;
+        const targetY = child.y;
+        const parentBottom = (fNode || mNode)!.y + SOFA_H;
+        const midY = parentBottom + (targetY - parentBottom) / 2;
+
+        if (fNode) {
+          const isBridge = child.person.id === 'M:P-0009' && fNode.person.isCandidateBridge;
+          edges.push({
+            id: `anc-f-${it.nodeKey}`,
+            relatedIds: [child.person.id, fNode.person.id],
+            d: buildOrthoCurve(fNode.x + SOFA_W / 2, fNode.y + SOFA_H, targetX, targetY, midY, 7),
+            isCandidate: child.person.layer === 2 || fNode.person.layer === 2 || Boolean(isBridge),
+            pillText: isBridge ? '+6 пок.' : undefined,
+            pillX: isBridge ? (fNode.x + SOFA_W / 2 + targetX) / 2 : undefined,
+            pillY: isBridge ? midY : undefined,
+          });
+        }
+        if (mNode) {
+          edges.push({
+            id: `anc-m-${it.nodeKey}`,
+            relatedIds: [child.person.id, mNode.person.id],
+            d: buildOrthoCurve(mNode.x + SOFA_W / 2, mNode.y + SOFA_H, targetX, targetY, midY, 7),
+            isCandidate: child.person.layer === 2 || mNode.person.layer === 2,
+          });
+        }
+      });
+
+      const years = nodes.map((n) => n.person.birthYear).filter((y): y is number => y !== null);
+      return {
+        nodes,
+        marriages: [] as MarriageLine[],
+        edges,
+        siblingBadges: [] as SiblingBadge[],
+        canvasW: Math.max(420, maxX - minX + 80),
+        canvasH: Math.max(260, (maxD + 1) * ROW_GAP + 20),
+        visibleCount: nodes.length,
+        genCount: maxD + 1,
+        minYear: years.length > 0 ? Math.min(...years) : null,
+      };
+    }
+
+    // 3. РЕЖИМ "ПОТОМКИ" — СВЕРХУ ВНИЗ ОТ ВЫБРАННОГО ПРАРОДИТЕЛЯ
+    if (mode === 'descendants') {
+      const root = personsById[effectiveDescendantRootId] || personsById['FAT:BOVDA_NIKIFOR'];
+      if (!root) {
+        return {
+          nodes: [] as PositionedNode[],
+          marriages: [] as MarriageLine[],
+          edges: [] as OrthoEdge[],
+          siblingBadges: [] as SiblingBadge[],
+          canvasW: 600,
+          canvasH: 400,
+          visibleCount: 0,
+          genCount: 0,
+          minYear: null as number | null,
+        };
+      }
+
+      interface DescItem {
+        id: string;
+        person: Person;
+        depth: number;
+        childIds: string[];
+        x: number;
+      }
+      const itemsById: Record<string, DescItem> = {};
+      const seen = new Set<string>();
+
+      const buildDesc = (pid: string, depth: number): boolean => {
+        if (depth >= maxGenDepth || seen.has(pid)) return false;
+        const p = personsById[pid];
+        if (!p || p.layer === 3) return false;
+        seen.add(pid);
+
+        const validKids: string[] = [];
+        p.childrenIds.forEach((cid) => {
+          if (buildDesc(cid, depth + 1)) {
+            validKids.push(cid);
+          }
+        });
+        itemsById[pid] = {
+          id: pid,
+          person: p,
+          depth,
+          childIds: validKids,
+          x: 0,
+        };
+        return true;
+      };
+
+      buildDesc(root.id, 0);
+
+      const widthCache: Record<string, number> = {};
+      const getW = (id: string): number => {
+        if (widthCache[id] !== undefined) return widthCache[id];
+        const it = itemsById[id];
+        if (!it) return 0;
+        if (it.childIds.length === 0) {
+          widthCache[id] = SOFA_W;
+          return SOFA_W;
+        }
+        const kidsW =
+          it.childIds.reduce((sum, cid) => sum + getW(cid), 0) +
+          (it.childIds.length - 1) * SIBLING_GAP;
+        const w = Math.max(SOFA_W, kidsW);
+        widthCache[id] = w;
+        return w;
+      };
+
+      const placeDesc = (id: string, leftX: number) => {
+        const it = itemsById[id];
+        if (!it) return;
+        const totalW = getW(id);
+        if (it.childIds.length === 0) {
+          it.x = leftX + totalW / 2 - SOFA_W / 2;
+          return;
+        }
+        const kidsW =
+          it.childIds.reduce((sum, cid) => sum + getW(cid), 0) +
+          (it.childIds.length - 1) * SIBLING_GAP;
+        let cx = leftX + (totalW - kidsW) / 2;
+        it.childIds.forEach((cid) => {
+          placeDesc(cid, cx);
+          cx += getW(cid) + SIBLING_GAP;
+        });
+        const firstCenter = itemsById[it.childIds[0]].x + SOFA_W / 2;
+        const lastCenter = itemsById[it.childIds[it.childIds.length - 1]].x + SOFA_W / 2;
+        it.x = (firstCenter + lastCenter) / 2 - SOFA_W / 2;
+      };
+
+      placeDesc(root.id, 40);
+
+      const allItems = Object.values(itemsById);
+      const maxD = allItems.length > 0 ? Math.max(...allItems.map((it) => it.depth)) : 0;
+      const xs = allItems.map((it) => it.x);
+      const minX = xs.length ? Math.min(...xs) : 0;
+      const maxX = xs.length ? Math.max(...xs) + SOFA_W : 600;
+      const shiftX = 40 - minX;
+
+      const nodesById: Record<string, PositionedNode> = {};
+      const nodes: PositionedNode[] = [];
+      allItems.forEach((it) => {
+        const x = it.x + shiftX;
+        const y = 30 + it.depth * ROW_GAP;
+        const node: PositionedNode = {
+          person: it.person,
+          x,
+          y,
+          w: SOFA_W,
+          h: SOFA_H,
+          gen: it.depth,
+          isRoot: it.id === root.id,
+        };
+        nodesById[it.id] = node;
+        nodes.push(node);
+      });
+
+      const edges: OrthoEdge[] = [];
+      allItems.forEach((it) => {
+        const pNode = nodesById[it.id];
+        if (!pNode || it.childIds.length === 0) return;
+        const px = pNode.x + SOFA_W / 2;
+        const py = pNode.y + SOFA_H;
+        const firstChild = nodesById[it.childIds[0]];
+        const midY = py + (firstChild.y - py) / 2;
+
+        it.childIds.forEach((cid) => {
+          const cNode = nodesById[cid];
+          if (!cNode) return;
+          edges.push({
+            id: `desc-${it.id}-${cid}`,
+            relatedIds: [it.id, cid],
+            d: buildOrthoCurve(px, py, cNode.x + SOFA_W / 2, cNode.y, midY, 7),
+            isCandidate: pNode.person.layer === 2 || cNode.person.layer === 2,
+          });
+        });
+      });
+
+      const years = nodes.map((n) => n.person.birthYear).filter((y): y is number => y !== null);
+      return {
+        nodes,
+        marriages: [] as MarriageLine[],
+        edges,
+        siblingBadges: [] as SiblingBadge[],
+        canvasW: Math.max(420, maxX - minX + 80),
+        canvasH: Math.max(260, (maxD + 1) * ROW_GAP + 20),
+        visibleCount: nodes.length,
+        genCount: maxD + 1,
+        minYear: years.length > 0 ? Math.min(...years) : null,
+      };
+    }
+
+    // 4. РЕЖИМ "РОДОСЛОВНАЯ" — ПОЛНАЯ МНОГОВЕТОЧНАЯ КАРТА ВСЕХ ВЕТОК И БОКОВЫХ УЗЛОВ
+    const visiblePersons = data.persons.filter((p) => {
       if (p.layer === 3) return false;
       if ((GEN_OF[p.id] ?? 0) > maxGenDepth - 1) return false;
       if (filter === 'side') {
@@ -233,34 +806,12 @@ export function TreeTab({
       if (SIDE_BRANCH_IDS.has(p.id)) return false;
       if (!showCandidates && p.layer === 2 && !p.isCandidateBridge) return false;
       if (!showSiblings && !DIRECT_ANCESTORS.has(p.id)) return false;
-
       if (filter === 'vadym') return p.line === 'vadym' || p.line === 'both';
       if (filter === 'tetiana') return p.line === 'tetiana' || p.line === 'both';
       if (filter === 'bovda') return p.branch === 'volkova_bovda' || p.id === 'M:P-0009' || p.id === 'M:P-0016';
       return true;
     });
-  }, [data.persons, filter, showCandidates, showSiblings, maxGenDepth]);
 
-  const treeStats = useMemo(() => {
-    const gens = new Set(visiblePersons.map((p) => GEN_OF[p.id] ?? 0)).size;
-    const years = visiblePersons.map((p) => p.birthYear).filter((y): y is number => y !== null);
-    const minYear = years.length > 0 ? Math.min(...years) : null;
-    return { gens, count: visiblePersons.length, minYear };
-  }, [visiblePersons]);
-
-  const relatedSet = useMemo(() => {
-    if (!hoveredId) return null;
-    const p = visiblePersons.find((x) => x.id === hoveredId);
-    if (!p) return null;
-    const set = new Set<string>([p.id]);
-    if (p.fatherId) set.add(p.fatherId);
-    if (p.motherId) set.add(p.motherId);
-    p.spouseIds.forEach((id) => set.add(id));
-    p.childrenIds.forEach((id) => set.add(id));
-    return set;
-  }, [hoveredId, visiblePersons]);
-
-  const { nodes, marriages, edges, siblingBadges, canvasW, canvasH, genLabels } = useMemo(() => {
     const visibleById: Record<string, Person> = {};
     visiblePersons.forEach((p) => {
       visibleById[p.id] = p;
@@ -280,10 +831,9 @@ export function TreeTab({
       cols.forEach((p) => {
         personX[p.id] = cx;
         if (p.id === 'M:P-0011') personX['M:P-0012'] = cx;
-        cx += CARD_W + (p.id === 'M:P-0011' ? SPOUSE_GAP : FAMILY_GAP);
+        cx += SOFA_W + (p.id === 'M:P-0011' ? SPOUSE_GAP : FAMILY_GAP);
       });
     } else if (!showSiblings) {
-      // Симметричная пирамида прямых предков (Bottom-up Subtree Width)
       const widthCache: Record<string, number> = {};
       const getSubtreeWidth = (pid: string): number => {
         if (widthCache[pid] !== undefined) return widthCache[pid];
@@ -291,13 +841,13 @@ export function TreeTab({
         if (!p) return 0;
         const hasF = Boolean(p.fatherId && visibleById[p.fatherId]);
         const hasM = Boolean(p.motherId && visibleById[p.motherId]);
-        let w = CARD_W;
+        let w = SOFA_W;
         if (hasF && hasM) {
-          w = Math.max(2 * CARD_W + SPOUSE_GAP, getSubtreeWidth(p.fatherId!) + SUBTREE_GAP + getSubtreeWidth(p.motherId!));
+          w = Math.max(2 * SOFA_W + SPOUSE_GAP, getSubtreeWidth(p.fatherId!) + SUBTREE_GAP + getSubtreeWidth(p.motherId!));
         } else if (hasF) {
-          w = Math.max(CARD_W, getSubtreeWidth(p.fatherId!));
+          w = Math.max(SOFA_W, getSubtreeWidth(p.fatherId!));
         } else if (hasM) {
-          w = Math.max(CARD_W, getSubtreeWidth(p.motherId!));
+          w = Math.max(SOFA_W, getSubtreeWidth(p.motherId!));
         }
         widthCache[pid] = w;
         return w;
@@ -307,12 +857,9 @@ export function TreeTab({
         const p = visibleById[pid];
         if (!p) return;
         const totalW = getSubtreeWidth(pid);
-        if (centerSelf) {
-          personX[pid] = leftX + totalW / 2 - CARD_W / 2;
-        }
+        if (centerSelf) personX[pid] = leftX + totalW / 2 - SOFA_W / 2;
         const hasF = Boolean(p.fatherId && visibleById[p.fatherId]);
         const hasM = Boolean(p.motherId && visibleById[p.motherId]);
-
         if (hasF && hasM) {
           const fId = p.fatherId!;
           const mId = p.motherId!;
@@ -321,24 +868,21 @@ export function TreeTab({
           const pairBlockW = fW + SUBTREE_GAP + mW;
           const blockStart = leftX + (totalW - pairBlockW) / 2;
           const pairCenter = blockStart + pairBlockW / 2;
-          personX[fId] = pairCenter - SPOUSE_GAP / 2 - CARD_W;
+          personX[fId] = pairCenter - SPOUSE_GAP / 2 - SOFA_W;
           personX[mId] = pairCenter + SPOUSE_GAP / 2;
           placeAncestors(fId, blockStart, false);
           placeAncestors(mId, blockStart + fW + SUBTREE_GAP, false);
         } else if (hasF) {
-          const fId = p.fatherId!;
-          personX[fId] = leftX + totalW / 2 - CARD_W / 2;
-          placeAncestors(fId, leftX, false);
+          personX[p.fatherId!] = leftX + totalW / 2 - SOFA_W / 2;
+          placeAncestors(p.fatherId!, leftX, false);
         } else if (hasM) {
-          const mId = p.motherId!;
-          personX[mId] = leftX + totalW / 2 - CARD_W / 2;
-          placeAncestors(mId, leftX, false);
+          personX[p.motherId!] = leftX + totalW / 2 - SOFA_W / 2;
+          placeAncestors(p.motherId!, leftX, false);
         }
       };
 
       const hasVadym = Boolean(visibleById['M:P-0016']);
       const hasTetiana = Boolean(visibleById['T:P-0001']);
-
       if (hasVadym && hasTetiana) {
         const wV = getSubtreeWidth('M:P-0016');
         const wT = getSubtreeWidth('T:P-0001');
@@ -346,14 +890,14 @@ export function TreeTab({
         placeAncestors('T:P-0001', 60 + wV + SUBTREE_GAP, false);
         const lCenter =
           personX['M:P-0010'] !== undefined && personX['M:P-0009'] !== undefined
-            ? (personX['M:P-0010'] + personX['M:P-0009'] + CARD_W) / 2
+            ? (personX['M:P-0010'] + personX['M:P-0009'] + SOFA_W) / 2
             : 60 + wV / 2;
         const rCenter =
           personX['T:P-0003'] !== undefined && personX['T:P-0002'] !== undefined
-            ? (personX['T:P-0003'] + personX['T:P-0002'] + CARD_W) / 2
+            ? (personX['T:P-0003'] + personX['T:P-0002'] + SOFA_W) / 2
             : 60 + wV + SUBTREE_GAP + wT / 2;
         const midParents = (lCenter + rCenter) / 2;
-        personX['M:P-0016'] = midParents - SPOUSE_GAP / 2 - CARD_W;
+        personX['M:P-0016'] = midParents - SPOUSE_GAP / 2 - SOFA_W;
         personX['T:P-0001'] = midParents + SPOUSE_GAP / 2;
       } else if (hasVadym) {
         placeAncestors('M:P-0016', 60, true);
@@ -361,8 +905,6 @@ export function TreeTab({
         placeAncestors('T:P-0001', 60, true);
       }
     } else {
-      // РЕЖИМ С БРАТЬЯМИ И СЁСТРАМИ: строгая локальность детей под родителями + FAMILY_GAP >= 54px
-      // Группируем по юнитам (супружеские пары держатся вместе с SPOUSE_GAP)
       interface RowUnit {
         ids: string[];
         width: number;
@@ -371,7 +913,6 @@ export function TreeTab({
       }
       const assigned = new Set<string>();
       const unitsByGen: Record<number, RowUnit[]> = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [] };
-
       const getFamKey = (p: Person) => `${p.fatherId || ''}__${p.motherId || ''}`;
       const addUnit = (ids: string[]) => {
         const present = ids.filter((id) => Boolean(visibleById[id]));
@@ -380,23 +921,19 @@ export function TreeTab({
         const g = GEN_OF[present[0]] ?? 2;
         unitsByGen[g].push({
           ids: present,
-          width: present.length * CARD_W + (present.length - 1) * SPOUSE_GAP,
+          width: present.length * SOFA_W + (present.length - 1) * SPOUSE_GAP,
           x: 0,
           familyKey: getFamKey(visibleById[present[0]]),
         });
       };
-
       SPOUSE_GROUPS.forEach((grp) => addUnit(grp));
       visiblePersons.forEach((p) => {
         if (!assigned.has(p.id)) addUnit([p.id]);
       });
-
       Object.values(unitsByGen).forEach((list) =>
         list.sort((a, b) => (ORDER_INDEX[a.ids[0]] ?? 99) - (ORDER_INDEX[b.ids[0]] ?? 99))
       );
 
-      // Начальная раскладка Gen 2 (самый плотный слой детей с сиблингами) и Gen 3 (родители)
-      // Для каждого этажа ставим юниты с FAMILY_GAP между разными семьями и SIBLING_GAP внутри одной семьи
       [0, 1, 2, 3, 4, 5].forEach((g) => {
         let cx = 60;
         const list = unitsByGen[g];
@@ -408,7 +945,7 @@ export function TreeTab({
           }
           u.x = cx;
           u.ids.forEach((id, i) => {
-            personX[id] = u.x + i * (CARD_W + SPOUSE_GAP);
+            personX[id] = u.x + i * (SOFA_W + SPOUSE_GAP);
           });
           cx += u.width;
         });
@@ -417,7 +954,7 @@ export function TreeTab({
       const syncGenX = (g: number) => {
         unitsByGen[g].forEach((u) => {
           u.ids.forEach((id, i) => {
-            personX[id] = u.x + i * (CARD_W + SPOUSE_GAP);
+            personX[id] = u.x + i * (SOFA_W + SPOUSE_GAP);
           });
         });
       };
@@ -436,38 +973,33 @@ export function TreeTab({
         }
       };
 
-      // Итеративно: сначала выравниваем родителей (Gen 3..5) строго над детьми, затем детей (Gen 2..0) под родителями
       for (let iter = 0; iter < 4; iter++) {
-        // Снизу вверх: родители центрируются над своими детьми
         for (let g = 1; g <= 5; g++) {
           resolveUnits(unitsByGen[g], (u) => {
             const kidsCenters: number[] = [];
             u.ids.forEach((pid) => {
               visibleById[pid].childrenIds.forEach((cid) => {
-                if (personX[cid] !== undefined) kidsCenters.push(personX[cid] + CARD_W / 2);
+                if (personX[cid] !== undefined) kidsCenters.push(personX[cid] + SOFA_W / 2);
               });
             });
             if (kidsCenters.length > 0) {
               return kidsCenters.reduce((a, b) => a + b, 0) / kidsCenters.length;
             }
-            // Сиблинги без детей (например, Василий и Мелания в Gen 4) — рядом с родителем/братом
             const p0 = visibleById[u.ids[0]];
             if (p0.fatherId && personX[p0.fatherId] !== undefined) {
-              return personX[p0.fatherId] + CARD_W / 2;
+              return personX[p0.fatherId] + SOFA_W / 2;
             }
             return u.x + u.width / 2;
           });
           syncGenX(g);
         }
-
-        // Сверху вниз: дети (Gen 2 -> Gen 0) центрируются под родителями, чтобы не уезжать под чужие семьи!
         for (let g = 3; g >= 0; g--) {
           resolveUnits(unitsByGen[g], (u) => {
             const parentCenters: number[] = [];
             u.ids.forEach((pid) => {
               const p = visibleById[pid];
-              if (p.fatherId && personX[p.fatherId] !== undefined) parentCenters.push(personX[p.fatherId] + CARD_W / 2);
-              if (p.motherId && personX[p.motherId] !== undefined) parentCenters.push(personX[p.motherId] + CARD_W / 2);
+              if (p.fatherId && personX[p.fatherId] !== undefined) parentCenters.push(personX[p.fatherId] + SOFA_W / 2);
+              if (p.motherId && personX[p.motherId] !== undefined) parentCenters.push(personX[p.motherId] + SOFA_W / 2);
             });
             if (parentCenters.length > 0) {
               return parentCenters.reduce((a, b) => a + b, 0) / parentCenters.length;
@@ -479,29 +1011,32 @@ export function TreeTab({
       }
     }
 
-    // Нормализация X
     const xs = Object.values(personX);
     const minX = xs.length ? Math.min(...xs) : 0;
-    const maxX = xs.length ? Math.max(...xs) + CARD_W : 800;
-    const shift = 70 - minX;
+    const maxX = xs.length ? Math.max(...xs) + SOFA_W : 800;
+    const shift = 40 - minX;
     Object.keys(personX).forEach((k) => {
       personX[k] += shift;
     });
-
-    const totalW = Math.max(900, maxX - minX + 140);
-    const totalH = Math.max(520, activeGens.length * ROW_GAP + 80);
 
     const positioned: PositionedNode[] = [];
     const posById: Record<string, PositionedNode> = {};
     visiblePersons.forEach((p) => {
       const g = GEN_OF[p.id] ?? 0;
-      const y = 44 + (rowIndexByGen[g] ?? 0) * ROW_GAP;
-      const node = { person: p, x: personX[p.id] ?? 70, y };
+      const y = 30 + (rowIndexByGen[g] ?? 0) * ROW_GAP;
+      const node: PositionedNode = {
+        person: p,
+        x: personX[p.id] ?? 40,
+        y,
+        w: SOFA_W,
+        h: SOFA_H,
+        gen: g,
+        isRoot: p.id === rootId,
+      };
       positioned.push(node);
       posById[p.id] = node;
     });
 
-    // Линии браков
     const marriageLines: MarriageLine[] = [];
     SPOUSE_GROUPS.forEach((grp) => {
       const present = grp.filter((id) => Boolean(posById[id]));
@@ -514,24 +1049,21 @@ export function TreeTab({
           id: `mar-${left.person.id}-${right.person.id}`,
           p1: left.person.id,
           p2: right.person.id,
-          x1: left.x + CARD_W,
+          x1: left.x + SOFA_W,
           x2: right.x,
-          y: left.y + CARD_H / 2,
+          y: left.y + SOFA_H / 2,
           isCandidate: left.person.layer === 2 || right.person.layer === 2,
         });
       }
     });
 
-    // Назначаем уникальный эшелон midY для каждой семьи на этаже (запрет на слипание линий!)
     const famLaneByRow: Record<number, Record<string, number>> = {};
     const orthoEdges: OrthoEdge[] = [];
-
     positioned.forEach((childNode) => {
       const p = childNode.person;
       const fNode = p.fatherId ? posById[p.fatherId] : undefined;
       const mNode = p.motherId ? posById[p.motherId] : undefined;
       if (!fNode && !mNode) return;
-
       const famKey = `${fNode?.person.id || ''}__${mNode?.person.id || ''}`;
       const childGen = GEN_OF[p.id] ?? 0;
       if (!famLaneByRow[childGen]) famLaneByRow[childGen] = {};
@@ -539,55 +1071,51 @@ export function TreeTab({
         famLaneByRow[childGen][famKey] = Object.keys(famLaneByRow[childGen]).length;
       }
       const laneIdx = famLaneByRow[childGen][famKey];
-      const laneOffset = ((laneIdx % 5) - 2) * 10; // -20, -10, 0, +10, +20
+      const laneOffset = ((laneIdx % 5) - 2) * 6;
 
       let startX = 0;
       let startY = 0;
       let isCand = p.layer === 2;
-      const parentIds: string[] = [];
-      if (fNode) parentIds.push(fNode.person.id);
-      if (mNode) parentIds.push(mNode.person.id);
+      const relatedIds = [p.id];
+      if (fNode) relatedIds.push(fNode.person.id);
+      if (mNode) relatedIds.push(mNode.person.id);
 
       if (fNode && mNode && Math.abs(fNode.y - mNode.y) < 5) {
         const left = fNode.x < mNode.x ? fNode : mNode;
         const right = fNode.x < mNode.x ? mNode : fNode;
-        startX = (left.x + CARD_W + right.x) / 2;
-        startY = left.y + CARD_H / 2;
+        startX = (left.x + SOFA_W + right.x) / 2;
+        startY = left.y + SOFA_H / 2;
         if (fNode.person.layer === 2 || mNode.person.layer === 2) isCand = true;
       } else {
         const parent = fNode || mNode!;
-        startX = parent.x + CARD_W / 2;
-        startY = parent.y + CARD_H;
+        startX = parent.x + SOFA_W / 2;
+        startY = parent.y + SOFA_H;
         if (parent.person.layer === 2) isCand = true;
       }
 
-      const targetX = childNode.x + CARD_W / 2;
+      const targetX = childNode.x + SOFA_W / 2;
       const targetY = childNode.y;
-      const baseMidY = (Math.max(startY, (fNode || mNode)!.y + CARD_H) + targetY) / 2;
+      const baseMidY = (Math.max(startY, (fNode || mNode)!.y + SOFA_H) + targetY) / 2;
       const midY = baseMidY + laneOffset;
-      const d = `M ${startX} ${startY} V ${midY} H ${targetX} V ${targetY}`;
-
       const isBridge = p.id === 'M:P-0009' && fNode?.person.isCandidateBridge;
       orthoEdges.push({
-        id: `edge-${p.id}`,
-        childId: p.id,
-        parentIds,
-        d,
+        id: `ped-edge-${p.id}`,
+        relatedIds,
+        d: buildOrthoCurve(startX, startY, targetX, targetY, midY, 6),
         isCandidate: isCand || Boolean(isBridge),
-        label: isBridge ? 'Кандидат №1 — ждёт ЗАГС 1949' : undefined,
-        labelX: isBridge ? (startX + targetX) / 2 : undefined,
-        labelY: isBridge ? midY : undefined,
+        pillText: isBridge ? '+6 пок.' : undefined,
+        pillX: isBridge ? (startX + targetX) / 2 : undefined,
+        pillY: isBridge ? midY : undefined,
       });
     });
 
-    // Бейджи +N
     const badges: SiblingBadge[] = [];
     if (!showSiblings && filter !== 'side') {
       HIDDEN_SIBLINGS_SPEC.forEach((spec) => {
         const parents = spec.parentIds.map((id) => posById[id]).filter(Boolean);
         if (parents.length === 0) return;
         const hiddenVisibleCount = spec.hiddenIds.filter((hid) => {
-          const hp = data.persons.find((x) => x.id === hid);
+          const hp = personsById[hid];
           if (!hp) return false;
           if (!showCandidates && hp.layer === 2) return false;
           if (filter === 'vadym' && hp.line === 'tetiana') return false;
@@ -595,218 +1123,187 @@ export function TreeTab({
           return true;
         }).length;
         if (hiddenVisibleCount === 0) return;
-
         let bx = 0;
         let by = 0;
         if (parents.length === 2) {
           const l = parents[0].x < parents[1].x ? parents[0] : parents[1];
           const r = parents[0].x < parents[1].x ? parents[1] : parents[0];
-          bx = (l.x + CARD_W + r.x) / 2;
-          by = l.y + CARD_H + 14;
+          bx = (l.x + SOFA_W + r.x) / 2;
+          by = l.y + SOFA_H + 8;
         } else {
-          bx = parents[0].x + CARD_W / 2;
-          by = parents[0].y + CARD_H + 14;
+          bx = parents[0].x + SOFA_W / 2;
+          by = parents[0].y + SOFA_H + 8;
         }
         badges.push({ id: spec.id, count: hiddenVisibleCount, x: bx, y: by });
       });
     }
 
-    const labels = activeGens.map((g) => ({
-      gen: g,
-      y: 44 + rowIndexByGen[g] * ROW_GAP + CARD_H / 2,
-      text: filter === 'side' ? '' : `Gen ${g}`,
-    }));
-
+    const years = positioned.map((n) => n.person.birthYear).filter((y): y is number => y !== null);
     return {
       nodes: positioned,
       marriages: marriageLines,
       edges: orthoEdges,
       siblingBadges: badges,
-      canvasW: totalW,
-      canvasH: totalH,
-      genLabels: labels,
+      canvasW: Math.max(760, maxX - minX + 80),
+      canvasH: Math.max(400, activeGens.length * ROW_GAP + 20),
+      visibleCount: positioned.length,
+      genCount: activeGens.length,
+      minYear: years.length > 0 ? Math.min(...years) : null,
     };
-  }, [visiblePersons, data.persons, filter, showCandidates, showSiblings]);
+  }, [
+    mode,
+    rootId,
+    effectiveDescendantRootId,
+    maxGenDepth,
+    filter,
+    showCandidates,
+    showSiblings,
+    relationPath,
+    data.persons,
+    personsById,
+  ]);
 
+  const relatedSet = useMemo(() => {
+    if (!hoveredId) return null;
+    const p = personsById[hoveredId];
+    if (!p) return null;
+    const set = new Set<string>([p.id]);
+    if (p.fatherId) set.add(p.fatherId);
+    if (p.motherId) set.add(p.motherId);
+    p.spouseIds.forEach((id) => set.add(id));
+    p.childrenIds.forEach((id) => set.add(id));
+    return set;
+  }, [hoveredId, personsById]);
+
+  // Авто-зум и центрирование с учётом верхнего заголовка и нижней плавающей капсулы
   const fitToScreen = useCallback(() => {
     const el = canvasRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
-    const scaleX = (rect.width - 40) / canvasW;
-    const scaleY = (rect.height - 40) / canvasH;
-    const fitted = Math.min(0.92, Math.max(0.45, +Math.min(scaleX, scaleY).toFixed(2)));
+
+    const topPad = 78;
+    const bottomPad = 84;
+    const sidePad = 48;
+    const availW = Math.max(200, rect.width - sidePad * 2);
+    const availH = Math.max(200, rect.height - topPad - bottomPad);
+
+    const scaleX = availW / layout.canvasW;
+    const scaleY = availH / layout.canvasH;
+    const maxCap = mode === 'relation' ? 1.12 : 1.05;
+    const fitted = Math.min(maxCap, Math.max(0.42, +Math.min(scaleX, scaleY).toFixed(3)));
     setScale(fitted);
     setPan({
-      x: Math.max(12, (rect.width - canvasW * fitted) / 2),
-      y: Math.max(12, (rect.height - canvasH * fitted) / 2),
+      x: (rect.width - layout.canvasW * fitted) / 2,
+      y: topPad + (availH - layout.canvasH * fitted) / 2,
     });
-  }, [canvasW, canvasH]);
+  }, [layout.canvasW, layout.canvasH, mode]);
 
   useEffect(() => {
     fitToScreen();
   }, [fitToScreen]);
 
+  const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    let nextIdx = idx;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % MODE_OPTIONS.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + MODE_OPTIONS.length) % MODE_OPTIONS.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = MODE_OPTIONS.length - 1;
+    else return;
+    e.preventDefault();
+    onChangeMode(MODE_OPTIONS[nextIdx].id);
+    tabRefs.current[nextIdx]?.focus();
+  };
+
+  const depthLevels = useMemo(() => {
+    const levels: number[] = [];
+    for (let i = 1; i <= maxDepthAvailable; i += 1) levels.push(i);
+    return levels;
+  }, [maxDepthAvailable]);
+
+  const fromPerson = personsById[relationFromId];
+  const toPerson = personsById[relationToId];
+
   return (
-    <div className="flex flex-col h-[calc(100vh-4rem)] select-none">
-      {/* Панель фильтров */}
-      <div className="border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 z-10">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {(
-            [
-              ['all', 'Все ветки'],
-              ['vadym', 'Линия Вадима'],
-              ['tetiana', 'Линия Татьяны'],
-              ['bovda', 'Казаки Бовда (6 пок.)'],
-              ['side', 'Боковые ветки'],
-            ] as Array<[TreeFilter, string]>
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => handleFilterChange(id)}
-              className={`rounded-xl px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
-                filter === id
-                  ? 'bg-[#1B6B4A] text-white shadow-sm'
-                  : 'bg-[var(--surface-2)] text-[var(--text)] hover:bg-[var(--border)]/50'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+    <div className="relative h-[calc(100vh-4rem)] w-full overflow-hidden select-none bg-[#ffffff] dark:bg-[#111318]">
+      {/* Лёгкий точечный фон холста в стиле macOS / SoFA */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.18]"
+        style={{
+          backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+      />
 
-        <div className="flex flex-wrap items-center gap-2">
-          {filter !== 'side' && (
-            <button
-              type="button"
-              onClick={() => setShowSiblings((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
-                showSiblings
-                  ? 'border-[#1B6B4A] bg-[#1B6B4A]/10 text-[#1B6B4A]'
-                  : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]'
-              }`}
-            >
-              <Users className="w-3.5 h-3.5" />
-              <span>{showSiblings ? 'Скрыть братьев и сестёр' : 'Показать братьев и сестёр'}</span>
-            </button>
-          )}
+      {/* СЛЕВА ВВЕРХУ ПОВЕРХ ХОЛСТА — ВОЗДУШНЫЙ ЗАГОЛОВОК-СЧЁТЧИК SoFA */}
+      <div className="pointer-events-none absolute top-4 left-5 sm:left-7 z-20 max-w-[46vw]">
+        {mode === 'relation' ? (
+          <>
+            <h1 className="text-[22px] sm:text-[24px] font-semibold tracking-tight leading-tight text-[#111827] dark:text-slate-100">
+              {relationSummary}
+            </h1>
+            <p className="text-[14px] text-[#6b7280] dark:text-slate-400 mt-0.5 truncate">
+              {fromPerson ? formatCompactName(fromPerson.fullName) : '—'} →{' '}
+              {toPerson ? formatCompactName(toPerson.fullName) : '—'}
+            </p>
+          </>
+        ) : (
+          <>
+            <h1 className="text-[22px] sm:text-[24px] font-semibold tracking-tight leading-tight text-[#111827] dark:text-slate-100">
+              {pluralizeGenerations(layout.genCount)}
+            </h1>
+            <p className="text-[14px] text-[#6b7280] dark:text-slate-400 mt-0.5">
+              {layout.minYear ? `от ${layout.minYear} года` : 'XX–XXI вв.'}
+              {mode === 'descendants' && personsById[effectiveDescendantRootId]
+                ? ` · от ${formatCompactName(personsById[effectiveDescendantRootId].fullName)}`
+                : ''}
+            </p>
+          </>
+        )}
+      </div>
 
-          <button
-            type="button"
-            onClick={() => setShowCandidates((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
-              showCandidates
-                ? 'border-[#C26D1F] bg-[#C26D1F]/10 text-[#C26D1F]'
-                : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]'
-            }`}
-          >
-            {showCandidates ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-            <span>{showCandidates ? 'Скрыть кандидатов' : 'Показать кандидатов'}</span>
-          </button>
-
-          <div className="flex items-center rounded-xl border border-[var(--border)] bg-[var(--surface-2)] overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setScale((s) => Math.max(0.35, +(s - 0.1).toFixed(2)))}
-              aria-label="Уменьшить масштаб"
-              className="p-1.5 hover:bg-[var(--surface)] transition cursor-pointer"
-            >
-              <Minus className="w-3.5 h-3.5" />
-            </button>
-            <span className="px-2 text-xs font-mono">{Math.round(scale * 100)}%</span>
-            <button
-              type="button"
-              onClick={() => setScale((s) => Math.min(1.6, +(s + 0.1).toFixed(2)))}
-              aria-label="Увеличить масштаб"
-              className="p-1.5 hover:bg-[var(--surface)] transition cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={fitToScreen}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--surface)] transition cursor-pointer"
-          >
-            <Maximize2 className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">По центру</span>
-          </button>
-        </div>
-
-        {/* Панель роста дерева по поколениям */}
-        <div className="w-full flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]/70">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                if (isGrowing) {
-                  setIsGrowing(false);
-                } else {
-                  setMaxGenDepth(1);
-                  setIsGrowing(true);
-                }
-              }}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-semibold transition cursor-pointer ${
-                isGrowing
-                  ? 'bg-[#C26D1F] text-white'
-                  : 'bg-[#1B6B4A] text-white hover:opacity-90'
-              }`}
-            >
-              {isGrowing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              <span>{isGrowing ? 'Пауза' : 'Рост дерева'}</span>
-            </button>
-
-            <div className="flex items-center gap-1" role="group" aria-label="Глубина поколений">
-              {[1, 2, 3, 4, 5, 6].map((lvl) => (
-                <button
-                  key={lvl}
-                  type="button"
-                  onClick={() => {
-                    setIsGrowing(false);
-                    setMaxGenDepth(lvl);
-                  }}
-                  className={`rounded-lg px-2 py-1 text-[11px] font-mono transition cursor-pointer ${
-                    maxGenDepth === lvl
-                      ? 'bg-[#1B6B4A] text-white font-bold'
-                      : 'bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--text)]'
-                  }`}
-                >
-                  {lvl === 6 ? 'Все' : lvl}
-                </button>
-              ))}
-            </div>
-            <input
-              type="range"
-              min={1}
-              max={6}
-              value={maxGenDepth}
-              onChange={(e) => {
-                setIsGrowing(false);
-                setMaxGenDepth(Number(e.target.value));
-              }}
-              aria-label="Ползунок поколений"
-              className="w-24 accent-[#1B6B4A] cursor-pointer"
-            />
-          </div>
-
-          <div className="text-xs font-mono text-[var(--muted)]">
-            Поколений: <strong className="text-[var(--text)]">{treeStats.gens}</strong> · Персон:{' '}
-            <strong className="text-[var(--text)]">{treeStats.count}</strong> · Охват:{' '}
-            <strong className="text-[var(--text)]">
-              {treeStats.minYear ? `от ${treeStats.minYear} г.` : 'XX–XXI вв.'}
-            </strong>
-          </div>
+      {/* СПРАВА ВВЕРХУ ПОВЕРХ ХОЛСТА — NATIVE APPLE-STYLE SEGMENTED CONTROL */}
+      <div className="absolute top-4 right-5 sm:right-7 z-20">
+        <div
+          role="tablist"
+          aria-label="Режим отображения дерева"
+          className="inline-flex flex-nowrap items-center rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-slate-100/90 dark:bg-slate-800/90 backdrop-blur-md p-1 shadow-sm"
+        >
+          {MODE_OPTIONS.map((opt, idx) => {
+            const active = mode === opt.id;
+            return (
+              <button
+                key={opt.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                tabIndex={active ? 0 : -1}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                onClick={() => onChangeMode(opt.id)}
+                className={`relative rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                  active
+                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white font-semibold shadow-xs border border-slate-200/80 dark:border-slate-600 after:content-[""] after:absolute after:inset-x-3 after:bottom-[2px] after:border-b-2 after:border-blue-500'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-transparent'
+                }`}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Интерактивный холст */}
+      {/* ГЛАВНЫЙ ИНТЕРАКТИВНЫЙ ХОЛСТ */}
       <div
         ref={canvasRef}
-        className="flex-1 relative overflow-hidden overscroll-none bg-[var(--bg)] cursor-grab active:cursor-grabbing"
+        className="h-full w-full relative overflow-hidden overscroll-none cursor-grab active:cursor-grabbing"
         onPointerDown={(e) => {
-          if ((e.target as HTMLElement).closest('button')) return;
+          if ((e.target as HTMLElement).closest('button, select, input')) return;
+          setIsDragging(true);
           dragRef.current = {
             active: true,
             startX: e.clientX,
@@ -824,39 +1321,28 @@ export function TreeTab({
         }}
         onPointerUp={() => {
           dragRef.current.active = false;
+          setIsDragging(false);
         }}
         onPointerLeave={() => {
           dragRef.current.active = false;
+          setIsDragging(false);
         }}
       >
         <div
           style={{
             transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})`,
             transformOrigin: '0 0',
-            width: canvasW,
-            height: canvasH,
+            width: layout.canvasW,
+            height: layout.canvasH,
           }}
-          className="relative"
+          className={`relative sofa-canvas-stage ${isDragging ? '' : 'sofa-canvas-stage--smooth'}`}
         >
-          {genLabels.map(
-            (gl) =>
-              gl.text && (
-                <div
-                  key={gl.gen}
-                  style={{ top: gl.y - 10, left: 10 }}
-                  className="absolute text-[11px] font-mono font-semibold text-[var(--muted)]/70 pointer-events-none"
-                >
-                  {gl.text}
-                </div>
-              )
-          )}
-
-          {/* SVG связи с фоновой подложкой и hover-подсветкой */}
-          <svg width={canvasW} height={canvasH} className="absolute inset-0 pointer-events-none">
-            {marriages.map((m) => {
+          {/* SVG-ЛИНИИ СВЯЗЕЙ */}
+          <svg width={layout.canvasW} height={layout.canvasH} className="absolute inset-0 pointer-events-none">
+            {layout.marriages.map((m) => {
               const isHighlighted =
                 hoveredId !== null && (m.p1 === hoveredId || m.p2 === hoveredId);
-              const opacity = hoveredId === null ? 1 : isHighlighted ? 1 : 0.16;
+              const opacity = hoveredId === null ? 0.9 : isHighlighted ? 1 : 0.2;
               return (
                 <line
                   key={m.id}
@@ -864,46 +1350,55 @@ export function TreeTab({
                   y1={m.y}
                   x2={m.x2}
                   y2={m.y}
-                  stroke={m.isCandidate ? '#C26D1F' : '#1B6B4A'}
-                  strokeWidth={isHighlighted ? 3 : 2}
+                  stroke={m.isCandidate ? '#f59e0b' : '#cbd5e1'}
+                  strokeWidth={isHighlighted ? 2.2 : 1.5}
                   strokeOpacity={opacity}
                   strokeDasharray={m.isCandidate ? '4 3' : undefined}
                 />
               );
             })}
 
-            {edges.map((ed) => {
+            {layout.edges.map((ed) => {
               const isHighlighted =
-                hoveredId !== null &&
-                (ed.childId === hoveredId || ed.parentIds.includes(hoveredId));
-              const opacity = hoveredId === null ? (ed.isCandidate ? 0.85 : 0.52) : isHighlighted ? 1 : 0.14;
-              const strokeW = isHighlighted ? 2.8 : ed.label ? 2.4 : 1.75;
+                hoveredId !== null && ed.relatedIds.includes(hoveredId);
+              const strokeColor = isHighlighted
+                ? '#3b82f6'
+                : ed.isCandidate
+                ? '#d97706'
+                : '#cbd5e1';
+              const opacity = hoveredId === null ? (ed.isCandidate ? 0.85 : 0.95) : isHighlighted ? 1 : 0.2;
               return (
                 <g key={ed.id}>
-                  {/* Фоновая подложка (gap-мостик при пересечениях) */}
                   <path
                     d={ed.d}
                     fill="none"
-                    stroke="var(--bg)"
-                    strokeWidth={strokeW + 4.5}
+                    stroke={strokeColor}
+                    strokeOpacity={opacity}
+                    strokeWidth={isHighlighted ? 2.2 : 1.5}
+                    strokeDasharray={ed.isCandidate ? '5 4' : undefined}
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeOpacity={hoveredId === null || isHighlighted ? 0.95 : 0.3}
                   />
-                  <path
-                    d={ed.d}
-                    fill="none"
-                    stroke={ed.isCandidate ? '#C26D1F' : '#1B6B4A'}
-                    strokeOpacity={opacity}
-                    strokeWidth={strokeW}
-                    strokeDasharray={ed.isCandidate ? '6 5' : undefined}
-                    strokeLinejoin="round"
-                  />
-                  {ed.label && ed.labelX !== undefined && ed.labelY !== undefined && (
-                    <g transform={`translate(${ed.labelX}, ${ed.labelY})`} opacity={opacity > 0.2 ? 1 : 0.25}>
-                      <rect x={-105} y={-11} width={210} height={20} rx={10} fill="#C26D1F" />
-                      <text textAnchor="middle" y={3} fill="#ffffff" fontSize={10} fontWeight={600}>
-                        {ed.label}
+                  {ed.pillText && ed.pillX !== undefined && ed.pillY !== undefined && (
+                    <g transform={`translate(${ed.pillX}, ${ed.pillY})`} opacity={opacity}>
+                      <rect
+                        x={-28}
+                        y={-9}
+                        width={56}
+                        height={18}
+                        rx={9}
+                        fill="#fffbeb"
+                        stroke="#f59e0b"
+                        strokeWidth={1}
+                      />
+                      <text
+                        textAnchor="middle"
+                        y={3.5}
+                        fill="#b45309"
+                        fontSize={10}
+                        fontWeight={600}
+                      >
+                        {ed.pillText}
                       </text>
                     </g>
                   )}
@@ -912,98 +1407,361 @@ export function TreeTab({
             })}
           </svg>
 
-          {/* Бейджи +N */}
-          {siblingBadges.map((b) => (
+          {/* БЕЙДЖИ +N В РЕЖИМЕ РОДОСЛОВНОЙ */}
+          {layout.siblingBadges.map((b) => (
             <button
               key={b.id}
               type="button"
               onClick={() => setShowSiblings(true)}
               style={{ left: b.x - 16, top: b.y }}
               title="Показать братьев и сестёр"
-              className="absolute z-10 w-8 h-5 rounded-full bg-[var(--surface)] border border-[#1B6B4A]/60 text-[10px] font-mono font-bold text-[#1B6B4A] hover:bg-[#1B6B4A] hover:text-white transition shadow-sm cursor-pointer flex items-center justify-center"
+              className="absolute z-10 w-8 h-5 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-200 hover:border-blue-400 hover:text-blue-600 transition shadow-xs cursor-pointer flex items-center justify-center"
             >
               +{b.count}
             </button>
           ))}
 
-          {/* Карточки персон */}
-          {nodes.map(({ person: p, x, y }) => {
+          {/* КАРТОЧКИ ПЕРСОН В СТИЛЕ SoFA */}
+          {layout.nodes.map((node, idx) => {
+            const p = node.person;
             const isSelected = p.id === selectedPersonId;
+            const isRootCard = Boolean(node.isRoot);
             const isRelated = relatedSet ? relatedSet.has(p.id) : false;
             const dimmed = relatedSet !== null && !isRelated;
-            const stripeColor =
-              p.layer === 1 ? '#1B6B4A' : p.layer === 2 ? '#C26D1F' : '#6B3FA0';
+            const shortName = formatCompactName(p.fullName);
+            const lifeLabel = formatLifeYears(p, GEN_OF[p.id]);
+            const isCandidate = p.layer === 2;
 
             return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => onSelectPerson(p)}
+              <div
+                key={`${mode}-${rootId}-${relationFromId}-${relationToId}-${p.id}-${idx}`}
+                style={{
+                  left: node.x,
+                  top: node.y,
+                  width: node.w,
+                  height: node.h,
+                  animationDelay: mode === 'relation' ? `${idx * 90}ms` : `${Math.min(node.gen, 5) * 40}ms`,
+                }}
+                className="group absolute sofa-card-reveal"
                 onMouseEnter={() => setHoveredId(p.id)}
                 onMouseLeave={() => setHoveredId(null)}
-                style={{ left: x, top: y, width: CARD_W, height: CARD_H }}
-                className={`absolute text-left rounded-2xl border bg-[var(--surface)] shadow-sm hover:shadow-md transition-all duration-150 p-2.5 flex flex-col justify-between overflow-hidden cursor-pointer ${
-                  dimmed ? 'opacity-22' : 'opacity-100'
-                } ${
-                  isSelected || (relatedSet !== null && isRelated)
-                    ? 'ring-2 ring-[#1B6B4A] border-[#1B6B4A]'
-                    : 'border-[var(--border)]'
-                }`}
               >
-                <div
-                  className="absolute inset-y-0 left-0 w-1.5"
-                  style={{ backgroundColor: stripeColor }}
-                />
-
-                <div className="flex items-start gap-2 pl-1.5">
+                <button
+                  type="button"
+                  title={`${p.fullName}${p.place ? ` • ${p.place}` : ''}`}
+                  onClick={() => onSelectPerson(p)}
+                  className={`w-full h-full text-left rounded-[10px] px-2.5 py-1.5 flex items-center gap-2 transition-shadow duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                    dimmed ? 'opacity-25' : 'opacity-100'
+                  } ${
+                    isRootCard || isSelected
+                      ? 'bg-[#eff6ff] dark:bg-blue-950/60 border-[1.5px] border-[#60a5fa] shadow-[0_2px_8px_rgba(59,130,246,0.16)]'
+                      : isRelated
+                      ? 'bg-white dark:bg-slate-900 border-[1.5px] border-blue-400 shadow-md'
+                      : isCandidate
+                      ? 'bg-white dark:bg-slate-900 border border-dashed border-amber-400/90 shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:shadow-md'
+                      : 'bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-700 shadow-[0_1px_3px_rgba(0,0,0,0.06)] hover:shadow-md hover:border-slate-300'
+                  }`}
+                >
+                  {/* 1. Квадратный аватар 32×32 */}
                   {p.portraitUrl ? (
                     <img
                       src={p.portraitUrl}
-                      alt={p.fullName}
+                      alt=""
                       loading="lazy"
-                      className="w-8 h-8 rounded-lg object-cover object-[50%_15%] border border-[var(--border)] shrink-0"
+                      className="w-8 h-8 rounded-[7px] object-cover object-[50%_15%] border border-slate-200/80 dark:border-slate-700 shrink-0"
                     />
                   ) : (
-                    <div className="w-8 h-8 rounded-lg bg-[var(--surface-2)] flex items-center justify-center font-serif-display text-xs font-bold text-[var(--muted)] shrink-0">
-                      {p.fullName
-                        .split(' ')
-                        .slice(0, 2)
-                        .map((w) => w[0])
-                        .join('')}
+                    <div
+                      aria-hidden="true"
+                      className={`w-8 h-8 rounded-[7px] flex items-center justify-center text-[11px] font-semibold shrink-0 ${
+                        isRootCard
+                          ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-200'
+                          : 'bg-[#f1f5f9] dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      {getInitials(p.fullName)}
                     </div>
                   )}
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs font-semibold leading-tight line-clamp-2">
-                      {p.fullName}
-                    </div>
-                    <div className="text-[11px] text-[var(--muted)] mt-0.5 truncate">
-                      {p.birthDate || '?'} {p.deathDate ? `– ${p.deathDate}` : ''}
-                    </div>
-                  </div>
-                </div>
 
-                <div className="pl-1.5 flex items-center justify-between gap-1">
-                  <span className="text-[10px] text-[var(--muted)] truncate">
-                    {p.place ? p.place.split(',')[0] : '—'}
-                  </span>
-                  <div className="flex items-center gap-1 shrink-0">
-                    {p.badges.slice(0, 2).map((b) => (
-                      <span
-                        key={b}
-                        className="rounded-md bg-[var(--surface-2)] px-1.5 py-0.5 text-[9px] font-medium"
-                      >
-                        {b}
-                      </span>
-                    ))}
+                  {/* 2 + 3. Роль (в Связи), Фамилия Имя, годы жизни */}
+                  <div className="min-w-0 flex-1 leading-tight">
+                    {mode === 'relation' && node.roleLabel && (
+                      <div className="text-[10.5px] font-medium text-[#6b7280] dark:text-slate-400 truncate mb-0.5">
+                        {node.roleLabel}
+                      </div>
+                    )}
+                    <div className="text-[12.5px] font-semibold text-[#111827] dark:text-slate-100 truncate">
+                      {shortName}
+                    </div>
+                    <div className="text-[11px] text-[#6b7280] dark:text-slate-400 truncate mt-0.5">
+                      {lifeLabel}
+                    </div>
                   </div>
-                </div>
-              </button>
+                </button>
+
+                {/* Деликатная hover-кнопка "Сделать корнем" (не загромождает карточки в покое) */}
+                {(mode === 'ancestors' || mode === 'descendants') && p.id !== rootId && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onChangeRootId(p.id);
+                    }}
+                    title="Сделать корнем"
+                    aria-label={`Сделать корнем: ${p.fullName}`}
+                    className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 absolute -top-2 -right-2 w-5 h-5 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 shadow-xs flex items-center justify-center text-slate-500 hover:text-blue-600 hover:border-blue-400 transition cursor-pointer"
+                  >
+                    <Crosshair className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
             );
           })}
         </div>
+      </div>
 
-        <div className="pointer-events-none absolute bottom-3 left-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur px-3 py-1.5 text-[11px] text-[var(--muted)] shadow-sm">
-          Перетаскивание или прокрутка — движение • ⌘/Ctrl + прокрутка или +/− — масштаб • Наведение — подсветка родства
+      {/* КОМПАКТНАЯ ПЛАВАЮЩАЯ КАПСУЛА УПРАВЛЕНИЯ ВНИЗУ ПО ЦЕНТРУ (macOS backdrop-blur) */}
+      <div className="pointer-events-none fixed bottom-4 inset-x-0 z-20 flex justify-center px-3">
+        <div
+          role="toolbar"
+          aria-label="Управление холстом древа"
+          className="pointer-events-auto max-w-[96vw] overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-slate-700/80 bg-white/88 dark:bg-slate-900/88 backdrop-blur-md shadow-[0_8px_28px_rgba(15,23,42,0.1)] px-3 py-1.5 flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200"
+        >
+          {mode === 'relation' ? (
+            <>
+              <div role="group" aria-label="Выбор пары персон" className="flex items-center gap-1.5 shrink-0">
+                <label htmlFor="canvas-rel-from" className="text-[11px] font-medium text-slate-500 shrink-0">
+                  От:
+                </label>
+                <select
+                  id="canvas-rel-from"
+                  value={relationFromId}
+                  onChange={(e) => onChangeRelationPair(e.target.value, relationToId)}
+                  className="max-w-[210px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-xs font-medium outline-none focus-visible:outline-2 focus-visible:outline-blue-500"
+                >
+                  {rootOptions.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {formatCompactName(p.fullName)} {p.birthYear ? `(${p.birthYear})` : ''}
+                    </option>
+                  ))}
+                </select>
+
+                <button
+                  type="button"
+                  onClick={() => onChangeRelationPair(relationToId, relationFromId)}
+                  title="Поменять местами"
+                  aria-label="Поменять персоны местами"
+                  className="min-w-[28px] min-h-[28px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                >
+                  <ArrowRightLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+
+                <label htmlFor="canvas-rel-to" className="text-[11px] font-medium text-slate-500 shrink-0">
+                  К:
+                </label>
+                <select
+                  id="canvas-rel-to"
+                  value={relationToId}
+                  onChange={(e) => onChangeRelationPair(relationFromId, e.target.value)}
+                  className="max-w-[210px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-xs font-medium outline-none focus-visible:outline-2 focus-visible:outline-blue-500"
+                >
+                  {rootOptions.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {formatCompactName(p.fullName)} {p.birthYear ? `(${p.birthYear})` : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <span role="separator" aria-orientation="vertical" className="h-5 w-px bg-slate-200 dark:bg-slate-700 shrink-0" />
+
+              <div role="group" aria-label="Быстрые примеры связи" className="hidden md:flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => onChangeRelationPair('M:P-0016', 'FAT:BOVDA_NIKIFOR')}
+                  className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-[11px] hover:border-blue-400 cursor-pointer whitespace-nowrap"
+                >
+                  Вадим → Никифор Бовда
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeRelationPair('T:P-0001', 'FAT:YANOVSKY_STEPAN')}
+                  className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-[11px] hover:border-blue-400 cursor-pointer whitespace-nowrap"
+                >
+                  Татьяна → Степан Яновский
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Выбор корня / ветки */}
+              <div role="group" aria-label="Выбор корня дерева" className="flex items-center gap-1.5 shrink-0">
+                {(mode === 'ancestors' || mode === 'descendants') ? (
+                  <>
+                    <label htmlFor="sofa-root-select" className="text-[11px] font-medium text-slate-500 shrink-0">
+                      Корень:
+                    </label>
+                    <select
+                      id="sofa-root-select"
+                      value={mode === 'descendants' ? effectiveDescendantRootId : rootId}
+                      onChange={(e) => onChangeRootId(e.target.value)}
+                      className="max-w-[215px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-xs font-medium outline-none focus-visible:outline-2 focus-visible:outline-blue-500"
+                    >
+                      {rootOptions
+                        .filter((p) => (mode === 'descendants' ? p.childrenIds.length > 0 : true))
+                        .map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {formatCompactName(p.fullName)} {p.birthYear ? `(${p.birthYear})` : ''}
+                          </option>
+                        ))}
+                    </select>
+                  </>
+                ) : (
+                  <>
+                    <select
+                      aria-label="Фильтр ветки"
+                      value={filter}
+                      onChange={(e) => handleFilterChange(e.target.value as TreeFilter)}
+                      className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-xs font-medium outline-none"
+                    >
+                      <option value="all">Все ветки</option>
+                      <option value="vadym">Линия Вадима</option>
+                      <option value="tetiana">Линия Татьяны</option>
+                      <option value="bovda">Казаки Бовда</option>
+                      <option value="side">Боковые ветки</option>
+                    </select>
+                    {filter !== 'side' && (
+                      <button
+                        type="button"
+                        aria-pressed={showSiblings}
+                        onClick={() => setShowSiblings((v) => !v)}
+                        className={`min-h-[28px] inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium cursor-pointer ${
+                          showSiblings
+                            ? 'border-blue-400 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-200'
+                            : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600'
+                        }`}
+                      >
+                        <Users className="w-3 h-3" aria-hidden="true" />
+                        <span>Сиблинги</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      aria-pressed={showCandidates}
+                      onClick={() => setShowCandidates((v) => !v)}
+                      className={`min-h-[28px] inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium cursor-pointer ${
+                        showCandidates
+                          ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'
+                          : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600'
+                      }`}
+                    >
+                      {showCandidates ? (
+                        <Eye className="w-3 h-3" aria-hidden="true" />
+                      ) : (
+                        <EyeOff className="w-3 h-3" aria-hidden="true" />
+                      )}
+                      <span>Кандидаты</span>
+                    </button>
+                  </>
+                )}
+              </div>
+
+              <span role="separator" aria-orientation="vertical" className="h-5 w-px bg-slate-200 dark:bg-slate-700 shrink-0" />
+
+              {/* Рост поколений */}
+              <div role="group" aria-label="Глубина поколений" className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isGrowing) {
+                      setIsGrowing(false);
+                    } else {
+                      setMaxGenDepth(1);
+                      setIsGrowing(true);
+                    }
+                  }}
+                  className={`min-h-[28px] inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition ${
+                    isGrowing
+                      ? 'bg-amber-600 text-white'
+                      : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90'
+                  }`}
+                >
+                  {isGrowing ? (
+                    <Pause className="w-3 h-3" aria-hidden="true" />
+                  ) : (
+                    <Play className="w-3 h-3" aria-hidden="true" />
+                  )}
+                  <span>{isGrowing ? 'Пауза' : 'Рост'}</span>
+                </button>
+
+                <div className="flex items-center gap-0.5">
+                  {depthLevels.map((lvl) => {
+                    const active = maxGenDepth === lvl;
+                    const isMax = lvl === maxDepthAvailable;
+                    return (
+                      <button
+                        key={lvl}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => {
+                          setIsGrowing(false);
+                          setMaxGenDepth(lvl);
+                        }}
+                        className={`min-w-[26px] min-h-[26px] rounded-md px-1.5 text-[11px] font-mono cursor-pointer transition ${
+                          active
+                            ? 'bg-blue-50 dark:bg-blue-900/60 text-blue-700 dark:text-blue-200 border border-blue-400 font-bold'
+                            : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        }`}
+                      >
+                        {isMax ? 'Все' : lvl}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          )}
+
+          <span role="separator" aria-orientation="vertical" className="h-5 w-px bg-slate-200 dark:bg-slate-700 shrink-0" />
+
+          {/* Масштаб и Вписать */}
+          <div role="group" aria-label="Масштаб холста" className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => setScale((s) => Math.max(0.35, +(s - 0.1).toFixed(2)))}
+              aria-label="Уменьшить масштаб"
+              title="Уменьшить масштаб"
+              className="min-w-[26px] min-h-[26px] rounded-md flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              <Minus className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setScale(1)}
+              title="Масштаб 100%"
+              className="min-h-[26px] px-1.5 rounded-md text-[11px] font-mono hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              {Math.round(scale * 100)}%
+            </button>
+            <button
+              type="button"
+              onClick={() => setScale((s) => Math.min(1.6, +(s + 0.1).toFixed(2)))}
+              aria-label="Увеличить масштаб"
+              title="Увеличить масштаб"
+              className="min-w-[26px] min-h-[26px] rounded-md flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={fitToScreen}
+              title="Вписать в экран"
+              className="min-h-[26px] inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-[11px] font-medium hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap"
+            >
+              <Maximize2 className="w-3 h-3" aria-hidden="true" />
+              <span>Вписать</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

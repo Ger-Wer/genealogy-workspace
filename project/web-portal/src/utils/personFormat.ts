@@ -1,0 +1,73 @@
+import type { Person } from '../types';
+
+const PATRONYMIC_RE = /(?:ович|евич|ич|овна|евна|ична|инична|инишна)$/i;
+
+export function formatCompactName(fullName: string): string {
+  const cleaned = fullName
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const tokens = cleaned
+    .split(' ')
+    .map((t) => (t.includes('/') ? t.split('/')[0] : t))
+    .filter(Boolean);
+
+  if (tokens.length === 0) return fullName;
+  if (tokens.length === 1) return tokens[0];
+
+  let short = '';
+  if (tokens.length === 3 && PATRONYMIC_RE.test(tokens[1])) {
+    // Формат: Имя Отчество Фамилия -> Фамилия Имя
+    short = `${tokens[2]} ${tokens[0]}`;
+  } else if (tokens.length === 2 && /(?:енко|ский|ская|чук|юк)$/i.test(tokens[1])) {
+    // Формат: Имя Фамилия -> Фамилия Имя
+    short = `${tokens[1]} ${tokens[0]}`;
+  } else {
+    // Формат: Фамилия Имя [Отчество] -> Фамилия Имя
+    short = `${tokens[0]} ${tokens[1]}`;
+  }
+
+  if (short.length > 16) {
+    const [firstPart, secondPart] = short.split(' ');
+    if (firstPart && secondPart) return `${firstPart} ${secondPart[0]}.`;
+  }
+  return short;
+}
+
+export function getInitials(fullName: string): string {
+  const short = formatCompactName(fullName);
+  const parts = short.split(' ').filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  }
+  return (parts[0] || '?').slice(0, 2).toUpperCase();
+}
+
+export function formatLifeYears(p: Person, genHint?: number): string {
+  if (p.birthYear && p.deathYear) {
+    return `${p.birthYear}–${p.deathYear}`;
+  }
+  if (p.birthYear) {
+    if (p.isLiving) return `род. ${p.birthYear}`;
+    if (p.birthDate && p.birthDate.startsWith('до ')) return p.birthDate;
+    if (p.birthDate && p.birthDate.startsWith('ок. ')) return p.birthDate;
+    return `${p.birthYear}–?`;
+  }
+  if (p.deathYear) {
+    return `?–${p.deathYear}`;
+  }
+  if (genHint !== undefined) {
+    if (genHint >= 5) return 'пер. пол. XIX в.';
+    if (genHint === 4) return 'сер. XIX в.';
+    if (genHint === 3) return 'кон. XIX в.';
+  }
+  return 'даты уточн.';
+}
+
+export function pluralizeGenerations(n: number): string {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${n} поколение`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} поколения`;
+  return `${n} поколений`;
+}

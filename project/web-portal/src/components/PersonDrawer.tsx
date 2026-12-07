@@ -1,4 +1,4 @@
-import { Calendar, Clock, FileText, GitMerge, MapPin, ShieldAlert, Users, X } from 'lucide-react';
+import { Calendar, Clock, Crosshair, FileText, GitMerge, MapPin, ShieldAlert, Users, X } from 'lucide-react';
 import type { MediaItem, Person } from '../types';
 
 interface PersonDrawerProps {
@@ -9,6 +9,7 @@ interface PersonDrawerProps {
   onSelectPerson: (person: Person) => void;
   onOpenMedia: (media: MediaItem) => void;
   onFindRelation: (personId: string) => void;
+  onSetAsRoot?: (personId: string) => void;
 }
 
 function extractSortYear(dateStr: string): number {
@@ -24,6 +25,7 @@ export function PersonDrawer({
   onSelectPerson,
   onOpenMedia,
   onFindRelation,
+  onSetAsRoot,
 }: PersonDrawerProps) {
   if (!person) return null;
 
@@ -208,18 +210,30 @@ export function PersonDrawer({
           <div className="space-y-5 min-w-0">
             {/* Паспорт персоны */}
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/50 p-4 space-y-3 text-xs">
-              <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2">
                 <span className="font-serif-display text-base font-bold">Паспорт персоны</span>
-                {person.id !== 'M:P-0016' && (
-                  <button
-                    type="button"
-                    onClick={() => onFindRelation(person.id)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#1B6B4A] text-white px-2.5 py-1 text-[11px] font-medium hover:opacity-90 transition cursor-pointer"
-                  >
-                    <GitMerge className="w-3 h-3" />
-                    <span>Связь от центра</span>
-                  </button>
-                )}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {onSetAsRoot && person.layer !== 3 && (
+                    <button
+                      type="button"
+                      onClick={() => onSetAsRoot(person.id)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-blue-400/70 bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-200 px-2 py-1 text-[11px] font-medium hover:bg-blue-100 transition cursor-pointer"
+                    >
+                      <Crosshair className="w-3 h-3" />
+                      <span>Сделать корнем</span>
+                    </button>
+                  )}
+                  {person.id !== 'M:P-0016' && (
+                    <button
+                      type="button"
+                      onClick={() => onFindRelation(person.id)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#1B6B4A] text-white px-2.5 py-1 text-[11px] font-medium hover:opacity-90 transition cursor-pointer"
+                    >
+                      <GitMerge className="w-3 h-3" />
+                      <span>Связь от центра</span>
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div className="space-y-2">

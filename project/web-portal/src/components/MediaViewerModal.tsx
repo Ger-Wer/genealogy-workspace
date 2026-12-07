@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -17,6 +17,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import type { MediaHighlight, MediaItem, Person } from '../types';
+import { formatCompactName, getInitials } from '../utils/personFormat';
 
 interface MediaViewerModalProps {
   media: MediaItem | null;
@@ -28,7 +29,20 @@ interface MediaViewerModalProps {
   onSelectPerson: (person: Person) => void;
 }
 
+interface CalloutGeometry {
+  hl: MediaHighlight;
+  idx: number;
+  dotX: number;
+  dotY: number;
+  badgeTop: number;
+  badgeLeft: number;
+  badgeMidY: number;
+  inBounds: boolean;
+}
+
 const STORAGE_KEY = 'mp_portal_custom_highlights_v1';
+const CALLOUT_BADGE_H = 46;
+const CALLOUT_MIN_STEP = 54;
 
 function loadCustomHighlights(): Record<string, MediaHighlight[]> {
   try {
@@ -51,6 +65,7 @@ export function MediaViewerModal({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
 
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -58,6 +73,9 @@ export function MediaViewerModal({
   const [hoveredHlId, setHoveredHlId] = useState<string | null>(null);
   const [copiedText, setCopiedText] = useState(false);
   const [copiedJson, setCopiedJson] = useState(false);
+  const [imgLoadedTick, setImgLoadedTick] = useState(0);
+  const [callouts, setCallouts] = useState<CalloutGeometry[]>([]);
+  const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
 
   // Режим разметки
   const [annotateMode, setAnnotateMode] = useState(false);
@@ -102,6 +120,7 @@ export function MediaViewerModal({
     setHoveredHlId(null);
     setDraftRect(null);
     setDrawing(null);
+    setImgLoadedTick((t) => t + 1);
   }, [media?.id]);
 
   // Light-dismiss fallback (pointerdown + pointerup вне диалога)
@@ -138,6 +157,92 @@ export function MediaViewerModal({
     const custom = customMap[media.filename] ?? [];
     return [...base, ...custom];
   }, [media, customMap]);
+
+  const showCalloutRail =
+    Boolean(media && media.type === 'image') &&
+    showHighlights &&
+    !annotateMode &&
+    combinedHighlights.length > 0;
+
+  // Пересчёт точных экранных координат выносок с анти-коллизией
+  const recomputeCallouts = useCallback(() => {
+    const stageEl = stageRef.current;
+    const imgEl = imgRef.current;
+    const railEl = railRef.current;
+    if (!stageEl || !imgEl || !showCalloutRail) {
+      setCallouts([]);
+      return;
+    }
+
+    const stageRect = stageEl.getBoundingClientRect();
+    const imgRect = imgEl.getBoundingClientRect();
+    if (stageRect.width <= 0 || stageRect.height <= 0 || imgRect.width <= 0 || imgRect.height <= 0) {
+      setCallouts([]);
+      return;
+    }
+
+    const railLeft = railEl ? railEl.getBoundingClientRect().left - stageRect.left : stageRect.width - 210;
+    const badgeLeft = railLeft + 14;
+    const maxY = Math.max(16, stageRect.height - CALLOUT_BADGE_H - 16);
+
+    const rawItems = combinedHighlights.map((hl, idx) => {
+      const dotX = imgRect.left - stageRect.left + ((hl.x + hl.w) / 100) * imgRect.width;
+      const dotY = imgRect.top - stageRect.top + ((hl.y + hl.h / 2) / 100) * imgRect.height;
+      const inBounds = dotX >= 0 && dotX <= railLeft - 6 && dotY >= 8 && dotY <= stageRect.height - 8;
+      return {
+        hl,
+        idx,
+        dotX,
+        dotY,
+        badgeTop: Math.max(16, Math.min(maxY, dotY - CALLOUT_BADGE_H / 2)),
+        badgeLeft,
+        inBounds,
+      };
+    });
+
+    // Сортируем по вертикали для анти-коллизии
+    const sorted = [...rawItems].sort((a, b) => a.dotY - b.dotY);
+    for (let i = 1; i < sorted.length; i++) {
+      const prev = sorted[i - 1];
+      const curr = sorted[i];
+      if (curr.badgeTop < prev.badgeTop + CALLOUT_MIN_STEP) {
+        curr.badgeTop = prev.badgeTop + CALLOUT_MIN_STEP;
+      }
+    }
+    for (let i = sorted.length - 1; i >= 0; i--) {
+      if (i === sorted.length - 1) {
+        if (sorted[i].badgeTop > maxY) sorted[i].badgeTop = maxY;
+      } else if (sorted[i].badgeTop > sorted[i + 1].badgeTop - CALLOUT_MIN_STEP) {
+        sorted[i].badgeTop = Math.max(16, sorted[i + 1].badgeTop - CALLOUT_MIN_STEP);
+      }
+    }
+
+    setStageSize({ w: stageRect.width, h: stageRect.height });
+    setCallouts(
+      sorted.map((item) => ({
+        ...item,
+        badgeMidY: item.badgeTop + CALLOUT_BADGE_H / 2,
+      })),
+    );
+  }, [combinedHighlights, showCalloutRail]);
+
+  useLayoutEffect(() => {
+    recomputeCallouts();
+  }, [recomputeCallouts, zoom, pan, imgLoadedTick, media?.id]);
+
+  useEffect(() => {
+    const stageEl = stageRef.current;
+    const imgEl = imgRef.current;
+    if (!stageEl) return;
+    const ro = new ResizeObserver(() => recomputeCallouts());
+    ro.observe(stageEl);
+    if (imgEl) ro.observe(imgEl);
+    window.addEventListener('resize', recomputeCallouts);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', recomputeCallouts);
+    };
+  }, [recomputeCallouts]);
 
   const currentIndex = useMemo(() => {
     if (!media) return -1;
@@ -223,7 +328,7 @@ export function MediaViewerModal({
       closedby="any"
       onClose={onClose}
       aria-labelledby="media-modal-title"
-      className="m-auto w-[96vw] max-w-[1360px] rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-2xl p-0 overflow-hidden"
+      className="m-auto w-[96vw] max-w-[1380px] rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-2xl p-0 overflow-hidden"
     >
       {media && (
         <div className="flex flex-col h-[90vh]">
@@ -303,6 +408,7 @@ export function MediaViewerModal({
 
                   <button
                     type="button"
+                    aria-pressed={showHighlights}
                     onClick={() => setShowHighlights((v) => !v)}
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                       showHighlights
@@ -316,6 +422,7 @@ export function MediaViewerModal({
 
                   <button
                     type="button"
+                    aria-pressed={annotateMode}
                     onClick={() => {
                       setAnnotateMode((v) => !v);
                       setDraftRect(null);
@@ -355,9 +462,9 @@ export function MediaViewerModal({
             </div>
           </div>
 
-          {/* Split-View: Скан слева (65%) + Транскрипция и аннотации справа (35%) */}
+          {/* Split-View: Скан + физические линии-выноски слева (68%) и Транскрипция справа (32%) */}
           <div className="flex-1 min-h-0 flex flex-col lg:flex-row">
-            {/* ЛЕВАЯ ПАНЕЛЬ — СКАН / PDF + SVG-ОВЕРЛЕЙ */}
+            {/* ЛЕВАЯ СЦЕНА — СКАН + ПРАВОЕ ПОЛЕ ВЫНОСОК + ЕДИНЫЙ SVG-СЛОЙ ЛИНИЙ */}
             <div
               ref={stageRef}
               onWheel={(e) => {
@@ -368,6 +475,7 @@ export function MediaViewerModal({
               }}
               onPointerDown={(e) => {
                 if (media.type !== 'image') return;
+                if ((e.target as HTMLElement).closest('button')) return;
                 if (annotateMode) {
                   const pt = getRelCoords(e.clientX, e.clientY);
                   if (pt) {
@@ -415,148 +523,236 @@ export function MediaViewerModal({
                 }
                 panDragRef.current.active = false;
               }}
-              className={`relative lg:w-[65%] h-[48vh] lg:h-full bg-stone-900/95 flex items-center justify-center overflow-hidden select-none ${
+              className={`relative lg:w-[68%] h-[50vh] lg:h-full bg-slate-100 dark:bg-stone-950/95 flex overflow-hidden select-none ${
                 annotateMode ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing'
               }`}
             >
-              {media.type === 'image' ? (
+              {/* Область самого документа / фото */}
+              <div className="flex-1 min-w-0 h-full flex items-center justify-center p-4 overflow-hidden">
+                {media.type === 'image' ? (
+                  <div
+                    style={{
+                      transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+                      transformOrigin: 'center center',
+                    }}
+                    className="relative inline-block max-w-[96%] max-h-[94%]"
+                  >
+                    <img
+                      ref={imgRef}
+                      src={media.url}
+                      alt={media.title}
+                      draggable={false}
+                      onLoad={() => setImgLoadedTick((t) => t + 1)}
+                      className="block max-h-[78vh] max-w-full w-auto h-auto object-contain rounded-lg shadow-lg ring-1 ring-slate-200/90 dark:ring-stone-700"
+                    />
+
+                    {/* SVG оверлей жёлтых рамок внутри трансформируемого скана */}
+                    {(showHighlights || annotateMode) && (
+                      <svg
+                        viewBox="0 0 100 100"
+                        preserveAspectRatio="none"
+                        className="absolute inset-0 w-full h-full pointer-events-none"
+                      >
+                        {showHighlights &&
+                          combinedHighlights.map((hl, idx) => {
+                            const isActive = hoveredHlId === hl.id;
+                            return (
+                              <g key={hl.id}>
+                                <rect
+                                  x={hl.x}
+                                  y={hl.y}
+                                  width={hl.w}
+                                  height={hl.h}
+                                  rx={0.5}
+                                  fill={isActive ? 'rgba(250, 204, 21, 0.42)' : 'rgba(250, 204, 21, 0.25)'}
+                                  stroke={isActive ? '#2563eb' : '#d97706'}
+                                  strokeWidth={isActive ? 0.65 : 0.4}
+                                  vectorEffect="non-scaling-stroke"
+                                  className="pointer-events-auto cursor-pointer"
+                                  onMouseEnter={() => setHoveredHlId(hl.id)}
+                                  onMouseLeave={() => setHoveredHlId(null)}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    const p = personsById[hl.personId];
+                                    if (p) {
+                                      onClose();
+                                      onSelectPerson(p);
+                                    }
+                                  }}
+                                />
+                                <circle
+                                  cx={Math.max(1.5, hl.x)}
+                                  cy={Math.max(1.5, hl.y)}
+                                  r={1.35}
+                                  fill={isActive ? '#2563eb' : '#d97706'}
+                                />
+                                <text
+                                  x={Math.max(1.5, hl.x)}
+                                  y={Math.max(1.5, hl.y) + 0.48}
+                                  textAnchor="middle"
+                                  fill="#ffffff"
+                                  fontSize="1.35"
+                                  fontWeight="700"
+                                >
+                                  {idx + 1}
+                                </text>
+                              </g>
+                            );
+                          })}
+
+                        {drawing && (
+                          <rect
+                            x={Math.min(drawing.startX, drawing.curX)}
+                            y={Math.min(drawing.startY, drawing.curY)}
+                            width={Math.abs(drawing.curX - drawing.startX)}
+                            height={Math.abs(drawing.curY - drawing.startY)}
+                            fill="rgba(27, 107, 74, 0.25)"
+                            stroke="#1B6B4A"
+                            strokeWidth={0.45}
+                            strokeDasharray="1 0.8"
+                            vectorEffect="non-scaling-stroke"
+                          />
+                        )}
+                        {draftRect && (
+                          <rect
+                            x={draftRect.x}
+                            y={draftRect.y}
+                            width={draftRect.w}
+                            height={draftRect.h}
+                            fill="rgba(250, 204, 21, 0.38)"
+                            stroke="#1B6B4A"
+                            strokeWidth={0.5}
+                            vectorEffect="non-scaling-stroke"
+                          />
+                        )}
+                      </svg>
+                    )}
+                  </div>
+                ) : (
+                  <div className="w-full h-full flex flex-col">
+                    <iframe
+                      src={media.url}
+                      title={media.title}
+                      className="w-full flex-1 rounded-lg border border-[var(--border)] bg-white"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* ПРАВОЕ ПОЛЕ ВЫНОСОК ВНУТРИ СЦЕНЫ (компактные SoFA-бейджи по высоте строк) */}
+              {showCalloutRail && (
                 <div
-                  style={{
-                    transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-                    transformOrigin: 'center center',
-                  }}
-                  className="relative inline-block transition-transform duration-75 max-w-[96%] max-h-[94%]"
+                  ref={railRef}
+                  className="hidden lg:block w-[236px] shrink-0 relative bg-slate-50/70 dark:bg-stone-900/60 border-l border-slate-200/70 dark:border-stone-800"
                 >
-                  <img
-                    ref={imgRef}
-                    src={media.url}
-                    alt={media.title}
-                    draggable={false}
-                    className="block max-h-[80vh] max-w-full w-auto h-auto object-contain rounded shadow-lg"
-                  />
-
-                  {/* SVG оверлей подсветок (синхронно масштабируется с картинкой) */}
-                  {(showHighlights || annotateMode) && (
-                    <svg
-                      viewBox="0 0 100 100"
-                      preserveAspectRatio="none"
-                      className="absolute inset-0 w-full h-full pointer-events-none"
-                    >
-                      {showHighlights &&
-                        combinedHighlights.map((hl, idx) => {
-                          const isActive = hoveredHlId === hl.id;
-                          return (
-                            <g key={hl.id}>
-                              <rect
-                                x={hl.x}
-                                y={hl.y}
-                                width={hl.w}
-                                height={hl.h}
-                                rx={0.6}
-                                fill={isActive ? 'rgba(250, 204, 21, 0.44)' : 'rgba(250, 204, 21, 0.24)'}
-                                stroke={isActive ? '#f59e0b' : '#d97706'}
-                                strokeWidth={isActive ? 0.55 : 0.35}
-                                vectorEffect="non-scaling-stroke"
-                                className="pointer-events-auto cursor-pointer"
-                                onMouseEnter={() => setHoveredHlId(hl.id)}
-                                onMouseLeave={() => setHoveredHlId(null)}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  const p = personsById[hl.personId];
-                                  if (p) {
-                                    onClose();
-                                    onSelectPerson(p);
-                                  }
-                                }}
-                              />
-                              <circle
-                                cx={Math.max(1.5, hl.x)}
-                                cy={Math.max(1.5, hl.y)}
-                                r={1.35}
-                                fill={isActive ? '#b45309' : '#d97706'}
-                              />
-                              <text
-                                x={Math.max(1.5, hl.x)}
-                                y={Math.max(1.5, hl.y) + 0.48}
-                                textAnchor="middle"
-                                fill="#ffffff"
-                                fontSize="1.35"
-                                fontWeight="700"
-                              >
-                                {idx + 1}
-                              </text>
-                            </g>
-                          );
-                        })}
-
-                      {/* Черновик при рисовании мышкой */}
-                      {drawing && (
-                        <rect
-                          x={Math.min(drawing.startX, drawing.curX)}
-                          y={Math.min(drawing.startY, drawing.curY)}
-                          width={Math.abs(drawing.curX - drawing.startX)}
-                          height={Math.abs(drawing.curY - drawing.startY)}
-                          fill="rgba(27, 107, 74, 0.25)"
-                          stroke="#1B6B4A"
-                          strokeWidth={0.45}
-                          strokeDasharray="1 0.8"
-                          vectorEffect="non-scaling-stroke"
-                        />
-                      )}
-                      {draftRect && (
-                        <rect
-                          x={draftRect.x}
-                          y={draftRect.y}
-                          width={draftRect.w}
-                          height={draftRect.h}
-                          fill="rgba(250, 204, 21, 0.38)"
-                          stroke="#1B6B4A"
-                          strokeWidth={0.5}
-                          vectorEffect="non-scaling-stroke"
-                        />
-                      )}
-                    </svg>
-                  )}
-
-                  {/* Подсказка-выноска при наведении на активную подсветку */}
-                  {showHighlights &&
-                    hoveredHlId &&
-                    (() => {
-                      const hl = combinedHighlights.find((h) => h.id === hoveredHlId);
-                      if (!hl) return null;
-                      return (
-                        <div
-                          style={{
-                            left: `${Math.min(72, hl.x)}%`,
-                            top: `${Math.max(4, hl.y - 7)}%`,
-                          }}
-                          className="pointer-events-none absolute z-20 rounded-lg bg-stone-950/90 text-white px-2.5 py-1.5 text-[11px] shadow-xl border border-amber-400/50 max-w-[240px]"
-                        >
-                          <div className="font-semibold text-amber-300">{hl.label}</div>
-                          <div className="text-[10px] text-stone-300">{hl.role}</div>
+                  {callouts.map((c) => {
+                    const p = personsById[c.hl.personId];
+                    const isActive = hoveredHlId === c.hl.id;
+                    const compactName = formatCompactName(c.hl.label);
+                    return (
+                      <button
+                        key={`callout-badge-${c.hl.id}`}
+                        type="button"
+                        style={{ top: c.badgeTop, left: 14, right: 12, height: CALLOUT_BADGE_H }}
+                        onMouseEnter={() => setHoveredHlId(c.hl.id)}
+                        onMouseLeave={() => setHoveredHlId(null)}
+                        onClick={() => {
+                          if (p) {
+                            onClose();
+                            onSelectPerson(p);
+                          }
+                        }}
+                        className={`absolute z-20 rounded-[10px] px-2.5 py-1.5 flex items-center gap-2 text-left transition cursor-pointer shadow-sm ${
+                          isActive
+                            ? 'bg-amber-50 dark:bg-amber-950/60 border-[1.5px] border-amber-500 ring-2 ring-amber-400/30'
+                            : 'bg-white dark:bg-slate-900 border border-[#e2e8f0] dark:border-slate-700 hover:border-blue-400'
+                        }`}
+                      >
+                        {p?.portraitUrl ? (
+                          <img
+                            src={p.portraitUrl}
+                            alt=""
+                            className="w-7 h-7 rounded-[6px] object-cover object-[50%_15%] border border-slate-200 dark:border-slate-700 shrink-0"
+                          />
+                        ) : (
+                          <div
+                            aria-hidden="true"
+                            className="w-7 h-7 rounded-[6px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-[10px] font-semibold shrink-0"
+                          >
+                            {getInitials(c.hl.label)}
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1 leading-tight">
+                          <div className="text-[11.5px] font-semibold text-slate-900 dark:text-slate-100 truncate">
+                            {compactName}
+                          </div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                            {c.hl.role}
+                          </div>
                         </div>
-                      );
-                    })()}
-                </div>
-              ) : (
-                <div className="w-full h-full p-3 flex flex-col">
-                  <iframe
-                    src={media.url}
-                    title={media.title}
-                    className="w-full flex-1 rounded-lg border border-[var(--border)] bg-white"
-                  />
+                      </button>
+                    );
+                  })}
                 </div>
               )}
 
+              {/* ЕДИНЫЙ ЭКРАННЫЙ SVG-СЛОЙ ГОРИЗОНТАЛЬНЫХ ЛИНИЙ-ВЫНОСОК С ТОЧКОЙ */}
+              {showCalloutRail && stageSize.w > 0 && stageSize.h > 0 && (
+                <svg
+                  width={stageSize.w}
+                  height={stageSize.h}
+                  aria-hidden="true"
+                  className="hidden lg:block pointer-events-none absolute inset-0 z-10"
+                >
+                  {callouts.map((c) => {
+                    if (!c.inBounds) return null;
+                    const isActive = hoveredHlId === c.hl.id;
+                    const strokeColor = isActive ? '#f59e0b' : '#94a3b8';
+                    const isHorizontal = Math.abs(c.badgeMidY - c.dotY) <= 1.5;
+                    const kneeX = Math.max(c.dotX + 12, c.badgeLeft - 18);
+                    const pathD = isHorizontal
+                      ? `M ${c.dotX} ${c.dotY} H ${c.badgeLeft}`
+                      : `M ${c.dotX} ${c.dotY} H ${kneeX} L ${c.badgeLeft} ${c.badgeMidY}`;
+
+                    return (
+                      <g key={`callout-line-${c.hl.id}`}>
+                        <path
+                          d={pathD}
+                          fill="none"
+                          stroke="#ffffff"
+                          strokeOpacity={0.7}
+                          strokeWidth={isActive ? 4 : 3}
+                        />
+                        <path
+                          d={pathD}
+                          fill="none"
+                          stroke={strokeColor}
+                          strokeWidth={isActive ? 2.2 : 1.5}
+                          strokeLinecap="round"
+                        />
+                        <circle
+                          cx={c.dotX}
+                          cy={c.dotY}
+                          r={isActive ? 4.5 : 3.5}
+                          fill={strokeColor}
+                          stroke="#ffffff"
+                          strokeWidth={1.3}
+                        />
+                      </g>
+                    );
+                  })}
+                </svg>
+              )}
+
               {annotateMode && (
-                <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#1B6B4A]/95 text-white px-3 py-1.5 text-xs shadow-lg">
+                <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg bg-[#1B6B4A]/95 text-white px-3 py-1.5 text-xs shadow-lg">
                   Зажмите левую кнопку мыши и обведите строку или лицо на скане
                 </div>
               )}
             </div>
 
             {/* ПРАВАЯ ПАНЕЛЬ — ДОКУМЕНТ, УПОМЯНУТЫЕ ПЕРСОНЫ И ТРАНСКРИПЦИЯ */}
-            <div className="lg:w-[35%] flex-1 min-w-0 border-t lg:border-t-0 lg:border-l border-[var(--border)] bg-[var(--surface)] overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-5">
+            <div className="lg:w-[32%] flex-1 min-w-0 border-t lg:border-t-0 lg:border-l border-[var(--border)] bg-[var(--surface)] overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-5">
               {/* Паспорт скана */}
               <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/60 p-3.5 space-y-1.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">

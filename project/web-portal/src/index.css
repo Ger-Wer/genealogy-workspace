@@ -53,3 +53,28 @@ dialog::backdrop {
 html.dark .leaflet-tile-pane {
   filter: brightness(0.82) contrast(1.08) saturate(0.85);
 }
+
+@keyframes sofaCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sofa-canvas-stage {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sofa-canvas-stage--smooth {
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sofa-card-reveal {
+    animation: sofaCardReveal 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
