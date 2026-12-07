@@ -48,6 +48,26 @@ export interface Person {
   childrenIds: string[];
 }
 
+export interface MediaHighlight {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  personId: string;
+  label: string;
+  role: string;
+  quote: string;
+}
+
+export interface MediaAnnotation {
+  archiveRef: string;
+  date: string;
+  docType: string;
+  transcription: string;
+  highlights: MediaHighlight[];
+}
+
 export interface MediaItem {
   id: string;
   folder: string;
@@ -59,6 +79,7 @@ export interface MediaItem {
   year: string;
   size: number;
   personIds: string[];
+  annotation?: MediaAnnotation;
 }
 
 export interface MapPoint {

@@ -78,17 +78,17 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
       {/* Верхняя навигация */}
-      <header className="sticky top-0 z-30 h-16 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur px-4 sm:px-6 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-6 min-w-0">
+      <header className="sticky top-0 z-30 h-16 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur px-3 sm:px-5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-3 lg:gap-5 min-w-0">
           <button
             type="button"
             onClick={() => setTab('overview')}
-            className="flex items-center gap-2.5 text-left cursor-pointer shrink-0"
+            className="flex items-center gap-2 text-left cursor-pointer shrink-0"
           >
             <div className="w-8 h-8 rounded-xl bg-[#1B6B4A] text-white flex items-center justify-center font-serif-display text-lg font-bold">
               М
             </div>
-            <div className="hidden md:block">
+            <div className="hidden xl:block">
               <div className="font-serif-display text-lg font-bold leading-none">
                 Mykhailichenko &amp; Pavlenko
               </div>
@@ -104,7 +104,7 @@ export default function App() {
                   key={id}
                   type="button"
                   onClick={() => setTab(id)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium whitespace-nowrap transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                     active
                       ? 'bg-[#1B6B4A] text-white shadow-sm'
                       : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]'
@@ -203,8 +203,20 @@ export default function App() {
         }}
       />
 
-      {/* Модальный просмотрщик сканов */}
-      <MediaViewerModal media={activeMedia} onClose={() => setActiveMedia(null)} />
+      {/* Модальный просмотрщик сканов (Split-view + SVG-подсветки + Разметка) */}
+      <MediaViewerModal
+        media={activeMedia}
+        gallery={
+          activeMedia && selectedPerson
+            ? selectedPerson.mediaIds.map((id) => mediaById[id]).filter(Boolean)
+            : data.media
+        }
+        persons={data.persons}
+        personsById={personsById}
+        onClose={() => setActiveMedia(null)}
+        onSelectMedia={(m) => setActiveMedia(m)}
+        onSelectPerson={(p) => setSelectedPerson(p)}
+      />
 
       {/* Поиск родства (Как связаны) */}
       <RelationshipModal
