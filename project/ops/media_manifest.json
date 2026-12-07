@@ -3184,5 +3184,149 @@
     "folder": "M-066-commons",
     "filename": "arb-77-14-p399-date-3x.jpg",
     "size": 60917
+  },
+  {
+    "rel": "M-068-pn/M068-bovda-aleksey-fedotovich-1922.pdf",
+    "folder": "M-068-pn",
+    "filename": "M068-bovda-aleksey-fedotovich-1922.pdf",
+    "size": 339967
+  },
+  {
+    "rel": "M-068-pn/M068-groza-grigory-fedorovich-1903.pdf",
+    "folder": "M-068-pn",
+    "filename": "M068-groza-grigory-fedorovich-1903.pdf",
+    "size": 523561
+  },
+  {
+    "rel": "M-068-pn/M068-pavlenko-ivan-sidorovich-1922.pdf",
+    "folder": "M-068-pn",
+    "filename": "M068-pavlenko-ivan-sidorovich-1922.pdf",
+    "size": 475842
+  },
+  {
+    "rel": "M-068-pn/M068-volkova-elena-petrovna-1926.pdf",
+    "folder": "M-068-pn",
+    "filename": "M068-volkova-elena-petrovna-1926.pdf",
+    "size": 618679
+  },
+  {
+    "rel": "M-068-pn/M068-yanovsky-mikhail-tikhonovich-1911.pdf",
+    "folder": "M-068-pn",
+    "filename": "M068-yanovsky-mikhail-tikhonovich-1911.pdf",
+    "size": 334763
+  },
+  {
+    "rel": "M-069-pn/M069-bovda-aleksey-fedotovich-nagradnoy-l96.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-bovda-aleksey-fedotovich-nagradnoy-l96.pdf",
+    "size": 777761
+  },
+  {
+    "rel": "M-069-pn/M069-bovda-aleksey-fedotovich-vpp-l185.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-bovda-aleksey-fedotovich-vpp-l185.pdf",
+    "size": 1318960
+  },
+  {
+    "rel": "M-069-pn/M069-bovda-aleksey-fedotovich-vpp-l3.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-bovda-aleksey-fedotovich-vpp-l3.pdf",
+    "size": 612223
+  },
+  {
+    "rel": "M-069-pn/M069-bovda-pavel-andreevich-dop-l9.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-bovda-pavel-andreevich-dop-l9.pdf",
+    "size": 810525
+  },
+  {
+    "rel": "M-069-pn/M069-bovda-vasily-alexandrovich-donesenie-l4.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-bovda-vasily-alexandrovich-donesenie-l4.pdf",
+    "size": 594001
+  },
+  {
+    "rel": "M-069-pn/M069-groza-filipp-fedorovich-dop-l180.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-groza-filipp-fedorovich-dop-l180.pdf",
+    "size": 548424
+  },
+  {
+    "rel": "M-069-pn/M069-groza-filipp-fedorovich-dop-l4.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-groza-filipp-fedorovich-dop-l4.pdf",
+    "size": 551842
+  },
+  {
+    "rel": "M-069-pn/M069-groza-grigory-fedorovich-dop-l2.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-groza-grigory-fedorovich-dop-l2.pdf",
+    "size": 523561
+  },
+  {
+    "rel": "M-069-pn/M069-maziy-timofey-emelyanovich-donesenie-l3.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-maziy-timofey-emelyanovich-donesenie-l3.pdf",
+    "size": 699664
+  },
+  {
+    "rel": "M-069-pn/M069-pavlenko-fedor-andreevich-donesenie-l22.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-pavlenko-fedor-andreevich-donesenie-l22.pdf",
+    "size": 636004
+  },
+  {
+    "rel": "M-069-pn/M069-pavlenko-fedor-vasilyevich-donesenie-l23.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-pavlenko-fedor-vasilyevich-donesenie-l23.pdf",
+    "size": 507989
+  },
+  {
+    "rel": "M-069-pn/M069-pavlenko-ivan-sidorovich-donesenie-l15.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-pavlenko-ivan-sidorovich-donesenie-l15.pdf",
+    "size": 475857
+  },
+  {
+    "rel": "M-069-pn/M069-pavlenko-ivan-sidorovich-dop-l52.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-pavlenko-ivan-sidorovich-dop-l52.pdf",
+    "size": 643894
+  },
+  {
+    "rel": "M-069-pn/M069-volkov-dmitry-k-gospital-l5.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-volkov-dmitry-k-gospital-l5.pdf",
+    "size": 710526
+  },
+  {
+    "rel": "M-069-pn/M069-yanovsky-dmitry-d-alfavitnaya-karta-l127.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-yanovsky-dmitry-d-alfavitnaya-karta-l127.pdf",
+    "size": 418982
+  },
+  {
+    "rel": "M-069-pn/M069-yanovsky-dmitry-d-donesenie-l4.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-yanovsky-dmitry-d-donesenie-l4.pdf",
+    "size": 619333
+  },
+  {
+    "rel": "M-069-pn/M069-yanovsky-dmitry-d-nagradnoy-l105.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-yanovsky-dmitry-d-nagradnoy-l105.pdf",
+    "size": 1018344
+  },
+  {
+    "rel": "M-069-pn/M069-yanovsky-fedor-leontyevich-vpp-l3.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-yanovsky-fedor-leontyevich-vpp-l3.pdf",
+    "size": 1271905
+  },
+  {
+    "rel": "M-069-pn/M069-yanovsky-yakov-timofeyevich-vpp-l1.pdf",
+    "folder": "M-069-pn",
+    "filename": "M069-yanovsky-yakov-timofeyevich-vpp-l1.pdf",
+    "size": 662069
   }
 ]
