@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Archive, BookOpen, Dna, GitBranch, Map as MapIcon, Moon, Search, Sun } from 'lucide-react';
+import { Archive, BookOpen, Dna, GitBranch, GitMerge, Map as MapIcon, Moon, Search, Sun } from 'lucide-react';
 import rawData from './data/familyData.json';
 import type { FamilyData, MediaItem, Person } from './types';
 import { OverviewTab, type TreeFilter } from './components/OverviewTab';
@@ -8,8 +8,9 @@ import { MapTab } from './components/MapTab';
 import { DnaTab } from './components/DnaTab';
 import { ArchiveTab } from './components/ArchiveTab';
 import { PersonDrawer } from './components/PersonDrawer';
-import { MediaModal } from './components/MediaModal';
+import { MediaViewerModal } from './components/MediaViewerModal';
 import { SearchModal } from './components/SearchModal';
+import { RelationshipModal } from './components/RelationshipModal';
 
 type TabId = 'overview' | 'tree' | 'map' | 'dna' | 'archive';
 
@@ -21,6 +22,8 @@ export default function App() {
   const [selectedPerson, setSelectedPerson] = useState<Person | null>(null);
   const [activeMedia, setActiveMedia] = useState<MediaItem | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [relationOpen, setRelationOpen] = useState(false);
+  const [relationTargetId, setRelationTargetId] = useState<string | null>(null);
   const [focusedPlace, setFocusedPlace] = useState<string | null>(null);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
 
@@ -118,6 +121,18 @@ export default function App() {
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
+            onClick={() => {
+              setRelationTargetId(selectedPerson?.id ?? 'M:P-0037');
+              setRelationOpen(true);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#1B6B4A]/40 bg-[#1B6B4A]/10 text-[#1B6B4A] dark:text-emerald-300 px-3 py-1.5 text-xs font-medium hover:bg-[#1B6B4A] hover:text-white transition cursor-pointer"
+          >
+            <GitMerge className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Связь</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setSearchOpen(true)}
             className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--text)] transition cursor-pointer"
           >
@@ -182,10 +197,24 @@ export default function App() {
         onClose={() => setSelectedPerson(null)}
         onSelectPerson={(p) => setSelectedPerson(p)}
         onOpenMedia={(m) => setActiveMedia(m)}
+        onFindRelation={(pid) => {
+          setRelationTargetId(pid);
+          setRelationOpen(true);
+        }}
       />
 
       {/* Модальный просмотрщик сканов */}
-      <MediaModal media={activeMedia} onClose={() => setActiveMedia(null)} />
+      <MediaViewerModal media={activeMedia} onClose={() => setActiveMedia(null)} />
+
+      {/* Поиск родства (Как связаны) */}
+      <RelationshipModal
+        open={relationOpen}
+        persons={data.persons}
+        personsById={personsById}
+        initialTargetId={relationTargetId}
+        onClose={() => setRelationOpen(false)}
+        onSelectPerson={(p) => setSelectedPerson(p)}
+      />
 
       {/* Глобальный поиск Cmd+K */}
       <SearchModal

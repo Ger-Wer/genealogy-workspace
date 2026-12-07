@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Eye, EyeOff, Maximize2, Minus, Plus, Users } from 'lucide-react';
+import { Eye, EyeOff, Maximize2, Minus, Pause, Play, Plus, Users } from 'lucide-react';
 import type { FamilyData, Person } from '../types';
 import type { TreeFilter } from './OverviewTab';
 
@@ -149,6 +149,8 @@ export function TreeTab({
 }: TreeTabProps) {
   const [showCandidates, setShowCandidates] = useState(true);
   const [showSiblings, setShowSiblings] = useState(false);
+  const [maxGenDepth, setMaxGenDepth] = useState<number>(6);
+  const [isGrowing, setIsGrowing] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [scale, setScale] = useState(0.68);
   const [pan, setPan] = useState({ x: 30, y: 20 });
@@ -205,9 +207,24 @@ export function TreeTab({
     return () => el.removeEventListener('wheel', onWheel);
   }, []);
 
+  useEffect(() => {
+    if (!isGrowing) return;
+    const timer = window.setInterval(() => {
+      setMaxGenDepth((prev) => {
+        if (prev >= 6) {
+          setIsGrowing(false);
+          return 6;
+        }
+        return prev + 1;
+      });
+    }, 700);
+    return () => window.clearInterval(timer);
+  }, [isGrowing]);
+
   const visiblePersons = useMemo(() => {
     return data.persons.filter((p) => {
       if (p.layer === 3) return false;
+      if ((GEN_OF[p.id] ?? 0) > maxGenDepth - 1) return false;
       if (filter === 'side') {
         if (!SIDE_BRANCH_IDS.has(p.id)) return false;
         if (!showCandidates && p.layer === 2) return false;
@@ -222,7 +239,14 @@ export function TreeTab({
       if (filter === 'bovda') return p.branch === 'volkova_bovda' || p.id === 'M:P-0009' || p.id === 'M:P-0016';
       return true;
     });
-  }, [data.persons, filter, showCandidates, showSiblings]);
+  }, [data.persons, filter, showCandidates, showSiblings, maxGenDepth]);
+
+  const treeStats = useMemo(() => {
+    const gens = new Set(visiblePersons.map((p) => GEN_OF[p.id] ?? 0)).size;
+    const years = visiblePersons.map((p) => p.birthYear).filter((y): y is number => y !== null);
+    const minYear = years.length > 0 ? Math.min(...years) : null;
+    return { gens, count: visiblePersons.length, minYear };
+  }, [visiblePersons]);
 
   const relatedSet = useMemo(() => {
     if (!hoveredId) return null;
@@ -709,6 +733,71 @@ export function TreeTab({
             <Maximize2 className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">По центру</span>
           </button>
+        </div>
+
+        {/* Панель роста дерева по поколениям */}
+        <div className="w-full flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]/70">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                if (isGrowing) {
+                  setIsGrowing(false);
+                } else {
+                  setMaxGenDepth(1);
+                  setIsGrowing(true);
+                }
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-semibold transition cursor-pointer ${
+                isGrowing
+                  ? 'bg-[#C26D1F] text-white'
+                  : 'bg-[#1B6B4A] text-white hover:opacity-90'
+              }`}
+            >
+              {isGrowing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+              <span>{isGrowing ? 'Пауза' : 'Рост дерева'}</span>
+            </button>
+
+            <div className="flex items-center gap-1" role="group" aria-label="Глубина поколений">
+              {[1, 2, 3, 4, 5, 6].map((lvl) => (
+                <button
+                  key={lvl}
+                  type="button"
+                  onClick={() => {
+                    setIsGrowing(false);
+                    setMaxGenDepth(lvl);
+                  }}
+                  className={`rounded-lg px-2 py-1 text-[11px] font-mono transition cursor-pointer ${
+                    maxGenDepth === lvl
+                      ? 'bg-[#1B6B4A] text-white font-bold'
+                      : 'bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  {lvl === 6 ? 'Все' : lvl}
+                </button>
+              ))}
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={6}
+              value={maxGenDepth}
+              onChange={(e) => {
+                setIsGrowing(false);
+                setMaxGenDepth(Number(e.target.value));
+              }}
+              aria-label="Ползунок поколений"
+              className="w-24 accent-[#1B6B4A] cursor-pointer"
+            />
+          </div>
+
+          <div className="text-xs font-mono text-[var(--muted)]">
+            Поколений: <strong className="text-[var(--text)]">{treeStats.gens}</strong> · Персон:{' '}
+            <strong className="text-[var(--text)]">{treeStats.count}</strong> · Охват:{' '}
+            <strong className="text-[var(--text)]">
+              {treeStats.minYear ? `от ${treeStats.minYear} г.` : 'XX–XXI вв.'}
+            </strong>
+          </div>
         </div>
       </div>
 
