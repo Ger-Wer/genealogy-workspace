@@ -2668,5 +2668,71 @@
     "folder": "R-120-commons",
     "filename": "R120-cdiak-57-1-8-p0882-kupchaya-1736-stary-zleev-1920.jpg",
     "size": 280680
+  },
+  {
+    "rel": "M-064-commons/M064-j19-p108-alexandra-stefan-yanovsky-1920.jpg",
+    "folder": "M-064-commons",
+    "filename": "M064-j19-p108-alexandra-stefan-yanovsky-1920.jpg",
+    "size": 556994
+  },
+  {
+    "rel": "M-064-commons/M064-j19-p218-varvara-groza-1920.jpg",
+    "folder": "M-064-commons",
+    "filename": "M064-j19-p218-varvara-groza-1920.jpg",
+    "size": 423864
+  },
+  {
+    "rel": "M-064-commons/M064-j28-p681-marriages-1892-1920.jpg",
+    "folder": "M-064-commons",
+    "filename": "M064-j28-p681-marriages-1892-1920.jpg",
+    "size": 387100
+  },
+  {
+    "rel": "M-064-commons/M064-j38-p73-petr-yanovsky-1920.jpg",
+    "folder": "M-064-commons",
+    "filename": "M064-j38-p73-petr-yanovsky-1920.jpg",
+    "size": 322026
+  },
+  {
+    "rel": "M-064-commons/M064-j46-p191-malyy-burluchek-khatnyansky-1920.jpg",
+    "folder": "M-064-commons",
+    "filename": "M064-j46-p191-malyy-burluchek-khatnyansky-1920.jpg",
+    "size": 655232
+  },
+  {
+    "rel": "M-064-commons/M064-j56-p186-iliya-golod-1920.jpg",
+    "folder": "M-064-commons",
+    "filename": "M064-j56-p186-iliya-golod-1920.jpg",
+    "size": 384578
+  },
+  {
+    "rel": "M-064-commons/arb-j19-p108-stefan-yanovsky-3x.jpg",
+    "folder": "M-064-commons",
+    "filename": "arb-j19-p108-stefan-yanovsky-3x.jpg",
+    "size": 212973
+  },
+  {
+    "rel": "M-064-commons/arb-j19-p218-varvara-parents-3x.jpg",
+    "folder": "M-064-commons",
+    "filename": "arb-j19-p218-varvara-parents-3x.jpg",
+    "size": 243359
+  },
+  {
+    "rel": "R-122-commons/R122-cdiak-51-3-19356-p0201-zleev-1755-1920.jpg",
+    "folder": "R-122-commons",
+    "filename": "R122-cdiak-51-3-19356-p0201-zleev-1755-1920.jpg",
+    "size": 483183
+  },
+  {
+    "rel": "R-122-commons/R122-cdiak-51-3-19356-p0202-stary-zleev-bovda-1755-1920.jpg",
+    "folder": "R-122-commons",
+    "filename": "R122-cdiak-51-3-19356-p0202-stary-zleev-bovda-1755-1920.jpg",
+    "size": 483725
+  },
+  {
+    "rel": "R-122-commons/R122-cdiak-51-3-19364-p0183-stary-zleev-3-bovdy-1732-1920.jpg",
+    "folder": "R-122-commons",
+    "filename": "R122-cdiak-51-3-19364-p0183-stary-zleev-3-bovdy-1732-1920.jpg",
+    "size": 429810
   }
 ]
