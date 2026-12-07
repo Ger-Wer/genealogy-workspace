@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-07 14:31 UTC",
+  "generatedAt": "2026-12-07 16:23 UTC",
   "stats": {
     "generations": 6,
     "totalPersons": 52,
-    "totalScans": 555,
+    "totalScans": 556,
     "activeRequests": 7,
     "mapPoints": 24
   },
@@ -1386,7 +1386,7 @@
       "badges": [
         "ВОВ",
         "2× Слава III",
-        "Сканов: 19"
+        "Сканов: 20"
       ],
       "portraitUrl": null,
       "events": [
@@ -1420,7 +1420,8 @@
         "MED-0532",
         "MED-0537",
         "MED-0538",
-        "MED-0539"
+        "MED-0539",
+        "MED-0556"
       ],
       "sourceIds": [
         "A-0044"
@@ -1464,7 +1465,7 @@
       "isLiving": false,
       "badges": [
         "Казак",
-        "Сканов: 12"
+        "Сканов: 13"
       ],
       "portraitUrl": null,
       "events": [
@@ -1486,7 +1487,8 @@
         "MED-0532",
         "MED-0537",
         "MED-0538",
-        "MED-0539"
+        "MED-0539",
+        "MED-0556"
       ],
       "sourceIds": [
         "A-0044",
@@ -10112,6 +10114,21 @@
       "personIds": [
         "FAT:YANOVSKY_STEPAN"
       ]
+    },
+    {
+      "id": "MED-0556",
+      "folder": "M-070-commons",
+      "filename": "M070-bovda-aleksey-fedotovich-vpp-l197-veselenkaya.pdf",
+      "url": "/media/M-070-commons/M070-bovda-aleksey-fedotovich-vpp-l197-veselenkaya.pdf",
+      "type": "pdf",
+      "title": "M-070-commons: M070 bovda aleksey fedotovich vpp l197 veselenkaya",
+      "archiveRef": "ЦАМО / Память народа (M-070-commons)",
+      "year": "1941-1945",
+      "size": 762789,
+      "personIds": [
+        "M:P-0037",
+        "M:P-0038"
+      ]
     }
   ],
   "mapPoints": [
@@ -10972,8 +10989,13 @@
     },
     {
       "code": "ДАЛуО 62-1-1",
-      "title": "Ревизия 1811 г. (с. Весёлое, д. Юрьевка, с. Николаевка)",
-      "result": "Стр. 52 (А. К. Юзбаш), стр. 57–59 (Помуту/Скоритовская), стр. 60–72 (Булацель) — не Весёленькое, Волковых 0."
+      "title": "Ревизия 1811 г. (с. Вергунка, с. Весёлое, д. Юрьевка, с. Николаевка)",
+      "result": "В M-070 проверена Вергунка 1811 г. — Волковых-мужчин 0; стр. 52–72 (Юзбаш, Булацель) — не Весёленькое, Волковых 0."
+    },
+    {
+      "code": "ДАХО 40-109-203 / 40-141-57",
+      "title": "Метрики г. Волчанска (1865, 1877 браки/смерти)",
+      "result": "В M-070 проверены разделы браков/смертей г. Волчанска за 1865 и 1877 гг. — Яновских и упоминаний сл. Хатней 0."
     },
     {
       "code": "Sidlinska",
