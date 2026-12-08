@@ -25,11 +25,21 @@ def std_surname_lat(text):
     return text.replace("Mikhailichenko", "Mykhailichenko")
 
 
+ISO_DATE_RE = re.compile(r"\b(1[7-9]\d{2}|20\d{2})-(\d{2})-(\d{2})\b")
+
+
+def format_ru_dates(text):
+    """Преобразует ISO-даты YYYY-MM-DD в формат ДД.ММ.ГГГГ (не затрагивая архивные шифры)."""
+    if not text:
+        return ""
+    return ISO_DATE_RE.sub(r"\3.\2.\1", text)
+
+
 def sanitize_pii(text):
     """Удаляет паспортные номера, конкретные улицы/дома/квартиры, телефоны и email."""
     if not text:
         return ""
-    text = std_surname_lat(text)
+    text = format_ru_dates(std_surname_lat(text))
     text = re.sub(r"Паспорт\s*\([^)]+\)", "Паспорт ([данные скрыты])", text, flags=re.I)
     text = re.sub(r"паспорт\s+[А-ЯЁA-Z]{2}\d{6}[^|]*", "паспорт [данные скрыты]", text, flags=re.I)
     text = re.sub(r"\b[А-ЯЁA-Z]{2}\d{6}\b", "[номер скрыт]", text)

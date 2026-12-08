@@ -14,7 +14,13 @@ import {
 import type { FamilyData, Person } from '../types';
 import type { TreeFilter } from './OverviewTab';
 import { describeRelation, findRelationPath } from '../utils/relationPath';
-import { formatCompactName, formatLifeYears, getInitials, pluralizeGenerations } from '../utils/personFormat';
+import {
+  formatCompactName,
+  formatLifeYears,
+  getInitials,
+  pluralizeGenerations,
+  splitCardName,
+} from '../utils/personFormat';
 
 export type TreeViewMode = 'ancestors' | 'descendants' | 'pedigree' | 'relation';
 
@@ -71,17 +77,20 @@ interface SiblingBadge {
   y: number;
 }
 
-const SOFA_W = 192;
-const SOFA_H = 52;
-const LADDER_W = 208;
-const LADDER_H = 62;
-const SPOUSE_GAP = 16;
+const SOFA_W = 206;
+const SOFA_H = 66;
+const LADDER_W = 228;
+const LADDER_H = 74;
+const SPOUSE_GAP = 12;
 const SIBLING_GAP = 18;
-const FAMILY_GAP = 42;
-const SUBTREE_GAP = 22;
-const ROW_GAP = 104;
-const LADDER_STEP_X = 116;
-const LADDER_STEP_Y = 82;
+const FAMILY_GAP = 38;
+const SUBTREE_GAP = 12;
+const ROW_GAP = 96;
+const LADDER_STEP_X = 128;
+const LADDER_STEP_Y = 86;
+const MIN_AUTO_FIT_SCALE = 0.72;
+const OVERFLOW_AUTO_SCALE = 0.85;
+const COUPLE_ROOT_ID = '__COUPLE__';
 
 const DIRECT_ANCESTORS = new Set<string>([
   'M:P-0016', 'T:P-0001',
@@ -243,6 +252,62 @@ function findDeepestDescendantRoot(startId: string, byId: Record<string, Person>
   return ancestors[0].id;
 }
 
+interface ContourBlock {
+  xByKey: Record<string, number>;
+  leftC: Record<number, number>;
+  rightC: Record<number, number>;
+}
+
+function makeLeafBlock(key: string, depth: number): ContourBlock {
+  return {
+    xByKey: { [key]: 0 },
+    leftC: { [depth]: 0 },
+    rightC: { [depth]: SOFA_W },
+  };
+}
+
+function shiftBlock(block: ContourBlock, dx: number): ContourBlock {
+  const xByKey: Record<string, number> = {};
+  for (const [k, v] of Object.entries(block.xByKey)) xByKey[k] = v + dx;
+  const leftC: Record<number, number> = {};
+  for (const [d, v] of Object.entries(block.leftC)) leftC[Number(d)] = v + dx;
+  const rightC: Record<number, number> = {};
+  for (const [d, v] of Object.entries(block.rightC)) rightC[Number(d)] = v + dx;
+  return { xByKey, leftC, rightC };
+}
+
+/** Сдвигает right вправо на минимально допустимый по всем общим поколениям зазор >= gap. */
+function mergeAdjacentBlocks(left: ContourBlock, right: ContourBlock, gap: number): ContourBlock {
+  let minShift = -Infinity;
+  for (const dKey of Object.keys(left.rightC)) {
+    const d = Number(dKey);
+    if (right.leftC[d] !== undefined) {
+      minShift = Math.max(minShift, left.rightC[d] + gap - right.leftC[d]);
+    }
+  }
+  if (minShift === -Infinity) {
+    const maxR = Math.max(...Object.values(left.rightC));
+    const minL = Math.min(...Object.values(right.leftC));
+    minShift = maxR + gap - minL;
+  }
+  const shiftedRight = shiftBlock(right, minShift);
+  const leftC: Record<number, number> = { ...left.leftC };
+  const rightC: Record<number, number> = { ...left.rightC };
+  for (const [dKey, val] of Object.entries(shiftedRight.leftC)) {
+    const d = Number(dKey);
+    leftC[d] = leftC[d] !== undefined ? Math.min(leftC[d], val) : val;
+  }
+  for (const [dKey, val] of Object.entries(shiftedRight.rightC)) {
+    const d = Number(dKey);
+    rightC[d] = rightC[d] !== undefined ? Math.max(rightC[d], val) : val;
+  }
+  return {
+    xByKey: { ...left.xByKey, ...shiftedRight.xByKey },
+    leftC,
+    rightC,
+  };
+}
+
 export function TreeTab({
   data,
   filter,
@@ -257,7 +322,7 @@ export function TreeTab({
   selectedPersonId,
   onSelectPerson,
 }: TreeTabProps) {
-  const [showCandidates, setShowCandidates] = useState(true);
+  const [showCandidates, setShowCandidates] = useState(false);
   const [showSiblings, setShowSiblings] = useState(false);
   const [maxGenDepth, setMaxGenDepth] = useState<number>(6);
   const [isGrowing, setIsGrowing] = useState(false);
@@ -296,11 +361,18 @@ export function TreeTab({
 
   const effectiveDescendantRootId = useMemo(() => {
     if (mode !== 'descendants') return rootId;
-    return findDeepestDescendantRoot(rootId, personsById);
+    const baseId = rootId === COUPLE_ROOT_ID ? 'M:P-0016' : rootId;
+    return findDeepestDescendantRoot(baseId, personsById);
   }, [mode, rootId, personsById]);
 
   const maxDepthAvailable = useMemo(() => {
     if (mode === 'ancestors') {
+      if (rootId === COUPLE_ROOT_ID) {
+        return Math.max(
+          getMaxAncestorDepth('M:P-0016', personsById),
+          getMaxAncestorDepth('T:P-0001', personsById),
+        );
+      }
       return Math.max(2, getMaxAncestorDepth(rootId, personsById));
     }
     if (mode === 'descendants') {
@@ -398,6 +470,8 @@ export function TreeTab({
           siblingBadges: [] as SiblingBadge[],
           canvasW: 600,
           canvasH: 360,
+          focusX: 300,
+          focusY: 180,
           visibleCount: 0,
           genCount: 0,
           minYear: null as number | null,
@@ -440,22 +514,29 @@ export function TreeTab({
       }
 
       const years = nodes.map((n) => n.person.birthYear).filter((y): y is number => y !== null);
+      const cw = Math.max(460, 80 + (len - 1) * LADDER_STEP_X + LADDER_W);
+      const ch = Math.max(300, 60 + (len - 1) * LADDER_STEP_Y + LADDER_H);
       return {
         nodes,
         marriages: [] as MarriageLine[],
         edges,
         siblingBadges: [] as SiblingBadge[],
-        canvasW: Math.max(460, 80 + (len - 1) * LADDER_STEP_X + LADDER_W),
-        canvasH: Math.max(300, 60 + (len - 1) * LADDER_STEP_Y + LADDER_H),
+        canvasW: cw,
+        canvasH: ch,
+        focusX: cw / 2,
+        focusY: ch / 2,
         visibleCount: nodes.length,
         genCount: nodes.length,
         minYear: years.length > 0 ? Math.min(...years) : null,
       };
     }
 
-    // 2. РЕЖИМ "ДЕРЕВО" — СИММЕТРИЧНАЯ ПИРАМИДА ПРЕДКОВ СНИЗУ ВВЕРХ ОТ КОРНЯ
+    // 2. РЕЖИМ "ДЕРЕВО" — КОНТУРНАЯ ПИРАМИДА ПРЕДКОВ СНИЗУ ВВЕРХ
     if (mode === 'ancestors') {
-      const root = personsById[rootId] || personsById['M:P-0016'] || data.persons[0];
+      const isCoupleRoot = rootId === COUPLE_ROOT_ID;
+      const root = isCoupleRoot
+        ? personsById['M:P-0016']
+        : personsById[rootId] || personsById['M:P-0016'] || data.persons[0];
       if (!root) {
         return {
           nodes: [] as PositionedNode[],
@@ -464,6 +545,8 @@ export function TreeTab({
           siblingBadges: [] as SiblingBadge[],
           canvasW: 600,
           canvasH: 400,
+          focusX: 300,
+          focusY: 200,
           visibleCount: 0,
           genCount: 0,
           minYear: null as number | null,
@@ -476,13 +559,15 @@ export function TreeTab({
         depth: number;
         fatherKey?: string;
         motherKey?: string;
-        x: number;
       }
 
       const itemsByKey: Record<string, AncestorItem> = {};
-      const seenPath = new Set<string>();
-
-      const buildTree = (pid: string, depth: number, keyPrefix: string, branchVisited: Set<string>): string | undefined => {
+      const buildTree = (
+        pid: string,
+        depth: number,
+        keyPrefix: string,
+        branchVisited: Set<string>,
+      ): string | undefined => {
         if (depth >= maxGenDepth) return undefined;
         if (branchVisited.has(pid)) return undefined;
         const p = personsById[pid];
@@ -491,96 +576,93 @@ export function TreeTab({
         nextVisited.add(pid);
 
         const nodeKey = `${keyPrefix}:${pid}`;
-        if (seenPath.has(nodeKey)) return nodeKey;
-        seenPath.add(nodeKey);
-
-        const fKey = p.fatherId ? buildTree(p.fatherId, depth + 1, `${keyPrefix}F`, nextVisited) : undefined;
-        const mKey = p.motherId ? buildTree(p.motherId, depth + 1, `${keyPrefix}M`, nextVisited) : undefined;
+        const fKey = p.fatherId
+          ? buildTree(p.fatherId, depth + 1, `${keyPrefix}F`, nextVisited)
+          : undefined;
+        const mKey = p.motherId
+          ? buildTree(p.motherId, depth + 1, `${keyPrefix}M`, nextVisited)
+          : undefined;
         itemsByKey[nodeKey] = {
           nodeKey,
           person: p,
           depth,
           fatherKey: fKey,
           motherKey: mKey,
-          x: 0,
         };
         return nodeKey;
       };
 
-      const rootKey = buildTree(root.id, 0, 'R', new Set());
-      if (!rootKey) {
-        return {
-          nodes: [] as PositionedNode[],
-          marriages: [] as MarriageLine[],
-          edges: [] as OrthoEdge[],
-          siblingBadges: [] as SiblingBadge[],
-          canvasW: 600,
-          canvasH: 400,
-          visibleCount: 0,
-          genCount: 0,
-          minYear: null as number | null,
+      const layoutBlock = (key: string): ContourBlock => {
+        const it = itemsByKey[key];
+        if (!it) return { xByKey: {}, leftC: {}, rightC: {} };
+        if (it.fatherKey && it.motherKey) {
+          const fBlk = layoutBlock(it.fatherKey);
+          const mBlk = layoutBlock(it.motherKey);
+          const merged = mergeAdjacentBlocks(fBlk, mBlk, SUBTREE_GAP);
+          const selfX =
+            (merged.xByKey[it.fatherKey] + merged.xByKey[it.motherKey]) / 2;
+          return {
+            xByKey: { ...merged.xByKey, [key]: selfX },
+            leftC: { ...merged.leftC, [it.depth]: selfX },
+            rightC: { ...merged.rightC, [it.depth]: selfX + SOFA_W },
+          };
+        }
+        if (it.fatherKey || it.motherKey) {
+          const childKey = (it.fatherKey || it.motherKey)!;
+          const pBlk = layoutBlock(childKey);
+          const selfX = pBlk.xByKey[childKey];
+          return {
+            xByKey: { ...pBlk.xByKey, [key]: selfX },
+            leftC: { ...pBlk.leftC, [it.depth]: selfX },
+            rightC: { ...pBlk.rightC, [it.depth]: selfX + SOFA_W },
+          };
+        }
+        return makeLeafBlock(key, it.depth);
+      };
+
+      let finalBlock: ContourBlock;
+      let rootKeyLeft = '';
+      let rootKeyRight = '';
+      const marriagePairs: Array<[string, string]> = [];
+
+      if (isCoupleRoot && personsById['M:P-0016'] && personsById['T:P-0001']) {
+        rootKeyLeft = buildTree('M:P-0016', 0, 'RV', new Set())!;
+        rootKeyRight = buildTree('T:P-0001', 0, 'RT', new Set())!;
+        const vBlk = layoutBlock(rootKeyLeft);
+        const tBlk = layoutBlock(rootKeyRight);
+        const combined = mergeAdjacentBlocks(vBlk, tBlk, SUBTREE_GAP);
+        // Выравниваем пару Вадим + Татьяна впритык друг к другу по центру между их поддеревьями
+        const pairMid =
+          (combined.xByKey[rootKeyLeft] + SOFA_W / 2 + combined.xByKey[rootKeyRight] + SOFA_W / 2) /
+          2;
+        const leftRootX = pairMid - SPOUSE_GAP / 2 - SOFA_W;
+        const rightRootX = pairMid + SPOUSE_GAP / 2;
+        finalBlock = {
+          xByKey: {
+            ...combined.xByKey,
+            [rootKeyLeft]: leftRootX,
+            [rootKeyRight]: rightRootX,
+          },
+          leftC: { ...combined.leftC, 0: leftRootX },
+          rightC: { ...combined.rightC, 0: rightRootX + SOFA_W },
         };
+        marriagePairs.push([rootKeyLeft, rootKeyRight]);
+      } else {
+        rootKeyLeft = buildTree(root.id, 0, 'R', new Set())!;
+        finalBlock = layoutBlock(rootKeyLeft);
       }
 
-      const widthCache: Record<string, number> = {};
-      const getW = (key: string): number => {
-        if (widthCache[key] !== undefined) return widthCache[key];
-        const item = itemsByKey[key];
-        if (!item) return 0;
-        let w = SOFA_W;
-        if (item.fatherKey && item.motherKey) {
-          w = Math.max(2 * SOFA_W + SPOUSE_GAP, getW(item.fatherKey) + SUBTREE_GAP + getW(item.motherKey));
-        } else if (item.fatherKey) {
-          w = Math.max(SOFA_W, getW(item.fatherKey));
-        } else if (item.motherKey) {
-          w = Math.max(SOFA_W, getW(item.motherKey));
-        }
-        widthCache[key] = w;
-        return w;
-      };
-
-      const place = (key: string, leftX: number) => {
-        const item = itemsByKey[key];
-        if (!item) return;
-        const totalW = getW(key);
-        const fKey = item.fatherKey;
-        const mKey = item.motherKey;
-
-        if (fKey && mKey) {
-          const fw = getW(fKey);
-          const mw = getW(mKey);
-          const pairW = fw + SUBTREE_GAP + mw;
-          const start = leftX + (totalW - pairW) / 2;
-          place(fKey, start);
-          place(mKey, start + fw + SUBTREE_GAP);
-          const fCenter = itemsByKey[fKey].x + SOFA_W / 2;
-          const mCenter = itemsByKey[mKey].x + SOFA_W / 2;
-          item.x = (fCenter + mCenter) / 2 - SOFA_W / 2;
-        } else if (fKey) {
-          place(fKey, leftX);
-          item.x = itemsByKey[fKey].x;
-        } else if (mKey) {
-          place(mKey, leftX);
-          item.x = itemsByKey[mKey].x;
-        } else {
-          item.x = leftX + totalW / 2 - SOFA_W / 2;
-        }
-      };
-
-      place(rootKey, 40);
-
       const allItems = Object.values(itemsByKey);
-      const maxD = Math.max(...allItems.map((it) => it.depth));
-      const xs = allItems.map((it) => it.x);
-      const minX = Math.min(...xs);
-      const maxX = Math.max(...xs) + SOFA_W;
-      const shiftX = 40 - minX;
+      const maxD = allItems.length > 0 ? Math.max(...allItems.map((it) => it.depth)) : 0;
+      const xs = Object.values(finalBlock.xByKey);
+      const minX = xs.length ? Math.min(...xs) : 0;
+      const maxX = xs.length ? Math.max(...xs) + SOFA_W : SOFA_W;
+      const shiftX = 24 - minX;
 
       const nodesByKey: Record<string, PositionedNode> = {};
       const nodes: PositionedNode[] = [];
       allItems.forEach((it) => {
-        const x = it.x + shiftX;
-        // Снизу вверх: depth 0 внизу, maxD наверху
+        const x = (finalBlock.xByKey[it.nodeKey] ?? 0) + shiftX;
         const y = 30 + (maxD - it.depth) * ROW_GAP;
         const node: PositionedNode = {
           person: it.person,
@@ -589,11 +671,27 @@ export function TreeTab({
           w: SOFA_W,
           h: SOFA_H,
           gen: it.depth,
-          isRoot: it.nodeKey === rootKey,
+          isRoot: it.nodeKey === rootKeyLeft || it.nodeKey === rootKeyRight,
         };
         nodesByKey[it.nodeKey] = node;
         nodes.push(node);
       });
+
+      const marriageLines: MarriageLine[] = marriagePairs
+        .filter(([k1, k2]) => Boolean(nodesByKey[k1] && nodesByKey[k2]))
+        .map(([k1, k2]) => {
+          const left = nodesByKey[k1];
+          const right = nodesByKey[k2];
+          return {
+            id: `anc-mar-${k1}-${k2}`,
+            p1: left.person.id,
+            p2: right.person.id,
+            x1: left.x + SOFA_W,
+            x2: right.x,
+            y: left.y + SOFA_H / 2,
+            isCandidate: false,
+          };
+        });
 
       const edges: OrthoEdge[] = [];
       allItems.forEach((it) => {
@@ -630,20 +728,29 @@ export function TreeTab({
       });
 
       const years = nodes.map((n) => n.person.birthYear).filter((y): y is number => y !== null);
+      const cw = Math.max(420, maxX - minX + 48);
+      const ch = Math.max(260, (maxD + 1) * ROW_GAP + 20);
+      const lr = nodesByKey[rootKeyLeft];
+      const rr = rootKeyRight ? nodesByKey[rootKeyRight] : undefined;
+      const focusX = lr && rr ? (lr.x + rr.x + SOFA_W) / 2 : lr ? lr.x + SOFA_W / 2 : cw / 2;
+      const focusY = lr ? lr.y + SOFA_H / 2 : ch / 2;
+
       return {
         nodes,
-        marriages: [] as MarriageLine[],
+        marriages: marriageLines,
         edges,
         siblingBadges: [] as SiblingBadge[],
-        canvasW: Math.max(420, maxX - minX + 80),
-        canvasH: Math.max(260, (maxD + 1) * ROW_GAP + 20),
+        canvasW: cw,
+        canvasH: ch,
+        focusX,
+        focusY,
         visibleCount: nodes.length,
         genCount: maxD + 1,
         minYear: years.length > 0 ? Math.min(...years) : null,
       };
     }
 
-    // 3. РЕЖИМ "ПОТОМКИ" — СВЕРХУ ВНИЗ ОТ ВЫБРАННОГО ПРАРОДИТЕЛЯ
+    // 3. РЕЖИМ "ПОТОМКИ" — КОНТУРНАЯ СБАЛАНСИРОВАННАЯ УКЛАДКА СВЕРХУ ВНИЗ
     if (mode === 'descendants') {
       const root = personsById[effectiveDescendantRootId] || personsById['FAT:BOVDA_NIKIFOR'];
       if (!root) {
@@ -654,6 +761,8 @@ export function TreeTab({
           siblingBadges: [] as SiblingBadge[],
           canvasW: 600,
           canvasH: 400,
+          focusX: 300,
+          focusY: 200,
           visibleCount: 0,
           genCount: 0,
           minYear: null as number | null,
@@ -665,7 +774,6 @@ export function TreeTab({
         person: Person;
         depth: number;
         childIds: string[];
-        x: number;
       }
       const itemsById: Record<string, DescItem> = {};
       const seen = new Set<string>();
@@ -687,64 +795,44 @@ export function TreeTab({
           person: p,
           depth,
           childIds: validKids,
-          x: 0,
         };
         return true;
       };
 
       buildDesc(root.id, 0);
 
-      const widthCache: Record<string, number> = {};
-      const getW = (id: string): number => {
-        if (widthCache[id] !== undefined) return widthCache[id];
+      const layoutDescBlock = (id: string): ContourBlock => {
         const it = itemsById[id];
-        if (!it) return 0;
+        if (!it) return { xByKey: {}, leftC: {}, rightC: {} };
         if (it.childIds.length === 0) {
-          widthCache[id] = SOFA_W;
-          return SOFA_W;
+          return makeLeafBlock(id, it.depth);
         }
-        const kidsW =
-          it.childIds.reduce((sum, cid) => sum + getW(cid), 0) +
-          (it.childIds.length - 1) * SIBLING_GAP;
-        const w = Math.max(SOFA_W, kidsW);
-        widthCache[id] = w;
-        return w;
+        let merged = layoutDescBlock(it.childIds[0]);
+        for (let i = 1; i < it.childIds.length; i++) {
+          merged = mergeAdjacentBlocks(merged, layoutDescBlock(it.childIds[i]), SIBLING_GAP);
+        }
+        const firstX = merged.xByKey[it.childIds[0]];
+        const lastX = merged.xByKey[it.childIds[it.childIds.length - 1]];
+        const selfX = (firstX + lastX) / 2;
+        return {
+          xByKey: { ...merged.xByKey, [id]: selfX },
+          leftC: { ...merged.leftC, [it.depth]: selfX },
+          rightC: { ...merged.rightC, [it.depth]: selfX + SOFA_W },
+        };
       };
 
-      const placeDesc = (id: string, leftX: number) => {
-        const it = itemsById[id];
-        if (!it) return;
-        const totalW = getW(id);
-        if (it.childIds.length === 0) {
-          it.x = leftX + totalW / 2 - SOFA_W / 2;
-          return;
-        }
-        const kidsW =
-          it.childIds.reduce((sum, cid) => sum + getW(cid), 0) +
-          (it.childIds.length - 1) * SIBLING_GAP;
-        let cx = leftX + (totalW - kidsW) / 2;
-        it.childIds.forEach((cid) => {
-          placeDesc(cid, cx);
-          cx += getW(cid) + SIBLING_GAP;
-        });
-        const firstCenter = itemsById[it.childIds[0]].x + SOFA_W / 2;
-        const lastCenter = itemsById[it.childIds[it.childIds.length - 1]].x + SOFA_W / 2;
-        it.x = (firstCenter + lastCenter) / 2 - SOFA_W / 2;
-      };
-
-      placeDesc(root.id, 40);
-
+      const descBlock = layoutDescBlock(root.id);
       const allItems = Object.values(itemsById);
       const maxD = allItems.length > 0 ? Math.max(...allItems.map((it) => it.depth)) : 0;
-      const xs = allItems.map((it) => it.x);
+      const xs = Object.values(descBlock.xByKey);
       const minX = xs.length ? Math.min(...xs) : 0;
-      const maxX = xs.length ? Math.max(...xs) + SOFA_W : 600;
-      const shiftX = 40 - minX;
+      const maxX = xs.length ? Math.max(...xs) + SOFA_W : SOFA_W;
+      const shiftX = 36 - minX;
 
       const nodesById: Record<string, PositionedNode> = {};
       const nodes: PositionedNode[] = [];
       allItems.forEach((it) => {
-        const x = it.x + shiftX;
+        const x = (descBlock.xByKey[it.id] ?? 0) + shiftX;
         const y = 30 + it.depth * ROW_GAP;
         const node: PositionedNode = {
           person: it.person,
@@ -781,13 +869,18 @@ export function TreeTab({
       });
 
       const years = nodes.map((n) => n.person.birthYear).filter((y): y is number => y !== null);
+      const cw = Math.max(420, maxX - minX + 48);
+      const ch = Math.max(260, (maxD + 1) * ROW_GAP + 20);
+      const rootNode = nodesById[root.id];
       return {
         nodes,
         marriages: [] as MarriageLine[],
         edges,
         siblingBadges: [] as SiblingBadge[],
-        canvasW: Math.max(420, maxX - minX + 80),
-        canvasH: Math.max(260, (maxD + 1) * ROW_GAP + 20),
+        canvasW: cw,
+        canvasH: ch,
+        focusX: rootNode ? rootNode.x + SOFA_W / 2 : cw / 2,
+        focusY: ch / 2,
         visibleCount: nodes.length,
         genCount: maxD + 1,
         minYear: years.length > 0 ? Math.min(...years) : null,
@@ -834,75 +927,54 @@ export function TreeTab({
         cx += SOFA_W + (p.id === 'M:P-0011' ? SPOUSE_GAP : FAMILY_GAP);
       });
     } else if (!showSiblings) {
-      const widthCache: Record<string, number> = {};
-      const getSubtreeWidth = (pid: string): number => {
-        if (widthCache[pid] !== undefined) return widthCache[pid];
+      const buildPedBlock = (pid: string, visited: Set<string>): ContourBlock => {
         const p = visibleById[pid];
-        if (!p) return 0;
-        const hasF = Boolean(p.fatherId && visibleById[p.fatherId]);
-        const hasM = Boolean(p.motherId && visibleById[p.motherId]);
-        let w = SOFA_W;
+        if (!p || visited.has(pid)) return { xByKey: {}, leftC: {}, rightC: {} };
+        const nextVis = new Set(visited);
+        nextVis.add(pid);
+        const depth = GEN_OF[pid] ?? 0;
+        const hasF = Boolean(p.fatherId && visibleById[p.fatherId] && !nextVis.has(p.fatherId));
+        const hasM = Boolean(p.motherId && visibleById[p.motherId] && !nextVis.has(p.motherId));
         if (hasF && hasM) {
-          w = Math.max(2 * SOFA_W + SPOUSE_GAP, getSubtreeWidth(p.fatherId!) + SUBTREE_GAP + getSubtreeWidth(p.motherId!));
-        } else if (hasF) {
-          w = Math.max(SOFA_W, getSubtreeWidth(p.fatherId!));
-        } else if (hasM) {
-          w = Math.max(SOFA_W, getSubtreeWidth(p.motherId!));
+          const fBlk = buildPedBlock(p.fatherId!, nextVis);
+          const mBlk = buildPedBlock(p.motherId!, nextVis);
+          const merged = mergeAdjacentBlocks(fBlk, mBlk, SUBTREE_GAP);
+          const selfX = (merged.xByKey[p.fatherId!] + merged.xByKey[p.motherId!]) / 2;
+          return {
+            xByKey: { ...merged.xByKey, [pid]: selfX },
+            leftC: { ...merged.leftC, [depth]: selfX },
+            rightC: { ...merged.rightC, [depth]: selfX + SOFA_W },
+          };
         }
-        widthCache[pid] = w;
-        return w;
-      };
-
-      const placeAncestors = (pid: string, leftX: number, centerSelf: boolean) => {
-        const p = visibleById[pid];
-        if (!p) return;
-        const totalW = getSubtreeWidth(pid);
-        if (centerSelf) personX[pid] = leftX + totalW / 2 - SOFA_W / 2;
-        const hasF = Boolean(p.fatherId && visibleById[p.fatherId]);
-        const hasM = Boolean(p.motherId && visibleById[p.motherId]);
-        if (hasF && hasM) {
-          const fId = p.fatherId!;
-          const mId = p.motherId!;
-          const fW = getSubtreeWidth(fId);
-          const mW = getSubtreeWidth(mId);
-          const pairBlockW = fW + SUBTREE_GAP + mW;
-          const blockStart = leftX + (totalW - pairBlockW) / 2;
-          const pairCenter = blockStart + pairBlockW / 2;
-          personX[fId] = pairCenter - SPOUSE_GAP / 2 - SOFA_W;
-          personX[mId] = pairCenter + SPOUSE_GAP / 2;
-          placeAncestors(fId, blockStart, false);
-          placeAncestors(mId, blockStart + fW + SUBTREE_GAP, false);
-        } else if (hasF) {
-          personX[p.fatherId!] = leftX + totalW / 2 - SOFA_W / 2;
-          placeAncestors(p.fatherId!, leftX, false);
-        } else if (hasM) {
-          personX[p.motherId!] = leftX + totalW / 2 - SOFA_W / 2;
-          placeAncestors(p.motherId!, leftX, false);
+        if (hasF || hasM) {
+          const parId = (hasF ? p.fatherId : p.motherId)!;
+          const pBlk = buildPedBlock(parId, nextVis);
+          const selfX = pBlk.xByKey[parId] ?? 0;
+          return {
+            xByKey: { ...pBlk.xByKey, [pid]: selfX },
+            leftC: { ...pBlk.leftC, [depth]: selfX },
+            rightC: { ...pBlk.rightC, [depth]: selfX + SOFA_W },
+          };
         }
+        return makeLeafBlock(pid, depth);
       };
 
       const hasVadym = Boolean(visibleById['M:P-0016']);
       const hasTetiana = Boolean(visibleById['T:P-0001']);
       if (hasVadym && hasTetiana) {
-        const wV = getSubtreeWidth('M:P-0016');
-        const wT = getSubtreeWidth('T:P-0001');
-        placeAncestors('M:P-0016', 60, false);
-        placeAncestors('T:P-0001', 60 + wV + SUBTREE_GAP, false);
-        const lCenter =
-          personX['M:P-0010'] !== undefined && personX['M:P-0009'] !== undefined
-            ? (personX['M:P-0010'] + personX['M:P-0009'] + SOFA_W) / 2
-            : 60 + wV / 2;
-        const rCenter =
-          personX['T:P-0003'] !== undefined && personX['T:P-0002'] !== undefined
-            ? (personX['T:P-0003'] + personX['T:P-0002'] + SOFA_W) / 2
-            : 60 + wV + SUBTREE_GAP + wT / 2;
-        const midParents = (lCenter + rCenter) / 2;
-        personX['M:P-0016'] = midParents - SPOUSE_GAP / 2 - SOFA_W;
-        personX['T:P-0001'] = midParents + SPOUSE_GAP / 2;
+        const vBlk = buildPedBlock('M:P-0016', new Set());
+        const tBlk = buildPedBlock('T:P-0001', new Set());
+        const merged = mergeAdjacentBlocks(vBlk, tBlk, SUBTREE_GAP);
+        const vX = merged.xByKey['M:P-0016'];
+        const tX = merged.xByKey['T:P-0001'];
+        const pairMid = (vX + SOFA_W / 2 + tX + SOFA_W / 2) / 2;
+        Object.assign(personX, merged.xByKey);
+        personX['M:P-0016'] = pairMid - SPOUSE_GAP / 2 - SOFA_W;
+        personX['T:P-0001'] = pairMid + SPOUSE_GAP / 2;
       } else if (hasVadym) {
-        placeAncestors('M:P-0016', 60, true);
+        Object.assign(personX, buildPedBlock('M:P-0016', new Set()).xByKey);
       } else if (hasTetiana) {
-        placeAncestors('T:P-0001', 60, true);
+        Object.assign(personX, buildPedBlock('T:P-0001', new Set()).xByKey);
       }
     } else {
       interface RowUnit {
@@ -1014,7 +1086,7 @@ export function TreeTab({
     const xs = Object.values(personX);
     const minX = xs.length ? Math.min(...xs) : 0;
     const maxX = xs.length ? Math.max(...xs) + SOFA_W : 800;
-    const shift = 40 - minX;
+    const shift = 24 - minX;
     Object.keys(personX).forEach((k) => {
       personX[k] += shift;
     });
@@ -1139,13 +1211,28 @@ export function TreeTab({
     }
 
     const years = positioned.map((n) => n.person.birthYear).filter((y): y is number => y !== null);
+    const cw = Math.max(760, maxX - minX + 48);
+    const ch = Math.max(400, activeGens.length * ROW_GAP + 20);
+    const vNode = posById['M:P-0016'];
+    const tNode = posById['T:P-0001'];
+    const focusX =
+      vNode && tNode
+        ? (vNode.x + tNode.x + SOFA_W) / 2
+        : vNode
+        ? vNode.x + SOFA_W / 2
+        : tNode
+        ? tNode.x + SOFA_W / 2
+        : cw / 2;
+    const focusY = vNode ? vNode.y + SOFA_H / 2 : ch - 80;
     return {
       nodes: positioned,
       marriages: marriageLines,
       edges: orthoEdges,
       siblingBadges: badges,
-      canvasW: Math.max(760, maxX - minX + 80),
-      canvasH: Math.max(400, activeGens.length * ROW_GAP + 20),
+      canvasW: cw,
+      canvasH: ch,
+      focusX,
+      focusY,
       visibleCount: positioned.length,
       genCount: activeGens.length,
       minYear: years.length > 0 ? Math.min(...years) : null,
@@ -1175,23 +1262,64 @@ export function TreeTab({
     return set;
   }, [hoveredId, personsById]);
 
-  // Авто-зум и центрирование с учётом верхнего заголовка и нижней плавающей капсулы
+  // Авто-зум с жёстким полом MIN_AUTO_FIT_SCALE = 0.72 (при переполнении — 85% с фокусом на центре рода)
+  const applySmartFit = useCallback(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const topPad = 76;
+    const bottomPad = 82;
+    const sidePad = 16;
+    const availW = Math.max(240, rect.width - sidePad * 2);
+    const availH = Math.max(220, rect.height - topPad - bottomPad);
+
+    const scaleX = availW / layout.canvasW;
+    const scaleY = availH / layout.canvasH;
+    const maxCap = mode === 'relation' ? 1.12 : 1.02;
+    const rawFit = +Math.min(scaleX, scaleY).toFixed(3);
+
+    if (rawFit >= MIN_AUTO_FIT_SCALE) {
+      const fitted = Math.min(maxCap, rawFit);
+      setScale(fitted);
+      setPan({
+        x: (rect.width - layout.canvasW * fitted) / 2,
+        y: topPad + (availH - layout.canvasH * fitted) / 2,
+      });
+    } else {
+      const chosen = OVERFLOW_AUTO_SCALE;
+      const fx = layout.focusX ?? layout.canvasW / 2;
+      const scaledH = layout.canvasH * chosen;
+      const panY =
+        scaledH <= availH
+          ? topPad + (availH - scaledH) / 2
+          : Math.min(topPad, rect.height - bottomPad - scaledH);
+      setScale(chosen);
+      setPan({
+        x: rect.width / 2 - fx * chosen,
+        y: panY,
+      });
+    }
+  }, [layout.canvasW, layout.canvasH, layout.focusX, mode]);
+
+  // Явный клик по кнопке "Вписать всё": помещает весь граф без нижнего порога
   const fitToScreen = useCallback(() => {
     const el = canvasRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
 
-    const topPad = 78;
-    const bottomPad = 84;
-    const sidePad = 48;
+    const topPad = 76;
+    const bottomPad = 82;
+    const sidePad = 32;
     const availW = Math.max(200, rect.width - sidePad * 2);
     const availH = Math.max(200, rect.height - topPad - bottomPad);
 
     const scaleX = availW / layout.canvasW;
     const scaleY = availH / layout.canvasH;
-    const maxCap = mode === 'relation' ? 1.12 : 1.05;
-    const fitted = Math.min(maxCap, Math.max(0.42, +Math.min(scaleX, scaleY).toFixed(3)));
+    const maxCap = mode === 'relation' ? 1.12 : 1.02;
+    const fitted = Math.min(maxCap, Math.max(0.35, +Math.min(scaleX, scaleY).toFixed(3)));
     setScale(fitted);
     setPan({
       x: (rect.width - layout.canvasW * fitted) / 2,
@@ -1200,8 +1328,8 @@ export function TreeTab({
   }, [layout.canvasW, layout.canvasH, mode]);
 
   useEffect(() => {
-    fitToScreen();
-  }, [fitToScreen]);
+    applySmartFit();
+  }, [applySmartFit]);
 
   const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
     let nextIdx = idx;
@@ -1225,13 +1353,13 @@ export function TreeTab({
   const toPerson = personsById[relationToId];
 
   return (
-    <div className="relative h-[calc(100vh-3.5rem)] w-full overflow-hidden select-none bg-[var(--surface)]">
-      {/* Лёгкий точечный фон холста в стиле macOS / SoFA */}
+    <div className="relative h-[calc(100vh-3.5rem)] w-full overflow-hidden select-none bg-[#f4f6f9] dark:bg-[var(--surface)]">
+      {/* Едва заметная точечная сетка под белыми карточками */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.18]"
+        className="pointer-events-none absolute inset-0 opacity-[0.22] dark:opacity-[0.16]"
         style={{
-          backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)',
           backgroundSize: '24px 24px',
         }}
       />
@@ -1342,7 +1470,7 @@ export function TreeTab({
             {layout.marriages.map((m) => {
               const isHighlighted =
                 hoveredId !== null && (m.p1 === hoveredId || m.p2 === hoveredId);
-              const opacity = hoveredId === null ? 0.9 : isHighlighted ? 1 : 0.2;
+              const opacity = hoveredId === null ? 0.92 : isHighlighted ? 1 : 0.45;
               return (
                 <line
                   key={m.id}
@@ -1350,10 +1478,10 @@ export function TreeTab({
                   y1={m.y}
                   x2={m.x2}
                   y2={m.y}
-                  stroke={m.isCandidate ? '#94a3b8' : '#cbd5e1'}
-                  strokeWidth={isHighlighted ? 2.2 : 1.5}
+                  stroke={isHighlighted ? '#2563eb' : m.isCandidate ? '#64748b' : '#94a3b8'}
+                  strokeWidth={isHighlighted ? 2.5 : 2}
                   strokeOpacity={opacity}
-                  strokeDasharray={m.isCandidate ? '4 3' : undefined}
+                  strokeDasharray={m.isCandidate ? '5 4' : undefined}
                 />
               );
             })}
@@ -1364,9 +1492,9 @@ export function TreeTab({
               const strokeColor = isHighlighted
                 ? '#2563eb'
                 : ed.isCandidate
-                ? '#94a3b8'
-                : '#cbd5e1';
-              const opacity = hoveredId === null ? (ed.isCandidate ? 0.85 : 0.95) : isHighlighted ? 1 : 0.2;
+                ? '#64748b'
+                : '#94a3b8';
+              const opacity = hoveredId === null ? (ed.isCandidate ? 0.85 : 0.95) : isHighlighted ? 1 : 0.45;
               return (
                 <g key={ed.id}>
                   <path
@@ -1374,7 +1502,7 @@ export function TreeTab({
                     fill="none"
                     stroke={strokeColor}
                     strokeOpacity={opacity}
-                    strokeWidth={isHighlighted ? 2.2 : 1.5}
+                    strokeWidth={isHighlighted ? 2.5 : 2}
                     strokeDasharray={ed.isCandidate ? '5 4' : undefined}
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -1421,14 +1549,15 @@ export function TreeTab({
             </button>
           ))}
 
-          {/* КАРТОЧКИ ПЕРСОН В СТИЛЕ SoFA */}
+          {/* КАРТОЧКИ ПЕРСОН (ПОЛНЫЕ ИМЕНА, КОНТРАСТ, ОБЪЁМ) */}
           {layout.nodes.map((node, idx) => {
             const p = node.person;
             const isSelected = p.id === selectedPersonId;
+            const isHovered = p.id === hoveredId;
             const isRootCard = Boolean(node.isRoot);
             const isRelated = relatedSet ? relatedSet.has(p.id) : false;
             const dimmed = relatedSet !== null && !isRelated;
-            const shortName = formatCompactName(p.fullName);
+            const { primary, secondary } = splitCardName(p.fullName);
             const lifeLabel = formatLifeYears(p, GEN_OF[p.id]);
             const isCandidate = p.layer === 2;
 
@@ -1450,50 +1579,55 @@ export function TreeTab({
                   type="button"
                   title={`${p.fullName}${p.place ? ` • ${p.place}` : ''}`}
                   onClick={() => onSelectPerson(p)}
-                  className={`w-full h-full text-left rounded-[10px] px-2.5 py-1.5 flex items-center gap-2 transition-shadow duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
-                    dimmed ? 'opacity-25' : 'opacity-100'
+                  className={`w-full h-full min-w-[205px] max-w-[230px] text-left rounded-xl px-3 py-2.5 flex items-center gap-2.5 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                    dimmed ? 'opacity-[0.68]' : 'opacity-100'
                   } ${
-                    isRootCard || isSelected
-                      ? 'bg-[#eff6ff] dark:bg-blue-950/60 border-[1.5px] border-[#2563eb] shadow-[0_2px_8px_rgba(37,99,235,0.14)]'
+                    isHovered || isRootCard || isSelected
+                      ? 'bg-white dark:bg-blue-950/70 border-[1.5px] border-[#2563eb] shadow-[0_4px_12px_rgba(37,99,235,0.16)] -translate-y-0.5'
                       : isRelated
-                      ? 'bg-white dark:bg-slate-900 border-[1.5px] border-[#2563eb] shadow-md'
+                      ? 'bg-white dark:bg-slate-900 border-[1.5px] border-[#2563eb] shadow-[0_3px_10px_rgba(37,99,235,0.12)]'
                       : isCandidate
-                      ? 'bg-[#f8fafc] dark:bg-slate-900/90 border border-dashed border-[#cbd5e1] dark:border-slate-600 shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-md'
-                      : 'bg-white dark:bg-slate-900 border border-[#e5e7eb] dark:border-slate-700 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-slate-300'
+                      ? 'bg-[#f8fafc] dark:bg-slate-900/90 border border-dashed border-[#94a3b8] dark:border-slate-600 shadow-[0_2px_6px_rgba(15,23,42,0.05)] hover:border-[#2563eb] hover:shadow-[0_4px_12px_rgba(37,99,235,0.12)]'
+                      : 'bg-white dark:bg-slate-900 border border-[#cbd5e1] dark:border-slate-700 shadow-[0_2px_6px_rgba(15,23,42,0.06)] hover:border-[#2563eb] hover:shadow-[0_4px_12px_rgba(37,99,235,0.12)]'
                   }`}
                 >
-                  {/* 1. Квадратный аватар 32×32 */}
+                  {/* 1. Квадратный портрет / аватар 40×40px */}
                   {p.portraitUrl ? (
                     <img
                       src={p.portraitUrl}
                       alt=""
                       loading="lazy"
-                      className="w-8 h-8 rounded-[7px] object-cover object-[50%_15%] border border-slate-200/80 dark:border-slate-700 shrink-0"
+                      className="w-10 h-10 rounded-lg object-cover object-[50%_15%] border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100"
                     />
                   ) : (
                     <div
                       aria-hidden="true"
-                      className={`w-8 h-8 rounded-[7px] flex items-center justify-center text-[11px] font-semibold shrink-0 ${
+                      className={`w-10 h-10 rounded-lg flex items-center justify-center text-xs font-semibold border shrink-0 ${
                         isRootCard
-                          ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-200'
-                          : 'bg-[#f1f5f9] dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                          ? 'bg-blue-50 border-blue-200 text-blue-700 dark:bg-blue-900 dark:border-blue-700 dark:text-blue-200'
+                          : 'bg-[#f1f5f9] border-slate-200 dark:bg-slate-800 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                       }`}
                     >
                       {getInitials(p.fullName)}
                     </div>
                   )}
 
-                  {/* 2 + 3. Роль (в Связи), Фамилия Имя, годы жизни */}
-                  <div className="min-w-0 flex-1 leading-tight">
+                  {/* 2 + 3. Полное Имя (Отчество), полная Фамилия, годы жизни */}
+                  <div className="min-w-0 flex-1">
                     {mode === 'relation' && node.roleLabel && (
-                      <div className="text-[10.5px] font-medium text-[#6b7280] dark:text-slate-400 truncate mb-0.5">
+                      <div className="text-[10.5px] font-medium text-[#2563eb] dark:text-blue-400 truncate leading-tight mb-0.5">
                         {node.roleLabel}
                       </div>
                     )}
-                    <div className="text-[12.5px] font-semibold text-[#111827] dark:text-slate-100 truncate">
-                      {shortName}
+                    <div className="text-[13.5px] font-semibold text-[#0f172a] dark:text-slate-100 leading-tight truncate">
+                      {primary}
                     </div>
-                    <div className="text-[11px] text-[#6b7280] dark:text-slate-400 truncate mt-0.5">
+                    {secondary && (
+                      <div className="text-[12.5px] font-medium text-[#334155] dark:text-slate-300 leading-tight truncate mt-0.5">
+                        {secondary}
+                      </div>
+                    )}
+                    <div className="text-[11.5px] text-[#64748b] dark:text-slate-400 leading-tight tabular-nums truncate mt-0.5">
                       {lifeLabel}
                     </div>
                   </div>
@@ -1605,8 +1739,11 @@ export function TreeTab({
                       id="sofa-root-select"
                       value={mode === 'descendants' ? effectiveDescendantRootId : rootId}
                       onChange={(e) => onChangeRootId(e.target.value)}
-                      className="max-w-[215px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-xs font-medium outline-none focus-visible:outline-2 focus-visible:outline-blue-500"
+                      className="max-w-[230px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-xs font-medium outline-none focus-visible:outline-2 focus-visible:outline-blue-500"
                     >
+                      {mode === 'ancestors' && (
+                        <option value={COUPLE_ROOT_ID}>Обе ветки (Вадим + Татьяна)</option>
+                      )}
                       {rootOptions
                         .filter((p) => (mode === 'descendants' ? p.childrenIds.length > 0 : true))
                         .map((p) => (
@@ -1755,11 +1892,11 @@ export function TreeTab({
             <button
               type="button"
               onClick={fitToScreen}
-              title="Вписать в экран"
+              title="Вписать всё дерево в экран"
               className="min-h-[26px] inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-[11px] font-medium hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer whitespace-nowrap"
             >
               <Maximize2 className="w-3 h-3" aria-hidden="true" />
-              <span>Вписать</span>
+              <span>Вписать всё</span>
             </button>
           </div>
         </div>

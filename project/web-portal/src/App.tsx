@@ -78,7 +78,8 @@ export default function App() {
   ];
 
   const openRelationOnCanvas = (targetId: string) => {
-    const from = treeRootId || 'M:P-0016';
+    const rawFrom = treeRootId === '__COUPLE__' ? 'M:P-0016' : treeRootId;
+    const from = rawFrom || 'M:P-0016';
     setRelationFromId(from === targetId ? 'M:P-0016' : from);
     setRelationToId(targetId);
     setTreeMode('relation');

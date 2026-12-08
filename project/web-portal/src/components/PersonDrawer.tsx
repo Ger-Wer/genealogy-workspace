@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { ArrowLeft, ArrowUpRight, FileText, X } from 'lucide-react';
 import type { MediaItem, Person } from '../types';
-import { getInitials } from '../utils/personFormat';
+import { formatRuDate, getInitials } from '../utils/personFormat';
 
 interface PersonDrawerProps {
   person: Person | null;
@@ -19,14 +19,29 @@ function extractSortYear(dateStr: string): number {
   return m ? parseInt(m[1], 10) : 9999;
 }
 
+const DOT_PLACEHOLDER = '\u0001';
+const ABBR_TOKEN_RE =
+  /(^|[\s(\[«"])(с|д|г|сл|х|хут|ст|обл|р-н|губ|у|пов|в|вв|ок|р|род|ум|кр|арк|л|стр|ф|оп|спр|им|ул|пер|п|пос|т|кн|ч|стт|др|пр|см|напр|т\.е|г\.р|урожд|замуж)\.(?=\s|$|[)\]»",;:])/gi;
+
+function splitRussianSentences(text: string): string[] {
+  const masked = text
+    .replace(ABBR_TOKEN_RE, (_m, prefix: string, abbr: string) => `${prefix}${abbr}${DOT_PLACEHOLDER}`)
+    .replace(/([А-ЯЁA-Z])\.([А-ЯЁA-Z])\./g, `$1${DOT_PLACEHOLDER}$2${DOT_PLACEHOLDER}`)
+    .replace(/(^|[\s(\[])([А-ЯЁA-Z])\.(?=\s+[А-ЯЁA-Z])/g, `$1$2${DOT_PLACEHOLDER}`);
+  return masked
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.replaceAll(DOT_PLACEHOLDER, '.').trim())
+    .filter(Boolean);
+}
+
 function splitLeadSummary(text: string): { lead: string; rest: string } {
-  const clean = text.trim();
+  const clean = formatRuDate(text.trim());
   if (!clean) return { lead: '', rest: '' };
-  if (clean.length <= 320) return { lead: clean, rest: '' };
-  const sentences = clean.split(/(?<=[.!?])\s+/);
+  if (clean.length <= 360) return { lead: clean, rest: '' };
+  const sentences = splitRussianSentences(clean);
   let lead = sentences[0] || '';
   let idx = 1;
-  while (idx < sentences.length && lead.length + 1 + sentences[idx].length <= 280) {
+  while (idx < sentences.length && lead.length + 1 + sentences[idx].length <= 300) {
     lead = `${lead} ${sentences[idx]}`;
     idx += 1;
   }
@@ -74,9 +89,13 @@ export function PersonDrawer({
     (a, b) => extractSortYear(a.date) - extractSortYear(b.date),
   );
 
-  const lifeDatesStr = `${person.birthDate || '—'} — ${
-    person.deathDate || (person.isLiving ? 'ныне здравствует' : '?')
-  }`;
+  const formattedBirthDate = formatRuDate(person.birthDate || '');
+  const formattedDeathDate = formatRuDate(person.deathDate || '');
+  const lifeDatesStr = person.isLiving
+    ? formattedBirthDate
+      ? `род. ${formattedBirthDate}`
+      : 'ныне здравствует'
+    : `${formattedBirthDate || '—'} — ${formattedDeathDate || '?'}`;
   const mainPlaceStr =
     person.birthPlace && person.deathPlace && person.birthPlace !== person.deathPlace
       ? `${person.birthPlace} — ${person.deathPlace}`
@@ -232,7 +251,7 @@ export function PersonDrawer({
                               className="border-b border-[#f3f4f6] dark:border-[var(--border)]/60 last:border-b-0"
                             >
                               <td className="py-3 pr-4 align-top tabular-nums text-[13.5px] text-[#6b7280] dark:text-slate-400 whitespace-nowrap">
-                                {ev.date || 'Уточняется'}
+                                {formatRuDate(ev.date || '') || 'Уточняется'}
                               </td>
                               <td className="py-3 align-top text-[14px] leading-relaxed text-[var(--text)]">
                                 <span>{eventText}</span>
@@ -339,7 +358,7 @@ export function PersonDrawer({
               <div>
                 <div className="text-[12px] font-medium text-[#9ca3af]">Рождение</div>
                 <div className="mt-1 text-[var(--text)] tabular-nums">
-                  {person.birthDate || 'Дата уточняется'}
+                  {formattedBirthDate || 'Дата уточняется'}
                 </div>
                 {(person.birthPlace || person.place) && (
                   <div className="text-xs text-[#6b7280] mt-0.5">
@@ -348,11 +367,11 @@ export function PersonDrawer({
                 )}
               </div>
 
-              {(person.deathDate || person.isLiving) && (
+              {!person.isLiving && formattedDeathDate && (
                 <div>
                   <div className="text-[12px] font-medium text-[#9ca3af]">Смерть</div>
                   <div className="mt-1 text-[var(--text)] tabular-nums">
-                    {person.deathDate || (person.isLiving ? 'Ныне здравствует' : 'Дата уточняется')}
+                    {formattedDeathDate}
                   </div>
                   {person.deathPlace && (
                     <div className="text-xs text-[#6b7280] mt-0.5">{person.deathPlace}</div>

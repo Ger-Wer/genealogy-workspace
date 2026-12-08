@@ -1,8 +1,45 @@
 import type { Person } from '../types';
 
-const PATRONYMIC_RE = /(?:ович|евич|ич|овна|евна|ична|инична|инишна)$/i;
+const PATRONYMIC_RE = /(?:ович|евич|ич|овна|евна|ична|инична|инишна|савельева|емельянова)$/i;
+const KNOWN_SURNAMES = new Set([
+  'бовда',
+  'бобда',
+  'бовдина',
+  'волков',
+  'волкова',
+  'гроза',
+  'холод',
+  'мазий',
+  'павленко',
+  'яновский',
+  'яновская',
+  'сильченко',
+  'михайличенко',
+  'кобыляцкая',
+  'кобыляцкий',
+  'медведева',
+  'прищепа',
+  'коныч',
+  'титенко',
+  'новик',
+  'черникова',
+  'островская',
+  'таборидзе',
+  'маглакелидзе',
+]);
 
-export function formatCompactName(fullName: string): string {
+const ISO_DATE_RE = /\b(1[6-9]\d{2}|20\d{2})-(\d{2})-(\d{2})\b/g;
+
+export function formatRuDate(value: string): string {
+  if (!value) return '';
+  return value.replace(ISO_DATE_RE, '$3.$2.$1');
+}
+
+function parseNameParts(fullName: string): {
+  given: string;
+  patronymic: string;
+  surname: string;
+} {
   const cleaned = fullName
     .replace(/\([^)]*\)/g, ' ')
     .replace(/\s+/g, ' ')
@@ -12,35 +49,46 @@ export function formatCompactName(fullName: string): string {
     .map((t) => (t.includes('/') ? t.split('/')[0] : t))
     .filter(Boolean);
 
-  if (tokens.length === 0) return fullName;
-  if (tokens.length === 1) return tokens[0];
-
-  let short = '';
-  if (tokens.length === 3 && PATRONYMIC_RE.test(tokens[1])) {
-    // Формат: Имя Отчество Фамилия -> Фамилия Имя
-    short = `${tokens[2]} ${tokens[0]}`;
-  } else if (tokens.length === 2 && /(?:енко|ский|ская|чук|юк)$/i.test(tokens[1])) {
-    // Формат: Имя Фамилия -> Фамилия Имя
-    short = `${tokens[1]} ${tokens[0]}`;
-  } else {
-    // Формат: Фамилия Имя [Отчество] -> Фамилия Имя
-    short = `${tokens[0]} ${tokens[1]}`;
+  if (tokens.length === 0) {
+    return { given: fullName, patronymic: '', surname: '' };
   }
-
-  if (short.length > 16) {
-    const [firstPart, secondPart] = short.split(' ');
-    if (firstPart && secondPart) return `${firstPart} ${secondPart[0]}.`;
+  if (tokens.length === 1) {
+    return { given: tokens[0], patronymic: '', surname: '' };
   }
-  return short;
+  if (tokens.length >= 3) {
+    if (PATRONYMIC_RE.test(tokens[1])) {
+      // Имя Отчество Фамилия
+      return { given: tokens[0], patronymic: tokens[1], surname: tokens[2] };
+    }
+    // Фамилия Имя Отчество
+    return { given: tokens[1], patronymic: tokens[2], surname: tokens[0] };
+  }
+  // 2 токена: определяем, что стоит первым — фамилия или имя
+  if (KNOWN_SURNAMES.has(tokens[0].toLowerCase())) {
+    return { given: tokens[1], patronymic: '', surname: tokens[0] };
+  }
+  return { given: tokens[0], patronymic: '', surname: tokens[1] };
+}
+
+export function splitCardName(fullName: string): { primary: string; secondary: string } {
+  const { given, patronymic, surname } = parseNameParts(fullName);
+  const withPatr = patronymic ? `${given} ${patronymic}` : given;
+  // Имя + Отчество помещается без усечения в карточку 206px при длине <= 15; иначе полное Имя без инициала
+  const primary = patronymic && withPatr.length <= 15 ? withPatr : given;
+  return { primary, secondary: surname };
+}
+
+export function formatCompactName(fullName: string): string {
+  const { given, surname } = parseNameParts(fullName);
+  return surname ? `${given} ${surname}` : given;
 }
 
 export function getInitials(fullName: string): string {
-  const short = formatCompactName(fullName);
-  const parts = short.split(' ').filter(Boolean);
-  if (parts.length >= 2) {
-    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  const { given, surname } = parseNameParts(fullName);
+  if (given && surname) {
+    return `${given[0]}${surname[0]}`.toUpperCase();
   }
-  return (parts[0] || '?').slice(0, 2).toUpperCase();
+  return (given || '?').slice(0, 2).toUpperCase();
 }
 
 export function formatLifeYears(p: Person, genHint?: number): string {
@@ -48,7 +96,7 @@ export function formatLifeYears(p: Person, genHint?: number): string {
     return `${p.birthYear}–${p.deathYear}`;
   }
   if (p.birthYear) {
-    if (p.isLiving) return `род. ${p.birthYear}`;
+    if (p.isLiving) return `р. ${p.birthYear}`;
     if (p.birthDate && p.birthDate.startsWith('до ')) return p.birthDate;
     if (p.birthDate && p.birthDate.startsWith('ок. ')) return p.birthDate;
     return `${p.birthYear}–?`;
