@@ -60,6 +60,11 @@ html.dark .leaflet-tile-pane {
   filter: brightness(0.84) contrast(1.06) saturate(0.88);
 }
 
+.leaflet-tile-container img {
+  max-width: none !important;
+  max-height: none !important;
+}
+
 .sofa-map-pin-wrap {
   background: transparent;
   border: 0;

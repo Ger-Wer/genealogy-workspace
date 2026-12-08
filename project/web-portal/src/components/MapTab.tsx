@@ -54,11 +54,21 @@ const LABEL_PLACEMENT: Record<string, 'left' | 'top' | 'bottom' | 'right'> = {
   'Смоленск': 'left',
 };
 
+function formatPlacesCount(n: number): string {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${n} место`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} места`;
+  return `${n} мест`;
+}
+
 export function MapTab({ data, personsById, focusedPlace, onSelectPerson }: MapTabProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const overlayLayerRef = useRef<L.LayerGroup | null>(null);
   const [branchFilter, setBranchFilter] = useState<MapBranchFilter>('all');
+  const [showWw2, setShowWw2] = useState(false);
+  const [showArchives, setShowArchives] = useState(false);
   const [selectedPoint, setSelectedPoint] = useState<EnrichedMapPoint | null>(null);
   const [mapZoom, setMapZoom] = useState<number>(6);
 
@@ -79,12 +89,26 @@ export function MapTab({ data, personsById, focusedPlace, onSelectPerson }: MapT
   }, [data.mapPoints, data.media]);
 
   const filteredPoints = useMemo(() => {
-    if (branchFilter === 'all') return enrichedPoints;
     return enrichedPoints.filter((ep) => {
-      const b: BranchId | 'both' = ep.point.branch;
-      return b === 'both' || b === branchFilter;
+      const kind = ep.point.kind ?? 'ancestral';
+      if (kind === 'ww2' && !showWw2) return false;
+      if (kind === 'archive' && !showArchives) return false;
+      if (branchFilter !== 'all') {
+        const b: BranchId | 'both' = ep.point.branch;
+        if (b !== 'both' && b !== branchFilter) return false;
+      }
+      return true;
     });
-  }, [enrichedPoints, branchFilter]);
+  }, [enrichedPoints, branchFilter, showWw2, showArchives]);
+
+  const filteredMigrations = useMemo(() => {
+    return data.migrations.filter((mig) => {
+      const kind = mig.kind ?? 'ancestral';
+      if (kind === 'ww2' && !showWw2) return false;
+      if (kind === 'archive' && !showArchives) return false;
+      return true;
+    });
+  }, [data.migrations, showWw2, showArchives]);
 
   const topSummary = useMemo(() => {
     const findStat = (substr: string) =>
@@ -103,6 +127,7 @@ export function MapTab({ data, personsById, focusedPlace, onSelectPerson }: MapT
     const map = L.map(containerRef.current, {
       center: [49.9, 35.6],
       zoom: 6,
+      zoomSnap: 1,
       zoomControl: false,
     });
 
@@ -147,7 +172,7 @@ export function MapTab({ data, personsById, focusedPlace, onSelectPerson }: MapT
     group.clearLayers();
 
     // Тонкие линии миграций
-    data.migrations.forEach((mig) => {
+    filteredMigrations.forEach((mig) => {
       L.polyline([mig.from, mig.to], {
         color: '#3b82f6',
         weight: 1.75,
@@ -225,12 +250,15 @@ export function MapTab({ data, personsById, focusedPlace, onSelectPerson }: MapT
         map.flyTo([pt.lat, pt.lon], Math.max(map.getZoom(), 9), { duration: 0.65 });
       });
     });
-  }, [data.migrations, filteredPoints, selectedPoint, mapZoom]);
+  }, [filteredMigrations, filteredPoints, selectedPoint, mapZoom]);
 
   useEffect(() => {
     if (!focusedPlace || !mapRef.current) return;
     const ep = enrichedPoints.find((x) => x.point.name === focusedPlace);
     if (ep) {
+      const k = ep.point.kind ?? 'ancestral';
+      if (k === 'ww2') setShowWw2(true);
+      if (k === 'archive') setShowArchives(true);
       setSelectedPoint(ep);
       mapRef.current.flyTo([ep.point.lat, ep.point.lon], 9, { duration: 0.7 });
     }
@@ -305,14 +333,14 @@ export function MapTab({ data, personsById, focusedPlace, onSelectPerson }: MapT
           <>
             <div>
               <h1 className="text-[16px] font-semibold text-[#111827] dark:text-slate-100 tabular-nums">
-                {filteredPoints.length} места в архиве
+                {formatPlacesCount(filteredPoints.length)} в архиве
               </h1>
               <p className="text-[13px] text-[#6b7280] dark:text-slate-400 tabular-nums mt-0.5 leading-snug">
                 Хатнє — {topSummary.khatnieCount} упом. · Новый Злеев — {topSummary.zleevCount}
               </p>
             </div>
 
-            <div>
+            <div className="space-y-2">
               <label htmlFor="map-branch-filter" className="sr-only">
                 Фильтр по ветке
               </label>
@@ -331,6 +359,27 @@ export function MapTab({ data, personsById, focusedPlace, onSelectPerson }: MapT
                   </option>
                 ))}
               </select>
+
+              <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-[#4b5563] dark:text-slate-300">
+                <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={showWw2}
+                    onChange={(e) => setShowWw2(e.target.checked)}
+                    className="rounded border-[#d1d5db] text-[#2563eb] focus:ring-[#2563eb]"
+                  />
+                  <span>+ ВОВ и плен</span>
+                </label>
+                <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={showArchives}
+                    onChange={(e) => setShowArchives(e.target.checked)}
+                    className="rounded border-[#d1d5db] text-[#2563eb] focus:ring-[#2563eb]"
+                  />
+                  <span>+ Архивы</span>
+                </label>
+              </div>
             </div>
 
             <div className="space-y-1 pt-1 border-t border-[#e5e7eb] dark:border-slate-700 max-h-44 overflow-y-auto overscroll-contain">

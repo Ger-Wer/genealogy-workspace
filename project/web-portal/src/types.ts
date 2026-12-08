@@ -17,6 +17,7 @@ export interface PersonEvent {
   type: string;
   date: string;
   place: string;
+  mediaId?: string;
 }
 
 export interface Person {
@@ -29,6 +30,8 @@ export interface Person {
   birthYear: number | null;
   deathYear: number | null;
   place: string;
+  birthPlace?: string;
+  deathPlace?: string;
   coords: [number, number] | null;
   layer: 1 | 2 | 3;
   branch: BranchId;
@@ -82,12 +85,15 @@ export interface MediaItem {
   annotation?: MediaAnnotation;
 }
 
+export type MapPointKind = 'ancestral' | 'archive' | 'ww2';
+
 export interface MapPoint {
   name: string;
   lat: number;
   lon: number;
   jurisdiction: string;
   branch: BranchId | 'both';
+  kind?: MapPointKind;
   description: string;
   persons: { id: string; fullName: string }[];
 }
@@ -97,6 +103,7 @@ export interface MigrationVector {
   to: [number, number];
   label: string;
   color: string;
+  kind?: MapPointKind;
 }
 
 export interface ArchiveRequest {

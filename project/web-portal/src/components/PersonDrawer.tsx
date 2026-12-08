@@ -19,13 +19,19 @@ function extractSortYear(dateStr: string): number {
   return m ? parseInt(m[1], 10) : 9999;
 }
 
-function getLeadSummary(text: string): string {
+function splitLeadSummary(text: string): { lead: string; rest: string } {
   const clean = text.trim();
-  if (!clean) return '';
+  if (!clean) return { lead: '', rest: '' };
+  if (clean.length <= 320) return { lead: clean, rest: '' };
   const sentences = clean.split(/(?<=[.!?])\s+/);
-  const picked = sentences.slice(0, 2).join(' ');
-  if (picked.length <= 240) return picked;
-  return `${picked.slice(0, 237).trimEnd()}…`;
+  let lead = sentences[0] || '';
+  let idx = 1;
+  while (idx < sentences.length && lead.length + 1 + sentences[idx].length <= 280) {
+    lead = `${lead} ${sentences[idx]}`;
+    idx += 1;
+  }
+  const rest = sentences.slice(idx).join(' ').trim();
+  return { lead, rest };
 }
 
 export function PersonDrawer({
@@ -71,8 +77,21 @@ export function PersonDrawer({
   const lifeDatesStr = `${person.birthDate || '—'} — ${
     person.deathDate || (person.isLiving ? 'ныне здравствует' : '?')
   }`;
-  const mainPlaceStr = person.place || '';
+  const mainPlaceStr =
+    person.birthPlace && person.deathPlace && person.birthPlace !== person.deathPlace
+      ? `${person.birthPlace} — ${person.deathPlace}`
+      : person.birthPlace || person.place || '';
   const headerSubtitle = mainPlaceStr ? `${lifeDatesStr} · ${mainPlaceStr}` : lifeDatesStr;
+
+  const { lead: summaryLead, rest: summaryRest } = splitLeadSummary(person.bio.summary);
+  const filteredBadges = person.badges.filter(
+    (b) => !/^(Сканов|Фото|Документов)\s*:/i.test(b.trim()),
+  );
+  const realLifeStatus =
+    person.bio.lifeAndStatus &&
+    !person.bio.lifeAndStatus.startsWith('Сведения о жизненном пути уточняются')
+      ? person.bio.lifeAndStatus
+      : '';
 
   return (
     <div className="fixed inset-0 z-40 flex justify-end bg-slate-900/20 backdrop-blur-[2px]">
@@ -155,9 +174,9 @@ export function PersonDrawer({
               </div>
             </div>
 
-            {person.bio.summary && (
+            {summaryLead && (
               <p className="text-[15px] leading-relaxed text-[#1f2937] dark:text-slate-200 max-w-3xl">
-                {getLeadSummary(person.bio.summary)}
+                {summaryLead}
               </p>
             )}
           </header>
@@ -195,10 +214,16 @@ export function PersonDrawer({
                       <tbody>
                         {sortedEvents.map((ev, idx) => {
                           const yr = extractSortYear(ev.date);
-                          const matchedScan =
-                            yr < 9999
-                              ? sortedMedia.find((m) => m.year.includes(String(yr))) || null
-                              : null;
+                          const isBirthOrDeath = ev.type === 'Рождение' || ev.type === 'Смерть';
+                          const matchedScan = ev.mediaId
+                            ? mediaById[ev.mediaId] || null
+                            : yr < 9999
+                            ? sortedMedia.find(
+                                (m) =>
+                                  m.year.includes(String(yr)) &&
+                                  (!isBirthOrDeath || m.type === 'pdf' || m.folder.startsWith('FS-')),
+                              ) || null
+                            : null;
                           const eventText = ev.place ? `${ev.type} — ${ev.place}` : ev.type;
 
                           return (
@@ -233,8 +258,8 @@ export function PersonDrawer({
                 )}
               </section>
 
-              {/* Архивные заметки (сворачиваемый чистый блок) */}
-              {(person.bio.lifeAndStatus || person.bio.sources || person.bio.openQuestions) && (
+              {/* Архивные заметки (сворачиваемый чистый блок без дубля верхнего резюме) */}
+              {(summaryRest || realLifeStatus || person.bio.sources || person.bio.openQuestions) && (
                 <section className="pt-2 border-t border-[#f3f4f6] dark:border-[var(--border)]">
                   <details className="group" open>
                     <summary className="text-[15px] font-semibold text-[var(--text)] cursor-pointer select-none list-none flex items-center justify-between py-1">
@@ -244,8 +269,8 @@ export function PersonDrawer({
                       </span>
                     </summary>
                     <div className="mt-3 space-y-4 text-[13.5px] leading-relaxed text-[#4b5563] dark:text-slate-300">
-                      {person.bio.summary && <p>{person.bio.summary}</p>}
-                      {person.bio.lifeAndStatus && <p>{person.bio.lifeAndStatus}</p>}
+                      {summaryRest && <p>{summaryRest}</p>}
+                      {realLifeStatus && <p>{realLifeStatus}</p>}
                       {person.bio.sources && (
                         <div className="rounded-xl bg-[#f8fafc] dark:bg-[var(--surface-2)] border border-[#e5e7eb] dark:border-[var(--border)] p-3.5 text-xs whitespace-pre-wrap text-[#4b5563] dark:text-slate-300">
                           {person.bio.sources}
@@ -316,8 +341,10 @@ export function PersonDrawer({
                 <div className="mt-1 text-[var(--text)] tabular-nums">
                   {person.birthDate || 'Дата уточняется'}
                 </div>
-                {person.place && (
-                  <div className="text-xs text-[#6b7280] mt-0.5">{person.place}</div>
+                {(person.birthPlace || person.place) && (
+                  <div className="text-xs text-[#6b7280] mt-0.5">
+                    {person.birthPlace || person.place}
+                  </div>
                 )}
               </div>
 
@@ -327,15 +354,18 @@ export function PersonDrawer({
                   <div className="mt-1 text-[var(--text)] tabular-nums">
                     {person.deathDate || (person.isLiving ? 'Ныне здравствует' : 'Дата уточняется')}
                   </div>
+                  {person.deathPlace && (
+                    <div className="text-xs text-[#6b7280] mt-0.5">{person.deathPlace}</div>
+                  )}
                 </div>
               )}
 
-              <div>
-                <div className="text-[12px] font-medium text-[#9ca3af]">Сословие и статус</div>
-                <div className="mt-1 text-[var(--text)]">
-                  {person.badges.length > 0 ? person.badges.join(' · ') : statusLabel}
+              {filteredBadges.length > 0 && (
+                <div>
+                  <div className="text-[12px] font-medium text-[#9ca3af]">Сословие и статус</div>
+                  <div className="mt-1 text-[var(--text)]">{filteredBadges.join(' · ')}</div>
                 </div>
-              </div>
+              )}
 
               {familyLinks.length > 0 && (
                 <div>
