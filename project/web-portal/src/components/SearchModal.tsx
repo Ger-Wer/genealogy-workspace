@@ -5,6 +5,7 @@ import type { FamilyData, MediaItem, Person } from '../types';
 interface SearchModalProps {
   open: boolean;
   data: FamilyData;
+  archivistMode: boolean;
   onClose: () => void;
   onSelectPerson: (person: Person) => void;
   onSelectMedia: (media: MediaItem) => void;
@@ -14,6 +15,7 @@ interface SearchModalProps {
 export function SearchModal({
   open,
   data,
+  archivistMode,
   onClose,
   onSelectPerson,
   onSelectMedia,
@@ -50,17 +52,20 @@ export function SearchModal({
           (p) =>
             p.fullName.toLowerCase().includes(q) ||
             p.latName.toLowerCase().includes(q) ||
+            p.maidenSurname.toLowerCase().includes(q) ||
+            p.alternateNames.some((a) => a.toLowerCase().includes(q)) ||
             p.place.toLowerCase().includes(q) ||
-            p.id.toLowerCase().includes(q) ||
-            p.sourceIds.some((s) => s.toLowerCase().includes(q))
+            p.shortBio.toLowerCase().includes(q) ||
+            (archivistMode && p.id.toLowerCase().includes(q)) ||
+            (archivistMode && p.sourceIds.some((s) => s.toLowerCase().includes(q))),
         )
         .slice(0, 8),
-      places: data.mapPoints
+      places: (data.places?.length ? data.places : data.mapPoints)
         .filter(
           (pt) =>
             pt.name.toLowerCase().includes(q) ||
             pt.jurisdiction.toLowerCase().includes(q) ||
-            pt.description.toLowerCase().includes(q)
+            pt.description.toLowerCase().includes(q),
         )
         .slice(0, 5),
       media: data.media
@@ -130,7 +135,9 @@ export function SearchModal({
                       </div>
                     </div>
                   </div>
-                  <span className="text-[11px] font-mono text-[var(--muted)] shrink-0">{p.id}</span>
+                  {archivistMode && (
+                    <span className="text-[11px] font-mono text-[var(--muted)] shrink-0">{p.id}</span>
+                  )}
                 </button>
               ))}
             </div>
@@ -189,7 +196,9 @@ export function SearchModal({
                       <div className="text-xs text-[var(--muted)] truncate">{m.archiveRef}</div>
                     </div>
                   </div>
-                  <span className="text-[11px] font-mono text-[var(--muted)] shrink-0">{m.folder}</span>
+                  {archivistMode && (
+                    <span className="text-[11px] font-mono text-[var(--muted)] shrink-0">{m.folder}</span>
+                  )}
                 </button>
               ))}
             </div>

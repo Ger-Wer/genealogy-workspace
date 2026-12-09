@@ -1,6 +1,7 @@
 import type { Person } from '../types';
 
-const PATRONYMIC_RE = /(?:ович|евич|ич|овна|евна|ична|инична|инишна|савельева|емельянова)$/i;
+const PATRONYMIC_RE =
+  /(?:ович|евич|ич|овичъ|евичъ|ичъ|овъ|евъ|овна|евна|ична|инична|инишна|савельева|емельянова)$/i;
 const KNOWN_SURNAMES = new Set([
   'бовда',
   'бобда',
@@ -57,23 +58,28 @@ function parseNameParts(fullName: string): {
   }
   if (tokens.length >= 3) {
     if (PATRONYMIC_RE.test(tokens[1])) {
-      // Имя Отчество Фамилия
       return { given: tokens[0], patronymic: tokens[1], surname: tokens[2] };
     }
-    // Фамилия Имя Отчество
     return { given: tokens[1], patronymic: tokens[2], surname: tokens[0] };
   }
-  // 2 токена: определяем, что стоит первым — фамилия или имя
   if (KNOWN_SURNAMES.has(tokens[0].toLowerCase())) {
     return { given: tokens[1], patronymic: '', surname: tokens[0] };
   }
   return { given: tokens[0], patronymic: '', surname: tokens[1] };
 }
 
+export function getCardNameParts(p: Person): { primary: string; secondary: string } {
+  const given = p.givenName || parseNameParts(p.fullName).given;
+  const patronymic = p.patronymic ?? '';
+  const surname = p.surname || parseNameParts(p.fullName).surname;
+  const withPatr = patronymic ? `${given} ${patronymic}` : given;
+  const primary = patronymic && withPatr.length <= 15 ? withPatr : given;
+  return { primary, secondary: surname || p.maidenSurname || '' };
+}
+
 export function splitCardName(fullName: string): { primary: string; secondary: string } {
   const { given, patronymic, surname } = parseNameParts(fullName);
   const withPatr = patronymic ? `${given} ${patronymic}` : given;
-  // Имя + Отчество помещается без усечения в карточку 206px при длине <= 15; иначе полное Имя без инициала
   const primary = patronymic && withPatr.length <= 15 ? withPatr : given;
   return { primary, secondary: surname };
 }

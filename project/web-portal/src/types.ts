@@ -13,6 +13,40 @@ export interface PersonBio {
   openQuestions: string;
 }
 
+export interface ResearchNoteItem {
+  id: string;
+  category: 'source' | 'report' | 'question' | 'context';
+  title: string;
+  ref?: string;
+  body: string;
+}
+
+export interface VitalPoint {
+  dateText: string;
+  sortYear: number | null;
+  placeId: string | null;
+  placeName: string;
+  mediaId?: string | null;
+}
+
+export interface PersonVital {
+  birth: VitalPoint | null;
+  death: VitalPoint | null;
+}
+
+export interface LifeEvent {
+  id: string;
+  type: string;
+  title: string;
+  dateText: string;
+  sortYear: number | null;
+  placeId: string | null;
+  placeName: string;
+  partnerId?: string | null;
+  mediaIds: string[];
+  sourceRef?: string;
+}
+
 export interface PersonEvent {
   type: string;
   date: string;
@@ -23,7 +57,13 @@ export interface PersonEvent {
 export interface Person {
   id: string;
   fullName: string;
+  givenName: string;
+  patronymic: string;
+  surname: string;
+  maidenSurname: string;
+  alternateNames: string[];
   latName: string;
+  sex: 'M' | 'F';
   gender: 'M' | 'F';
   birthDate: string;
   deathDate: string;
@@ -39,9 +79,13 @@ export interface Person {
   isCandidateBridge: boolean;
   mergedIds: string[];
   isLiving: boolean;
+  estates: string[];
   badges: string[];
   portraitUrl: string | null;
-  events: PersonEvent[];
+  shortBio: string;
+  vital: PersonVital;
+  events: LifeEvent[];
+  researchNotes: ResearchNoteItem[];
   mediaIds: string[];
   sourceIds: string[];
   bio: PersonBio;
@@ -49,6 +93,19 @@ export interface Person {
   motherId: string | null;
   spouseIds: string[];
   childrenIds: string[];
+}
+
+export interface TreeUnion {
+  id: string;
+  partner1Id: string | null;
+  partner2Id: string | null;
+  childIds: string[];
+  title: string;
+  isConfirmed: boolean;
+  marriageEvent?: {
+    dateText: string;
+    placeName: string;
+  } | null;
 }
 
 export interface MediaHighlight {
@@ -85,9 +142,35 @@ export interface MediaItem {
   annotation?: MediaAnnotation;
 }
 
+export type PlaceKind = 'life' | 'ww2' | 'archive';
 export type MapPointKind = 'ancestral' | 'archive' | 'ww2';
 
+export interface PlaceOccurrence {
+  personId: string;
+  personName: string;
+  eventTitle: string;
+  eventType: string;
+  dateText: string;
+  sortYear: number | null;
+  mediaId?: string | null;
+}
+
+export interface ArchivePlace {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  jurisdiction: string;
+  branch: BranchId | 'both';
+  kind: PlaceKind;
+  description: string;
+  occurrences: PlaceOccurrence[];
+  persons: { id: string; fullName: string }[];
+  mediaCount: number;
+}
+
 export interface MapPoint {
+  id?: string;
   name: string;
   lat: number;
   lon: number;
@@ -103,7 +186,7 @@ export interface MigrationVector {
   to: [number, number];
   label: string;
   color: string;
-  kind?: MapPointKind;
+  kind?: PlaceKind | MapPointKind;
 }
 
 export interface ArchiveRequest {
@@ -133,8 +216,11 @@ export interface FamilyData {
     totalScans: number;
     activeRequests: number;
     mapPoints: number;
+    lifePlaces?: number;
   };
   persons: Person[];
+  unions: TreeUnion[];
+  places: ArchivePlace[];
   media: MediaItem[];
   mapPoints: MapPoint[];
   migrations: MigrationVector[];

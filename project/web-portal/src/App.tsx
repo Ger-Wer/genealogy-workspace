@@ -1,7 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Archive, BookOpen, Dna, GitBranch, GitMerge, Map as MapIcon, Moon, Search, Sun } from 'lucide-react';
+import {
+  Archive,
+  BookOpen,
+  GitBranch,
+  Map as MapIcon,
+  Moon,
+  Search,
+  SlidersHorizontal,
+  Sun,
+} from 'lucide-react';
 import rawData from './data/familyData.json';
-import type { FamilyData, MediaItem, Person } from './types';
+import type { ArchivePlace, FamilyData, MediaItem, Person } from './types';
 import { OverviewTab, type TreeFilter } from './components/OverviewTab';
 import { TreeTab, type TreeViewMode } from './components/TreeTab';
 import { MapTab } from './components/MapTab';
@@ -11,12 +20,13 @@ import { PersonDrawer } from './components/PersonDrawer';
 import { MediaViewerModal } from './components/MediaViewerModal';
 import { SearchModal } from './components/SearchModal';
 
-type TabId = 'overview' | 'tree' | 'map' | 'dna' | 'archive';
+type TabId = 'tree' | 'map' | 'archive' | 'overview';
 
 const data = rawData as unknown as FamilyData;
 
 export default function App() {
-  const [tab, setTab] = useState<TabId>('overview');
+  const [tab, setTab] = useState<TabId>('tree');
+  const [archivistMode, setArchivistMode] = useState(false);
   const [treeFilter, setTreeFilter] = useState<TreeFilter>('all');
   const [treeMode, setTreeMode] = useState<TreeViewMode>('ancestors');
   const [treeRootId, setTreeRootId] = useState<string>('M:P-0016');
@@ -41,6 +51,14 @@ export default function App() {
     const map: Record<string, MediaItem> = {};
     data.media.forEach((m) => {
       map[m.id] = m;
+    });
+    return map;
+  }, []);
+
+  const placesById = useMemo(() => {
+    const map: Record<string, ArchivePlace> = {};
+    (data.places || []).forEach((pl) => {
+      map[pl.id] = pl;
     });
     return map;
   }, []);
@@ -70,11 +88,10 @@ export default function App() {
   };
 
   const navItems: Array<{ id: TabId; label: string; icon: typeof BookOpen }> = [
-    { id: 'overview', label: 'Обзор рода', icon: BookOpen },
-    { id: 'tree', label: 'Семейное древо', icon: GitBranch },
-    { id: 'map', label: 'Карта рода', icon: MapIcon },
-    { id: 'dna', label: 'ДНК и гипотезы', icon: Dna },
-    { id: 'archive', label: 'Архив и запросы', icon: Archive },
+    { id: 'tree', label: 'Древо', icon: GitBranch },
+    { id: 'map', label: 'Карта', icon: MapIcon },
+    { id: 'archive', label: 'Архив', icon: Archive },
+    { id: 'overview', label: 'Обзор и ДНК', icon: BookOpen },
   ];
 
   const openRelationOnCanvas = (targetId: string) => {
@@ -89,74 +106,75 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
-      {/* Единая навигационная шапка SoFA (56px) */}
-      <header className="sticky top-0 z-30 h-14 border-b border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-md px-3 sm:px-5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3 lg:gap-5 min-w-0">
+      {/* Компактная верхняя панель в стиле macOS toolbar (h-13 = 52px) */}
+      <header className="sticky top-0 z-30 h-[52px] border-b border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md px-3 sm:px-5 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => setTab('tree')}
+          className="flex items-center gap-2.5 text-left cursor-pointer shrink-0"
+        >
+          <div className="w-7 h-7 rounded-lg bg-[#2563eb] text-white flex items-center justify-center text-xs font-bold tracking-tight">
+            M
+          </div>
+          <div className="hidden lg:block">
+            <div className="text-[13px] font-semibold tracking-tight leading-none text-[var(--text)]">
+              Mykhailichenko &amp; Pavlenko
+            </div>
+            <div className="text-[10.5px] text-[var(--muted)] tabular-nums mt-0.5">1742–2026</div>
+          </div>
+        </button>
+
+        {/* 4 главные вкладки по центру */}
+        <nav aria-label="Основные разделы" className="flex items-center gap-1 overflow-x-auto">
+          {navItems.map(({ id, label, icon: Icon }) => {
+            const active = tab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => setTab(id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs whitespace-nowrap transition cursor-pointer ${
+                  active
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] font-semibold'
+                    : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] font-medium border border-transparent'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Справа: Поиск + Режим архивариуса + Тема */}
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            onClick={() => setTab('overview')}
-            className="flex items-center gap-2.5 text-left cursor-pointer shrink-0"
+            onClick={() => setSearchOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--text)] transition cursor-pointer"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#2563eb] text-white flex items-center justify-center text-sm font-bold tracking-tight">
-              M
-            </div>
-            <div className="hidden xl:block">
-              <div className="text-sm font-semibold tracking-tight leading-none text-[var(--text)]">
-                Mykhailichenko &amp; Pavlenko
-              </div>
-              <div className="text-[11px] text-[var(--muted)] tabular-nums mt-0.5">1742–2026</div>
-            </div>
+            <Search className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Поиск</span>
+            <kbd className="hidden md:inline rounded bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-mono border border-[var(--border)]">
+              ⌘K
+            </kbd>
           </button>
 
-          <nav aria-label="Основные разделы" className="flex items-center gap-1 overflow-x-auto">
-            {navItems.map(({ id, label, icon: Icon }) => {
-              const active = tab === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setTab(id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition cursor-pointer ${
-                    active
-                      ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)] font-semibold'
-                      : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] border border-transparent'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{label}</span>
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => {
-              const target = selectedPerson?.id ?? (relationToId || 'FAT:BOVDA_NIKIFOR');
-              openRelationOnCanvas(target);
-            }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
-              tab === 'tree' && treeMode === 'relation'
+            aria-pressed={archivistMode}
+            onClick={() => setArchivistMode((v) => !v)}
+            title="Показать внутренние архивные шифры, ID персон и трекер запросов"
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer whitespace-nowrap ${
+              archivistMode
                 ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
                 : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-secondary)] hover:bg-[var(--border)]/50'
             }`}
           >
-            <GitMerge className="w-3.5 h-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Связь</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--text)] transition cursor-pointer"
-          >
-            <Search className="w-3.5 h-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Поиск</span>
-            <kbd className="hidden sm:inline rounded bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-mono border border-[var(--border)]">
-              ⌘K
-            </kbd>
+            <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="hidden xl:inline">Режим архивариуса</span>
+            <span className="xl:hidden hidden sm:inline">Архивариус</span>
           </button>
 
           <button
@@ -165,35 +183,13 @@ export default function App() {
             aria-label={isDark ? 'Включить светлую тему' : 'Включить тёмную тему'}
             className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-1.5 hover:bg-[var(--border)]/50 transition cursor-pointer"
           >
-            {isDark ? <Sun className="w-4 h-4 text-blue-400" /> : <Moon className="w-4 h-4 text-[var(--muted)]" />}
+            {isDark ? <Sun className="w-3.5 h-3.5 text-blue-400" /> : <Moon className="w-3.5 h-3.5 text-[var(--muted)]" />}
           </button>
         </div>
       </header>
 
       {/* Контент активной вкладки */}
       <main className="flex-1">
-        {tab === 'overview' && (
-          <OverviewTab
-            data={data}
-            onOpenTree={(f) => {
-              setTreeFilter(f);
-              if (f === 'tetiana') {
-                setTreeRootId('T:P-0001');
-                setTreeMode('ancestors');
-              } else if (f === 'vadym') {
-                setTreeRootId('M:P-0016');
-                setTreeMode('ancestors');
-              } else if (f === 'bovda' || f === 'side') {
-                setTreeMode('pedigree');
-              } else {
-                setTreeRootId('M:P-0016');
-                setTreeMode('ancestors');
-              }
-              setTab('tree');
-            }}
-            onOpenTab={(t) => setTab(t)}
-          />
-        )}
         {tab === 'tree' && (
           <TreeTab
             data={data}
@@ -211,27 +207,61 @@ export default function App() {
             }}
             selectedPersonId={selectedPerson?.id ?? null}
             onSelectPerson={(p) => setSelectedPerson(p)}
+            archivistMode={archivistMode}
           />
         )}
         {tab === 'map' && (
           <MapTab
             data={data}
             personsById={personsById}
+            mediaById={mediaById}
             focusedPlace={focusedPlace}
             onSelectPerson={(p) => setSelectedPerson(p)}
+            onOpenMedia={(m) => setActiveMedia(m)}
           />
         )}
-        {tab === 'dna' && <DnaTab data={data} />}
         {tab === 'archive' && (
-          <ArchiveTab data={data} onOpenMedia={(m) => setActiveMedia(m)} />
+          <ArchiveTab
+            data={data}
+            archivistMode={archivistMode}
+            onOpenMedia={(m) => setActiveMedia(m)}
+          />
+        )}
+        {tab === 'overview' && (
+          <div className="space-y-4">
+            <OverviewTab
+              data={data}
+              onOpenTree={(f) => {
+                setTreeFilter(f);
+                if (f === 'tetiana') {
+                  setTreeRootId('T:P-0001');
+                  setTreeMode('ancestors');
+                } else if (f === 'vadym') {
+                  setTreeRootId('M:P-0016');
+                  setTreeMode('ancestors');
+                } else if (f === 'bovda' || f === 'side') {
+                  setTreeMode('pedigree');
+                } else {
+                  setTreeRootId('M:P-0016');
+                  setTreeMode('ancestors');
+                }
+                setTab('tree');
+              }}
+              onOpenTab={(t) => setTab(t)}
+            />
+            <DnaTab data={data} />
+          </div>
         )}
       </main>
 
-      {/* Чистое белое досье персоны в стиле SoFA */}
+      {/* Чистое центрированное досье персоны */}
       <PersonDrawer
         person={selectedPerson}
         personsById={personsById}
         mediaById={mediaById}
+        placesById={placesById}
+        unions={data.unions || []}
+        archivistMode={archivistMode}
         onClose={() => setSelectedPerson(null)}
         onSelectPerson={(p) => setSelectedPerson(p)}
         onOpenMedia={(m) => setActiveMedia(m)}
@@ -241,6 +271,11 @@ export default function App() {
           setTreeMode('ancestors');
           setSelectedPerson(null);
           setTab('tree');
+        }}
+        onSelectPlace={(placeName) => {
+          setFocusedPlace(placeName);
+          setSelectedPerson(null);
+          setTab('map');
         }}
       />
 
@@ -263,6 +298,7 @@ export default function App() {
       <SearchModal
         open={searchOpen}
         data={data}
+        archivistMode={archivistMode}
         onClose={() => setSearchOpen(false)}
         onSelectPerson={(p) => {
           setSelectedPerson(p);

@@ -4,6 +4,7 @@ import type { FamilyData, MediaItem } from '../types';
 
 interface ArchiveTabProps {
   data: FamilyData;
+  archivistMode: boolean;
   onOpenMedia: (media: MediaItem) => void;
 }
 
@@ -22,7 +23,7 @@ const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
   closed_suspended: { label: 'Приостановлено', cls: 'bg-[#f3f4f6] text-[#4b5563] border border-[#e5e7eb]' },
 };
 
-export function ArchiveTab({ data, onOpenMedia }: ArchiveTabProps) {
+export function ArchiveTab({ data, archivistMode, onOpenMedia }: ArchiveTabProps) {
   const [folderFilter, setFolderFilter] = useState<string>('ALL');
   const [kindTab, setKindTab] = useState<MediaKindTab>('all');
   const [scanQuery, setScanQuery] = useState('');
@@ -83,7 +84,7 @@ export function ArchiveTab({ data, onOpenMedia }: ArchiveTabProps) {
               Архив сканов и фото
             </h1>
             <p className="text-sm text-[var(--muted)] mt-1 tabular-nums">
-              Всего {data.media.length} документов (FS-M-001..020, семейные альбомы и реставрированные портреты).
+              Всего {data.media.length} оцифрованных документов, метрик и семейных фотографий.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -100,12 +101,12 @@ export function ArchiveTab({ data, onOpenMedia }: ArchiveTabProps) {
             <select
               value={folderFilter}
               onChange={(e) => setFolderFilter(e.target.value)}
-              aria-label="Фильтр по папке"
+              aria-label="Фильтр по коллекции"
               className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs outline-none"
             >
               {folders.map((f) => (
                 <option key={f} value={f}>
-                  {f === 'ALL' ? 'Все папки' : f}
+                  {f === 'ALL' ? 'Все коллекции' : f}
                 </option>
               ))}
             </select>
@@ -168,7 +169,7 @@ export function ArchiveTab({ data, onOpenMedia }: ArchiveTabProps) {
                 </div>
                 <div className="text-[10px] text-[var(--muted)] truncate mt-0.5 flex items-center gap-1">
                   <FolderOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  <span>{m.folder}</span>
+                  <span>{archivistMode ? m.folder : m.year || 'Архивный фонд'}</span>
                 </div>
               </div>
             </button>
@@ -181,8 +182,10 @@ export function ArchiveTab({ data, onOpenMedia }: ArchiveTabProps) {
         )}
       </section>
 
-      {/* Трекер 15 архивных запросов */}
-      <section className="space-y-4">
+      {/* Трекер запросов и журнал проверенных тупиков — только в Режиме архивариуса */}
+      {archivistMode ? (
+        <>
+          <section className="space-y-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text)] tabular-nums">
             Трекер архивных запросов ({data.archiveRequests.length})
@@ -268,6 +271,17 @@ export function ArchiveTab({ data, onOpenMedia }: ArchiveTabProps) {
           </div>
         )}
       </section>
+        </>
+      ) : (
+        <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 text-xs text-[var(--muted)] flex items-center justify-between gap-3">
+          <span>
+            Служебный трекер запросов ({data.archiveRequests.length}) и журнал проверенных тупиков ({data.negativeProofs.length}) скрыты в обычном режиме.
+          </span>
+          <span className="font-medium text-[var(--text-secondary)] shrink-0">
+            Включите «Режим архивариуса» вверху
+          </span>
+        </section>
+      )}
     </div>
   );
 }

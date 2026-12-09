@@ -1,4 +1,4 @@
-import type { Person } from '../types';
+import type { Person, TreeUnion } from '../types';
 
 export interface PathStep {
   person: Person;
@@ -21,6 +21,7 @@ export function findRelationPath(
   startId: string,
   endId: string,
   personsById: Record<string, Person>,
+  unions: TreeUnion[] = [],
 ): PathStep[] | null {
   if (!personsById[startId] || !personsById[endId]) return null;
   if (startId === endId) {
@@ -35,43 +36,58 @@ export function findRelationPath(
   }
 
   type Edge = { to: string; label: string; deltaGen: number };
+  const adj: Record<string, Edge[]> = {};
+  const addEdge = (from: string, edge: Edge) => {
+    if (!personsById[from] || !personsById[edge.to]) return;
+    if (!adj[from]) adj[from] = [];
+    if (!adj[from].some((e) => e.to === edge.to && e.deltaGen === edge.deltaGen)) {
+      adj[from].push(edge);
+    }
+  };
+
+  if (unions.length > 0) {
+    for (const u of unions) {
+      const p1 = u.partner1Id && personsById[u.partner1Id] ? personsById[u.partner1Id] : null;
+      const p2 = u.partner2Id && personsById[u.partner2Id] ? personsById[u.partner2Id] : null;
+      if (p1 && p2) {
+        addEdge(p1.id, { to: p2.id, label: p2.gender === 'F' ? 'супруга' : 'супруг', deltaGen: 0 });
+        addEdge(p2.id, { to: p1.id, label: p1.gender === 'F' ? 'супруга' : 'супруг', deltaGen: 0 });
+      }
+      for (const cid of u.childIds) {
+        const ch = personsById[cid];
+        if (!ch) continue;
+        if (p1) {
+          addEdge(cid, { to: p1.id, label: p1.gender === 'F' ? 'мать' : 'отец', deltaGen: 1 });
+          addEdge(p1.id, { to: cid, label: ch.gender === 'F' ? 'дочь' : 'сын', deltaGen: -1 });
+        }
+        if (p2) {
+          addEdge(cid, { to: p2.id, label: p2.gender === 'F' ? 'мать' : 'отец', deltaGen: 1 });
+          addEdge(p2.id, { to: cid, label: ch.gender === 'F' ? 'дочь' : 'сын', deltaGen: -1 });
+        }
+      }
+    }
+  } else {
+    for (const p of Object.values(personsById)) {
+      if (p.fatherId) addEdge(p.id, { to: p.fatherId, label: 'отец', deltaGen: 1 });
+      if (p.motherId) addEdge(p.id, { to: p.motherId, label: 'мать', deltaGen: 1 });
+      for (const spId of p.spouseIds) {
+        const sp = personsById[spId];
+        if (sp) addEdge(p.id, { to: spId, label: sp.gender === 'F' ? 'супруга' : 'супруг', deltaGen: 0 });
+      }
+      for (const chId of p.childrenIds) {
+        const ch = personsById[chId];
+        if (ch) addEdge(p.id, { to: chId, label: ch.gender === 'F' ? 'дочь' : 'сын', deltaGen: -1 });
+      }
+    }
+  }
+
   const visited = new Set<string>([startId]);
   const parentOf = new Map<string, { prev: string; label: string; deltaGen: number }>();
   const queue: string[] = [startId];
 
   while (queue.length > 0) {
     const cur = queue.shift()!;
-    const p = personsById[cur];
-    if (!p) continue;
-
-    const neighbors: Edge[] = [];
-    if (p.fatherId && personsById[p.fatherId]) {
-      neighbors.push({ to: p.fatherId, label: 'отец', deltaGen: 1 });
-    }
-    if (p.motherId && personsById[p.motherId]) {
-      neighbors.push({ to: p.motherId, label: 'мать', deltaGen: 1 });
-    }
-    for (const spId of p.spouseIds) {
-      const sp = personsById[spId];
-      if (sp) {
-        neighbors.push({
-          to: spId,
-          label: sp.gender === 'F' ? 'супруга' : 'супруг',
-          deltaGen: 0,
-        });
-      }
-    }
-    for (const chId of p.childrenIds) {
-      const ch = personsById[chId];
-      if (ch) {
-        neighbors.push({
-          to: chId,
-          label: ch.gender === 'F' ? 'дочь' : 'сын',
-          deltaGen: -1,
-        });
-      }
-    }
-
+    const neighbors = adj[cur] || [];
     for (const nb of neighbors) {
       if (visited.has(nb.to)) continue;
       visited.add(nb.to);

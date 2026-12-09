@@ -80,6 +80,166 @@ def extract_year(s):
     return int(m.group(1)) if m else None
 
 
+def parse_person_name_fields(full_name, key=""):
+    """Извлекает раздельные поля имени (givenName, patronymic, surname, maidenSurname, alternateNames)."""
+    maiden = ""
+    alt_names = []
+    if key == "M:P-0016":
+        alt_names.append("Vadym Mykhailichenko")
+    elif key == "T:P-0001":
+        alt_names.append("Tetiana Mykhailichenko")
+    elif key == "M:P-0054":
+        alt_names.append("Бобда (вариант записи)")
+    elif key == "M:P-0049":
+        alt_names.append("Бавда (вариант записи)")
+    elif key == "M:P-0052":
+        alt_names.append("Бовдина (вариант записи)")
+
+    for grp in re.findall(r"\(([^)]+)\)", full_name or ""):
+        g = grp.strip()
+        if g.startswith("урожд."):
+            cand = g.replace("урожд.", "").strip()
+            if cand and cand != "?":
+                maiden = cand
+        elif g.startswith("в замуж."):
+            cand = g.replace("в замуж.", "").strip()
+            if cand:
+                alt_names.append(f"{cand} (в замужестве)")
+        elif "ДНК-матч" not in g and "первый" not in g and "мать " not in g and "дерево" not in g:
+            if not any(x in g for x in ("Бовд", "Михайличенко")):
+                alt_names.append(g)
+            elif g in ("Михайличенко",):
+                alt_names.append("Михайличенко (в замужестве)")
+
+    if key == "T:P-0002":
+        maiden = "Яновская"
+    elif key == "M:P-0039":
+        maiden = "Сильченко"
+    elif key == "M:P-0009":
+        maiden = "Бовда"
+    elif key == "M:P-0047":
+        maiden = "Новик"
+    elif key == "M:P-0013":
+        maiden = "Черникова"
+
+    cleaned = re.sub(r"\([^)]*\)", " ", full_name or "")
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    tokens = [t.split("/")[0] if "/" in t else t for t in cleaned.split(" ") if t]
+
+    patr_re = re.compile(r"(?:ович|евич|ич|овна|евна|ична|инична|инишна|савельева|емельянова)$", re.I)
+    known_surnames = {
+        "бовда", "бобда", "бовдина", "волков", "волкова", "гроза", "холод", "мазий",
+        "павленко", "яновский", "яновская", "сильченко", "михайличенко",
+        "кобыляцкая", "кобыляцкий", "медведева", "прищепа", "коныч", "титенко",
+        "новик", "черникова", "островская", "таборидзе", "маглакелидзе",
+    }
+
+    given, patronymic, surname = "", "", ""
+    if len(tokens) == 1:
+        given = tokens[0]
+    elif len(tokens) == 2:
+        if tokens[0].lower() in known_surnames:
+            surname, given = tokens[0], tokens[1]
+        else:
+            given, surname = tokens[0], tokens[1]
+    elif len(tokens) >= 3:
+        if patr_re.search(tokens[1]):
+            given, patronymic, surname = tokens[0], tokens[1], tokens[2]
+        else:
+            surname, given, patronymic = tokens[0], tokens[1], tokens[2]
+
+    # Для замужних с указанной девичьей фамилией в скобках
+    if key == "M:P-0009":
+        surname = "Михайличенко"
+        maiden = "Бовда"
+    elif key == "M:P-0039":
+        surname = "Михайличенко"
+        maiden = "Сильченко"
+
+    return {
+        "givenName": given,
+        "patronymic": patronymic,
+        "surname": surname,
+        "maidenSurname": maiden,
+        "alternateNames": alt_names,
+    }
+
+
+PLACES_SPECS = [
+    ("urazovo", "Уразово", 50.0750, 38.0400, "Валуйский уезд, Воронежская губ.", "mikhailichenko", "life",
+     ["уразов"], "Родовое гнездо Михайличенко, Кобыляцких и Сильченко."),
+    ("novy_zleev", "Новый Злеев", 51.7086, 30.8925, "Городнянский уезд, Черниговская губ.", "volkova_bovda", "life",
+     ["новый злеев", "нового злеева"], "Воскресенская церковь; казачий род Бовды (метрики 1875–1919 гг.). В Любецкой сотне известны носители фамилии с XVII–XVIII вв."),
+    ("maly_zleev", "Малый Злеев", 51.7105, 30.8880, "Репкинский р-н, Черниговская обл.", "volkova_bovda", "life",
+     ["малый злеев", "малого злеева"], "Место рождения Алексея Федотовича Бовды (1922) и приходских ветвей казаков Бовды."),
+    ("veliky_zleev", "Великий Злеев", 51.7167, 30.9167, "Городнянский уезд, Черниговская губ.", "volkova_bovda", "life",
+     ["великий злеев", "велике злієве"], "Соседнее село прихода Злеева."),
+    ("khatnee", "Хатнее", 50.1056, 37.5472, "Волчанский уезд, Харьковская губ.", "pavlenko_maziy", "life",
+     ["хатне", "хатнє", "хатная", "хатняя", "хатной"], "Слобода Хатняя, основанная около 1680 г.; каменный Духо-Сошественский храм (1790–1799). Родовое гнездо Павленко, Яновских, Мазий и Гроза."),
+    ("olkhovatka", "Ольховатка", 50.1852, 37.5181, "Волчанский уезд, Харьковская губ.", "groza_yanovsky", "life",
+     ["ольховат", "вільхуват"], "Св.-Георгиевская церковь; регистрация рождения Елены Тихоновны Яновской (1916) и метрики родственников."),
+    ("rogozyanka", "Рогозянка", 50.0400, 37.2500, "Волчанский уезд, Харьковская губ.", "groza_yanovsky", "life",
+     ["рогозянк"], "Приход Духо-Сошественской церкви с. Хатнее; ранние упоминания рода Гроза в начале XIX века."),
+    ("lopatina", "Лопатина", 51.6333, 30.8333, "Черниговская губ.", "volkova_bovda", "life",
+     ["лопатин"], "Соседний приход Любецкой сотни XVIII в. с ранними упоминаниями однофамильцев Бовда."),
+    ("veselenkoe", "Весёленькое", 48.6272, 39.4611, "Славяносербский уезд / Луганская обл.", "volkova_bovda", "life",
+     ["веселеньк", "весёленьк"], "Место рождения Елены Петровны Волковой (1926) и предвоенного проживания семьи."),
+    ("veselovskoe", "Веселовское", 48.6100, 39.1500, "Александровский р-н, Луганская обл.", "volkova_bovda", "life",
+     ["веселовск", "весёловск", "весёлое"], "Место предвоенного проживания и призыва Алексея Федотовича Бовды (1941)."),
+    ("vergunka", "Вергунка", 48.6131, 39.4136, "Славяносербский уезд", "volkova_bovda", "life",
+     ["вергунк"], "Георгиевская церковь — приход с. Весёленькое."),
+    ("lugansk", "Луганск", 48.5740, 39.3078, "Луганская обл. (Ворошиловград)", "both", "life",
+     ["луганск", "ворошиловград"], "Главный город схождения всех семейных линий в XX–XXI веках."),
+    ("andreevka", "Андреевка", 49.5333, 36.6333, "Балаклейский р-н, Харьковская обл.", "dna", "life",
+     ["андреевк", "андріївк"], "Родина предков ДНК-совпадения по линии Вадима Михайличенко (Чаговец с 1685 г.)."),
+    ("bolshaya_makeevka", "Большая Макеевка", 48.0478, 37.9258, "Донбасс", "mikhailichenko", "life",
+     ["макеевк"], "Ранняя ветка Кобыляцких с XVIII века."),
+    ("svatovo", "Сватово", 49.4086, 38.1619, "Луганская обл.", "mikhailichenko", "life",
+     ["сватов"], "Упоминания ветки Кобыляцких в документах XX века."),
+    ("krasny_luch", "Красный Луч", 48.1372, 38.9219, "Луганская обл.", "mikhailichenko", "life",
+     ["красный луч"], "Упоминания ветки Сильченко в документах XX века."),
+    ("troitskoe", "Троицкое", 49.9036, 38.3025, "Луганская обл.", "mikhailichenko", "life",
+     ["троицк"], "Ветка Сильченко в соседнем районе от сл. Уразово."),
+    ("yartsevo", "Ярцево", 55.0667, 32.6964, "Смоленская обл.", "mikhailichenko", "ww2",
+     ["ярцев"], "Район пленения Николая Григорьевича Михайличенко (12.09.1941)."),
+    ("smolensk", "Смоленск (Stalag 126)", 54.7826, 32.0453, "Смоленская обл.", "mikhailichenko", "ww2",
+     ["смоленск", "stalag 126"], "Лагерь военнопленных Stalag 126 в годы Великой Отечественной войны."),
+    ("kharkov", "Харьков", 49.9935, 36.2304, "Харьковская обл.", "pavlenko_maziy", "archive",
+     ["г. харьков"], "Государственный архив Харьковской области (ДАХО): метрики Хатнего и Волчанска."),
+    ("kiev", "Киев", 50.4501, 30.5234, "Киевская обл.", "both", "archive",
+     ["г. киев"], "Центральный государственный исторический архив Украины (ЦДІАК): фонды Любецкой сотни и Черниговского полка."),
+    ("chernigov", "Чернигов", 51.4982, 31.2893, "Черниговская обл.", "volkova_bovda", "archive",
+     ["г. чернигов"], "Государственный архив Черниговской области (ДАЧгО): метрики и ревизии Злеева."),
+    ("voronezh", "Воронеж", 51.6755, 39.2089, "Воронежская обл.", "mikhailichenko", "archive",
+     [], "Государственный архив Воронежской области (ГАВО): ревизские сказки сл. Уразово Валуйского уезда."),
+    ("valuyki", "Валуйки", 50.2100, 38.1000, "Белгородская обл.", "mikhailichenko", "archive",
+     ["г. валуйки"], "Бывший уездный центр Валуйского уезда (для сл. Уразово)."),
+]
+
+
+def resolve_place_id(place_text):
+    p = (place_text or "").lower()
+    if not p:
+        return None
+    for pid, _, _, _, _, _, _, tokens, _ in PLACES_SPECS:
+        for tok in tokens:
+            if tok in p:
+                return pid
+    return None
+
+
+def strip_internal_codes(text):
+    """Удаляет внутренние шифры отчётов/персон/артефактов из пользовательского текста."""
+    if not text:
+        return ""
+    out = re.sub(r"\b(?:M|T|R)-\d{3}(?:\.\.[MTR]-\d{3})?\b", "", text)
+    out = re.sub(r"\b(?:M:|T:|FAT:)?P-\d{4}\b", "", out)
+    out = re.sub(r"\b(?:M:|T:)?A-\d{4}\b", "", out)
+    out = re.sub(r"\(\s*[,;•\s]*\)", "", out)
+    out = re.sub(r"\s{2,}", " ", out)
+    return out.strip(" ;,.")
+
+
 def resolve_coords(pname):
     p = (pname or "").lower()
     rules = [
@@ -350,6 +510,101 @@ def build_human_bio(key, row, layer, arts_map, prefix, media_count=0, t_arts=Non
         "sources": sanitize_pii(sources_text),
         "openQuestions": sanitize_pii(open_q),
     }
+
+
+def build_short_bio_and_notes(key, row, layer, arts_map, prefix, estates, birth_date, birth_place, death_date, death_place, media_count=0, t_arts=None):
+    """Разделяет чистый пользовательский shortBio и структурированные researchNotes[] для режима архивариуса."""
+    bio_full = build_human_bio(key, row, layer, arts_map, prefix, media_count=media_count, t_arts=t_arts)
+    label = sanitize_pii(row.get("preferred_label", ""))
+    rationale = sanitize_pii(row.get("merge_or_split_rationale", ""))
+    notes = sanitize_pii(row.get("notes", ""))
+    is_living = row.get("living_status") in ("alive", "living")
+
+    # 1. Чистый shortBio (1-2 человеческие фразы без кодов M-0XX/R-1XX/P-XXXX и без канцеляризма)
+    if key == "M:P-0016":
+        short_bio = "Инициатор и руководитель семейно-исторического исследования, носитель ДНК-профиля GEDmatch RZ8618873."
+    elif key == "T:P-0001":
+        short_bio = "Исследователь семейных ветвей Слобожанщины (Хатнее, Ольховатка), носитель ДНК-профиля GEDmatch KV7695467."
+    elif key == "M:P-0037":
+        short_bio = "Уроженец с. Малый Злеев (Черниговская обл.). Проживал на Луганщине (пос. Веселенькая / с. Весёловское); участник Великой Отечественной войны, разведчик, дважды награждён орденом Славы III степени."
+    elif key == "M:P-0001":
+        short_bio = "Уроженец сл. Уразово Валуйского уезда; проживал в Ворошиловграде. Красноармеец, в 1941–1945 гг. находился в плену под Смоленском (Stalag 126)."
+    elif key == "M:P-0002":
+        short_bio = "Уроженка с. Весёленькое на Луганщине; в годы Великой Отечественной войны служила в 178-м отдельном ремонтно-восстановительном отряде."
+    elif key == "T:P-0004":
+        short_bio = "Уроженец с. Хатнее Харьковской обл.; участник Великой Отечественной войны, пропал без вести на фронте."
+    elif key == "FAT:BOVDA_NIKIFOR":
+        short_bio = "Казачий род д. Нового Злеева Городнянского уезда (Черниговская губ.). Известен документально по отчеству сыновей Василия, Антона и дочери Мелании; архивные упоминания однофамильцев в Любецкой сотне прослеживаются с XVII–XVIII вв."
+    elif key == "FAT:VOLKOV_PYOTR":
+        short_bio = "Отец Елены Петровны Волковой; довоенная семья проживала в с. Весёленькое на Луганщине."
+    elif key == "FAT:YANOVSKY_STEPAN":
+        short_bio = "Отец Тихона Степановича Яновского (сл. Хатнее / с. Ольховатка Волчанского уезда Харьковской губ.)."
+    elif key.startswith("FAT:"):
+        short_bio = f"Предок, известный документально по отчеству детей ({birth_place or 'место уточняется'})."
+    elif key.startswith("DNA:"):
+        short_bio = strip_internal_codes(rationale) or label
+    else:
+        parts = []
+        if is_living and birth_date:
+            parts.append(f"Дата рождения: {birth_date}.")
+        elif birth_date and death_date:
+            parts.append(f"Годы жизни: {birth_date} – {death_date}.")
+        elif birth_date:
+            parts.append(f"Родился(ась): {birth_date}.")
+        elif death_date:
+            parts.append(f"Умер(ла): {death_date}.")
+        if birth_place and death_place and birth_place != death_place:
+            parts.append(f"Место рождения — {birth_place}; место смерти — {death_place}.")
+        elif birth_place:
+            parts.append(f"Связанное место жизни: {birth_place}.")
+        elif death_place:
+            parts.append(f"Место смерти: {death_place}.")
+        if estates:
+            parts.append(f"Сословие / статус: {', '.join(estates).lower()}.")
+        if not parts:
+            parts.append(f"{label} — предок в семейном древе.")
+        short_bio = " ".join(parts)
+
+    # 2. Структурированные заметки исследователя (скрыты от обычного пользователя до раскрытия спойлера/Режима архивариуса)
+    r_notes = []
+    if key.startswith("FAT:") and len(bio_full["summary"]) > 240:
+        r_notes.append({
+            "id": f"{key}:digest",
+            "category": "report",
+            "title": "Сводка архивных поисков по ветке",
+            "body": bio_full["summary"],
+        })
+    if rationale or notes:
+        combined_notes = " ".join(x for x in (rationale, notes) if x).strip()
+        if combined_notes and not combined_notes.startswith("Известен документально по отчеству детей; даты жизни требуют"):
+            r_notes.append({
+                "id": f"{key}:context",
+                "category": "context",
+                "title": "Обоснование связей и рабочие заметки",
+                "body": combined_notes,
+            })
+    if bio_full["sources"]:
+        for idx, line in enumerate(bio_full["sources"].splitlines(), start=1):
+            clean_line = line.strip()
+            if not clean_line or clean_line.startswith("Известен по документальным связям") or clean_line.startswith("Семейный архив: привязано документов"):
+                continue
+            ref_m = re.match(r"^(\[[^\]]+\](?:\.\.\[[^\]]+\])?)\s*(.*)$", clean_line)
+            r_notes.append({
+                "id": f"{key}:src-{idx}",
+                "category": "source",
+                "title": ref_m.group(2) if ref_m else clean_line,
+                "ref": ref_m.group(1) if ref_m else "",
+                "body": clean_line,
+            })
+    if bio_full["openQuestions"] and not bio_full["openQuestions"].startswith("Дальнейшая проработка архивных фондов"):
+        r_notes.append({
+            "id": f"{key}:question",
+            "category": "question",
+            "title": "Открытые исследовательские вопросы",
+            "body": bio_full["openQuestions"],
+        })
+
+    return bio_full, short_bio, r_notes
 
 
 def classify_media_item(m):
@@ -999,7 +1254,26 @@ def main():
                 if kid not in rel_map[moth]["childrenIds"]:
                     rel_map[moth]["childrenIds"].append(kid)
 
-    # Формирование персон
+    # 1. Союзы (TreeUnion[]) — единый источник правды для древа и поиска родства
+    marriage_meta_by_union = {
+        "F0007": {"dateText": "26.04.1962", "placeName": "г. Луганск"},
+    }
+    unions = []
+    for fid, fath, moth, kids, ftitle in families_spec:
+        u_confirmed = True
+        if (fath and specs[fath][1] == 2) or (moth and specs[moth][1] == 2):
+            u_confirmed = False
+        unions.append({
+            "id": fid,
+            "partner1Id": fath,
+            "partner2Id": moth,
+            "childIds": list(kids),
+            "title": ftitle,
+            "isConfirmed": u_confirmed,
+            "marriageEvent": marriage_meta_by_union.get(fid),
+        })
+
+    # Формирование персон (ArchiveProjection)
     persons = []
     for key, (row, layer, prefix, arts_map) in specs.items():
         branch, line = classify_branch(key)
@@ -1012,30 +1286,35 @@ def main():
             full_name = "Павленко Татьяна Викторовна"
             lat_name = "Tetiana Mykhailichenko"
 
+        name_parts = parse_person_name_fields(full_name, key)
         b_date = sanitize_pii(row.get("birth_estimate", ""))
         d_date = sanitize_pii(row.get("death_estimate", ""))
         place = sanitize_pii(row.get("places", ""))
         coords_info = resolve_coords(place)
+        is_living = row.get("living_status") in ("alive", "living")
 
         p_media = [m["id"] for m in media_items if key in m["personIds"]]
-        badges = []
-        occ = (row.get("occupation_or_status") or "").lower()
-        if "казак" in occ or "казач" in occ:
-            badges.append("Казак")
-        if "мещан" in occ:
-            badges.append("Мещанин")
-        if "крестьян" in occ:
-            badges.append("Крестьянин")
+        media_objs = [m for m in media_items if key in m["personIds"]]
+        estates = []
+        occ = sanitize_pii(row.get("occupation_or_status") or "")
+        occ_low = occ.lower()
+        if "казак" in occ_low or "казач" in occ_low:
+            estates.append("Казак")
+        if "мещан" in occ_low:
+            estates.append("Мещанин")
+        if "крестьян" in occ_low:
+            estates.append("Крестьянин")
         if key in ("M:P-0001", "M:P-0002", "M:P-0008", "M:P-0018", "M:P-0037", "T:P-0004"):
-            badges.append("ВОВ")
+            estates.append("Участник ВОВ")
         if key == "M:P-0037":
-            badges.append("2× Слава III")
-        if layer == 3 or key in ("M:P-0016", "T:P-0001"):
-            badges.append("ДНК-якорь")
+            estates.append("2× Орден Славы III ст.")
+        if layer == 3:
+            estates.append("ДНК-совпадение")
 
-        # Явно документированное место смерти (только при наличии прямой записи в источнике)
+        # Раздельные документированные места рождения и смерти
         explicit_birth_place = {
             "M:P-0001": "Уразово",
+            "M:P-0016": "г. Ворошиловград (Луганск)",
             "T:P-0002": "с. Хатнее Великобурлукского р-на Харьковской обл.",
             "T:P-0003": "с. Хатнее",
             "T:P-0005": "с. Хатнее (рождение); с. Ольховатка (регистрация)",
@@ -1050,7 +1329,9 @@ def main():
             "T:P-0005": "г. Ворошиловград",
         }
         birth_place = explicit_birth_place.get(key, place)
-        death_place = explicit_death_place.get(key, "")
+        death_place = "" if is_living else explicit_death_place.get(key, "")
+        birth_place_id = resolve_place_id(birth_place)
+        death_place_id = resolve_place_id(death_place) if death_place else None
 
         death_media_by_person = {
             "M:P-0003": media_by_filename.get("05-gravestone-timofey.jpg"),
@@ -1058,51 +1339,320 @@ def main():
             "M:P-0056": media_by_filename.get("FS-M-020_Frame861_FedotDeath1880.pdf"),
         }
 
+        def find_event_media(ev_yr, allow_photos=False):
+            if not ev_yr:
+                return []
+            yr_s = str(ev_yr)
+            matched = []
+            for m in media_objs:
+                if yr_s in (m.get("year") or ""):
+                    if allow_photos or m["type"] == "pdf" or m["folder"].startswith("FS-"):
+                        matched.append(m["id"])
+            return matched[:2]
+
+        b_yr = extract_year(b_date)
+        d_yr = extract_year(d_date)
+        birth_media = find_event_media(b_yr, allow_photos=False)
+        death_media = [death_media_by_person[key]] if death_media_by_person.get(key) else find_event_media(d_yr, allow_photos=False)
+
+        vital = {
+            "birth": {
+                "dateText": b_date,
+                "sortYear": b_yr,
+                "placeId": birth_place_id,
+                "placeName": birth_place,
+                "mediaId": birth_media[0] if birth_media else None,
+            } if (b_date or birth_place) else None,
+            "death": None if is_living else ({
+                "dateText": d_date,
+                "sortYear": d_yr,
+                "placeId": death_place_id,
+                "placeName": death_place,
+                "mediaId": death_media[0] if death_media else None,
+            } if (d_date or death_place) else None),
+        }
+
         events = []
         if b_date:
-            events.append({"type": "Рождение", "date": b_date, "place": birth_place})
-        if d_date:
-            death_ev = {"type": "Смерть", "date": d_date, "place": death_place}
-            if death_media_by_person.get(key):
-                death_ev["mediaId"] = death_media_by_person[key]
-            events.append(death_ev)
+            events.append({
+                "id": f"{key}:birth",
+                "type": "birth",
+                "title": "Рождение",
+                "dateText": b_date,
+                "sortYear": b_yr,
+                "placeId": birth_place_id,
+                "placeName": birth_place,
+                "mediaIds": birth_media,
+            })
+        if not is_living and d_date:
+            events.append({
+                "id": f"{key}:death",
+                "type": "death",
+                "title": "Смерть",
+                "dateText": d_date,
+                "sortYear": d_yr,
+                "placeId": death_place_id,
+                "placeName": death_place,
+                "mediaIds": death_media,
+            })
+
+        # Дополнительные жизненные события (человеческие названия без служебных шифров)
         if key == "M:P-0001":
-            events.append({"type": "Военная служба / Плен", "date": "1941–1945", "place": "Ярцево → Смоленск (Stalag 126)"})
+            events.append({
+                "id": f"{key}:ww2-capture",
+                "type": "ww2",
+                "title": "Пленение в районе г. Ярцево",
+                "dateText": "12.09.1941",
+                "sortYear": 1941,
+                "placeId": "yartsevo",
+                "placeName": "г. Ярцево, Смоленская обл.",
+                "mediaIds": find_event_media(1941, allow_photos=True),
+                "sourceRef": "ЦАМО / ОБД Мемориал",
+            })
+            events.append({
+                "id": f"{key}:ww2-camp",
+                "type": "ww2",
+                "title": "Лагерь военнопленных Stalag 126",
+                "dateText": "1941–1945",
+                "sortYear": 1942,
+                "placeId": "smolensk",
+                "placeName": "г. Смоленск (Stalag 126)",
+                "mediaIds": [],
+                "sourceRef": "ЦАМО ф. 8511 оп. 89630 д. 15",
+            })
+            events.append({
+                "id": f"{key}:res-voroshilovgrad",
+                "type": "residence",
+                "title": "Проживание после войны",
+                "dateText": "после 1945",
+                "sortYear": 1946,
+                "placeId": "lugansk",
+                "placeName": "г. Ворошиловград (Луганск)",
+                "mediaIds": [],
+            })
+        elif key == "M:P-0039":
+            events.append({
+                "id": f"{key}:res-voroshilovgrad",
+                "type": "residence",
+                "title": "Проживание в Ворошиловграде",
+                "dateText": "XX в.",
+                "sortYear": 1948,
+                "placeId": "lugansk",
+                "placeName": "г. Ворошиловград (Луганск)",
+                "mediaIds": [],
+            })
         elif key == "M:P-0037":
-            events.append({"type": "ВОВ / Разведка", "date": "20.09.1941 – 1945", "place": "Ленинградский фронт (2× Слава III)"})
+            events.append({
+                "id": f"{key}:ww2-service",
+                "type": "ww2",
+                "title": "Военная служба, разведка, два ордена Славы III степени",
+                "dateText": "20.09.1941 – 1945",
+                "sortYear": 1941,
+                "placeId": "veselovskoe",
+                "placeName": "с. Весёловское / д. Веселенькая, Луганская обл.",
+                "mediaIds": find_event_media(1941, allow_photos=True),
+                "sourceRef": "ЦАМО ВПП л. 3, 185, 197; наградной лист л. 96",
+            })
+            events.append({
+                "id": f"{key}:res-lugansk",
+                "type": "residence",
+                "title": "Послевоенное проживание на Луганщине",
+                "dateText": "после 1945",
+                "sortYear": 1948,
+                "placeId": "lugansk",
+                "placeName": "г. Луганск",
+                "mediaIds": [],
+            })
         elif key == "M:P-0052":
-            events.append({"type": "Брак", "date": "21.04.1896", "place": "д. Новый Злеев, Воскресенская ц."})
+            events.append({
+                "id": f"{key}:marriage",
+                "type": "marriage",
+                "title": "Венчание в Воскресенской церкви",
+                "dateText": "21.04.1896",
+                "sortYear": 1896,
+                "placeId": "novy_zleev",
+                "placeName": "д. Новый Злеев, Воскресенская церковь",
+                "mediaIds": find_event_media(1896),
+            })
         elif key == "M:P-0049":
-            events.append({"type": "Брак", "date": "24.05.1876", "place": "д. Новый Злеев, Воскресенская ц."})
+            events.append({
+                "id": f"{key}:marriage",
+                "type": "marriage",
+                "title": "Венчание в Воскресенской церкви",
+                "dateText": "24.05.1876",
+                "sortYear": 1876,
+                "placeId": "novy_zleev",
+                "placeName": "д. Новый Злеев, Воскресенская церковь",
+                "mediaIds": find_event_media(1876),
+            })
         elif key == "M:P-0054":
-            events.append({"type": "Брак", "date": "30.10.1883", "place": "д. Новый Злеев, Воскресенская ц."})
+            events.append({
+                "id": f"{key}:marriage",
+                "type": "marriage",
+                "title": "Венчание в Воскресенской церкви",
+                "dateText": "30.10.1883",
+                "sortYear": 1883,
+                "placeId": "novy_zleev",
+                "placeName": "д. Новый Злеев, Воскресенская церковь",
+                "mediaIds": find_event_media(1883),
+            })
+        elif key == "T:P-0002":
+            events.append({
+                "id": f"{key}:school",
+                "type": "education",
+                "title": "Окончание Хатнянской средней школы № 8",
+                "dateText": "25.05.1960",
+                "sortYear": 1960,
+                "placeId": "khatnee",
+                "placeName": "с. Хатнее, Харьковская обл.",
+                "mediaIds": [],
+            })
+            events.append({
+                "id": f"{key}:marriage",
+                "type": "marriage",
+                "title": "Брак с Виктором Васильевичем Павленко",
+                "dateText": "26.04.1962",
+                "sortYear": 1962,
+                "placeId": "lugansk",
+                "placeName": "г. Луганск",
+                "partnerId": "T:P-0003",
+                "mediaIds": [],
+            })
+        elif key == "T:P-0003":
+            events.append({
+                "id": f"{key}:marriage",
+                "type": "marriage",
+                "title": "Брак с Марией Григорьевной Яновской",
+                "dateText": "26.04.1962",
+                "sortYear": 1962,
+                "placeId": "lugansk",
+                "placeName": "г. Луганск",
+                "partnerId": "T:P-0002",
+                "mediaIds": [],
+            })
         elif key == "M:P-0002":
-            events.append({"type": "ВОВ / Эвакуация и служба", "date": "1941–1945", "place": "п. Веселенькая / г. Ворошиловград"})
+            events.append({
+                "id": f"{key}:ww2",
+                "type": "ww2",
+                "title": "Военная служба в 178-м орзоп и эвакуация",
+                "dateText": "1941–31.07.1945",
+                "sortYear": 1941,
+                "placeId": "veselenkoe",
+                "placeName": "с. Весёленькое / г. Ворошиловград",
+                "mediaIds": find_event_media(1941, allow_photos=True),
+            })
+            events.append({
+                "id": f"{key}:res-lugansk",
+                "type": "residence",
+                "title": "Проживание в Ворошиловграде",
+                "dateText": "после 1945",
+                "sortYear": 1946,
+                "placeId": "lugansk",
+                "placeName": "г. Ворошиловград (Луганск)",
+                "mediaIds": [],
+            })
         elif key == "T:P-0004":
-            events.append({"type": "ВОВ / Служба", "date": "1941–1945", "place": "Действующая армия (г. Харьков / с. Хатнее)"})
+            events.append({
+                "id": f"{key}:ww2",
+                "type": "ww2",
+                "title": "Служба в действующей армии в годы Великой Отечественной войны",
+                "dateText": "1941–1945",
+                "sortYear": 1941,
+                "placeId": "khatnee",
+                "placeName": "с. Хатнее / действующая армия",
+                "mediaIds": [],
+            })
         elif key == "M:P-0038":
-            events.append({"type": "Метрика / Семья", "date": "1912", "place": "д. Новый Злеев (казак, жена Екатерина Никифоровна)"})
-        elif key == "FAT:VOLKOV_PYOTR":
-            events.append({"type": "Боковой кандидат ВОВ", "date": "08.04.1922 / 1941–1945", "place": "г. Луганск, ул. Пролетарская 44 (Волков Виктор Петрович, родители Пётр и Дарья)"})
+            events.append({
+                "id": f"{key}:metric",
+                "type": "archive_mention",
+                "title": "Упоминание в метрической книге (казак д. Нового Злеева, с женой Екатериной Никифоровной)",
+                "dateText": "1912",
+                "sortYear": 1912,
+                "placeId": "novy_zleev",
+                "placeName": "д. Новый Злеев",
+                "mediaIds": find_event_media(1912),
+            })
         elif key == "FAT:YANOVSKY_STEPAN":
-            events.append({"type": "Архивное упоминание", "date": "28.03.1882", "place": "Св. Георгіївська ц. с. Ольховатка (Стефанъ Никифоровъ Яновскій)"})
-            events.append({"type": "Брак кластера", "date": "10.02.1930", "place": "с. Хатнє (73/106 № 9: Микола Дмитрович + Перерва Настя)"})
+            events.append({
+                "id": f"{key}:metric-1882",
+                "type": "archive_mention",
+                "title": "Восприемник в метрической книге Св.-Георгиевской церкви (Стефанъ Никифоровъ Яновскій)",
+                "dateText": "28.03.1882",
+                "sortYear": 1882,
+                "placeId": "olkhovatka",
+                "placeName": "с. Ольховатка, Св.-Георгиевская церковь",
+                "mediaIds": [media_by_filename["M064-j19-p108-alexandra-stefan-yanovsky-1920.jpg"]] if "M064-j19-p108-alexandra-stefan-yanovsky-1920.jpg" in media_by_filename else [],
+                "sourceRef": "ДАХО Ф. 40 оп. 128 д. 19 с. 108",
+            })
+            events.append({
+                "id": f"{key}:cluster-1930",
+                "type": "archive_mention",
+                "title": "Запись брака Миколы Дмитровича Яновского и Насти Степановны Перервы",
+                "dateText": "10.02.1930",
+                "sortYear": 1930,
+                "placeId": "khatnee",
+                "placeName": "с. Хатнее",
+                "mediaIds": find_event_media(1930),
+                "sourceRef": "ДАХО Р-6531 73/106 № 9",
+            })
         elif key == "FAT:MAZIY_KALINA":
-            events.append({"type": "Брак кластера", "date": "30.04.1930", "place": "с. Хатнє (73/106 № 11: Мазій Тимофій + Неділька Ніна)"})
-        if occ and not any(e["type"] == "Сословие / род занятий" for e in events):
-            events.append({"type": "Сословие / род занятий", "date": b_date or d_date or "XIX–XX в.", "place": sanitize_pii(row.get("occupation_or_status") or "")})
-        if place and not events:
-            events.append({"type": "Проживание / привязка", "date": "Уточняется", "place": place})
+            events.append({
+                "id": f"{key}:cluster-1930",
+                "type": "archive_mention",
+                "title": "Запись брака Тимофея Емельяновича Мазия и Нины Филипповны Недилько",
+                "dateText": "30.04.1930",
+                "sortYear": 1930,
+                "placeId": "khatnee",
+                "placeName": "с. Хатнее",
+                "mediaIds": find_event_media(1930),
+                "sourceRef": "ДАХО Р-6531 73/106 № 11",
+            })
+        if occ and not key.startswith("FAT:") and not key.startswith("DNA:") and not any(e["type"] == "occupation" for e in events):
+            events.append({
+                "id": f"{key}:occupation",
+                "type": "occupation",
+                "title": occ,
+                "dateText": b_date or d_date or "XIX–XX в.",
+                "sortYear": b_yr or d_yr,
+                "placeId": birth_place_id,
+                "placeName": birth_place or place,
+                "mediaIds": [],
+            })
+        if not events and (place or key.startswith("FAT:")):
+            ev_pid = resolve_place_id(place)
+            events.append({
+                "id": f"{key}:origin",
+                "type": "residence",
+                "title": "Документальная привязка к приходу / селу",
+                "dateText": "XIX в." if key.startswith("FAT:") else "Уточняется",
+                "sortYear": 1850 if key.startswith("FAT:") else None,
+                "placeId": ev_pid,
+                "placeName": place,
+                "mediaIds": [],
+            })
+
+        bio_full, short_bio, r_notes = build_short_bio_and_notes(
+            key, row, layer, arts_map, prefix, estates,
+            b_date, birth_place, d_date, death_place,
+            media_count=len(p_media), t_arts=t_arts,
+        )
 
         persons.append({
             "id": key,
             "fullName": full_name,
+            "givenName": name_parts["givenName"],
+            "patronymic": name_parts["patronymic"],
+            "surname": name_parts["surname"],
+            "maidenSurname": name_parts["maidenSurname"],
+            "alternateNames": name_parts["alternateNames"],
             "latName": lat_name,
+            "sex": guess_gender(key),
             "gender": guess_gender(key),
             "birthDate": b_date,
-            "deathDate": d_date,
-            "birthYear": extract_year(b_date),
-            "deathYear": extract_year(d_date),
+            "deathDate": "" if is_living else d_date,
+            "birthYear": b_yr,
+            "deathYear": None if is_living else d_yr,
             "place": place,
             "birthPlace": birth_place,
             "deathPlace": death_place,
@@ -1112,108 +1662,89 @@ def main():
             "line": line,
             "isCandidateBridge": False,
             "mergedIds": ["M:P-0015", "M:P-0037"] if key == "M:P-0037" else [key],
-            "isLiving": row.get("living_status") in ("alive", "living"),
-            "badges": badges,
+            "isLiving": is_living,
+            "estates": estates,
+            "badges": estates,
             "portraitUrl": portrait_by_person.get(key),
+            "shortBio": sanitize_pii(short_bio),
+            "vital": vital,
             "events": events,
+            "researchNotes": r_notes,
             "mediaIds": p_media,
             "sourceIds": [x.strip() for x in row.get("source_artifact_ids", "").split(";") if x.strip()],
-            "bio": build_human_bio(key, row, layer, arts_map, prefix, media_count=len(p_media), t_arts=t_arts),
+            "bio": bio_full,
             "fatherId": rel_map[key]["fatherId"],
             "motherId": rel_map[key]["motherId"],
             "spouseIds": rel_map[key]["spouseIds"],
             "childrenIds": rel_map[key]["childrenIds"],
         })
 
-    # 24 географические точки с разделением: ancestral (жизнь/приходы), ww2 (фронт/плен), archive (архивы/губернии)
-    places_catalog = [
-        ("Уразово", 50.0750, 38.0400, "Валуйский уезд, Воронежская губ.", "mikhailichenko", "ancestral", ["уразов"], [],
-         "Родовое гнездо Михайличенко, Кобыляцких и Сильченко."),
-        ("Новый Злеев", 51.7086, 30.8925, "Городнянский уезд, Черниговская губ.", "volkova_bovda", "ancestral", ["новый злеев", "нового злеева"], [],
-         "Воскресенская церковь; казачий род Бовды (метрики 1875–1919). Ранний исторический контекст сотни (прямая связь до Никифора ~1820-х не доказана): акты 1587/1672/1712/1724, Васко Бовда (1696), Гаврило Бовда (05.06.1726, ЦДІАК 57-1-8, арк. 219), Тимох Бовда (20.12.1784)."),
-        ("Малый Злеев", 51.7105, 30.8880, "Репкинский р-н, Черниговская обл.", "volkova_bovda", "ancestral", ["малый злеев", "малого злеева"], [],
-         "Место рождения Алексея Федотовича Бовды (1922)."),
-        ("Великий Злеев", 51.7167, 30.9167, "Городнянский уезд, Черниговская губ.", "volkova_bovda", "ancestral", ["великий злеев"], [],
-         "Соседнее село прихода Злеева (в 1729–1730 гг. — Велике Злієве)."),
-        ("Хатнее", 50.1056, 37.5472, "Волчанский уезд, Харьковская губ.", "pavlenko_maziy", "ancestral", ["хатне", "хатнє", "хатная", "хатняя"], [],
-         "Справка Филарета (1857): основано ок. 1680 г. (Донцы-Захаржевские → Зарудные), 1-й Успенский храм 1706 г., каменный Духо-Сошественский храм 1790–1799 гг."),
-        ("Ольховатка", 50.1852, 37.5181, "Волчанский уезд, Харьковская губ.", "groza_yanovsky", "ancestral", ["ольховат", "вільхуват"], [],
-         "Св.-Георгиевская церковь; регистрация рождения Елены Тихоновны Яновской (1916) и метрики клана."),
-        ("Рогозянка", 50.0400, 37.2500, "Волчанский уезд, Харьковская губ.", "groza_yanovsky", "ancestral", ["рогозянк"], [],
-         "Приход Духо-Сошественской церкви с. Хатнее (Филарет, 1857). Зафиксированы Леонтій Максимовъ и Игнатій Емельяновъ Гроза (1811/1818)."),
-        ("Лопатина", 51.6333, 30.8333, "Черниговская губ.", "volkova_bovda", "ancestral", ["лопатин"], [],
-         "Контекстный кластер Бовд XVIII в. (исповедные росписи 1760/1767 гг.: Симонъ Бовда, Іосифъ Романовъ Бовда)."),
-        ("Весёленькое", 48.6272, 39.4611, "Славяносербский уезд / Луганская обл.", "volkova_bovda", "ancestral", ["веселеньк", "весёленьк"], [],
-         "Место рождения Елены Петровны Волковой (1926) и предвоенного проживания семьи."),
-        ("Веселовское", 48.6100, 39.1500, "Александровский р-н, Луганская обл.", "volkova_bovda", "ancestral", ["веселовск", "весёловск"], [],
-         "Место призыва Алексея Федотовича Бовды (1941, ВПП л. 3)."),
-        ("Вергунка", 48.6131, 39.4136, "Славяносербский уезд", "volkova_bovda", "ancestral", ["вергунк"], [],
-         "Георгиевская церковь — приход с. Весёленькое (ДАЛуО ф. 126)."),
-        ("Луганск", 48.5740, 39.3078, "Луганская обл. (Ворошиловград)", "both", "ancestral", ["луганск", "ворошиловград"], [],
-         "Точка схождения семейных линий в XX веке."),
-        ("Андреевка", 49.5333, 36.6333, "Балаклейский р-н, Харьковская обл.", "dna", "ancestral", ["андреевк", "андріївк"], [],
-         "Род Чаговцов (с 1685) в дереве ДНК-матча Анны Островской."),
-        ("Большая Макеевка", 48.0478, 37.9258, "Донбасс", "mikhailichenko", "ancestral", ["макеевк"], [],
-         "Ветка Кобыляцких с 1742 г. (дерево MyHeritage 4557896)."),
-        ("Сватово", 49.4086, 38.1619, "Луганская обл.", "mikhailichenko", "ancestral", ["сватов"], [],
-         "Репрессированные Кобыляцкие («Реабілітовані історією»)."),
-        ("Красный Луч", 48.1372, 38.9219, "Луганская обл.", "mikhailichenko", "ancestral", ["красный луч"], [],
-         "Репрессированные Сильченко («Реабілітовані історією»)."),
-        ("Троицкое", 49.9036, 38.3025, "Луганская обл.", "mikhailichenko", "ancestral", ["троицк"], [],
-         "Ветка Сильченко рядом с Уразово."),
-        ("Ярцево", 55.0667, 32.6964, "Смоленская обл.", "mikhailichenko", "ww2", ["ярцев"], ["M:P-0001"],
-         "Район пленения Николая Григорьевича Михайличенко (12.09.1941)."),
-        ("Смоленск (Stalag 126)", 54.7826, 32.0453, "Смоленская обл.", "mikhailichenko", "ww2", ["смоленск", "stalag 126"], ["M:P-0001"],
-         "Лагерь военнопленных Stalag 126 (Николай Михайличенко, подтверждено по ОБД / ЦАМО)."),
-        ("Харьков", 49.9935, 36.2304, "Харьковская обл.", "pavlenko_maziy", "archive", ["г. харьков"], [],
-         "ДАХО — архивное хранение метрик Хатнего и Волчанска (ф. 40, ф. 31, Р-6531). По данным ВОВ также упоминаются T:P-0004 и T:P-0012."),
-        ("Киев", 50.4501, 30.5234, "Киевская обл.", "both", "archive", ["г. киев"], [],
-         "ЦДІАК України — фонды Любецкой сотни и Черниговского полка (ф. 51, ф. 57)."),
-        ("Чернигов", 51.4982, 31.2893, "Черниговская обл.", "volkova_bovda", "archive", ["г. чернигов"], [],
-         "ДАЧгО — архивное хранение метрик и ревизий Злеева (ф. 679, ф. 132)."),
-        ("Воронеж", 51.6755, 39.2089, "Воронежская обл.", "mikhailichenko", "archive", [], [],
-         "ГАВО — архивное хранение ревизских сказок сл. Уразово (ф. И-18). Сами предки жили в сл. Уразово Валуйского уезда Воронежской губ."),
-        ("Валуйки", 50.2100, 38.1000, "Белгородская обл.", "mikhailichenko", "archive", ["г. валуйки"], [],
-         "Уездный административный центр Валуйского уезда для сл. Уразово."),
-    ]
-    persons_by_id_map = {p["id"]: p for p in persons}
-    map_points = []
-    for pname, lat, lon, jur, br, kind, match_tokens, extra_pids, desc in places_catalog:
-        linked_ids = []
-        seen_pid = set()
-        for pid in extra_pids:
-            if pid in persons_by_id_map and pid not in seen_pid:
-                linked_ids.append(pid)
-                seen_pid.add(pid)
-        if match_tokens:
-            for p in persons:
-                if p["id"] in seen_pid:
-                    continue
-                pl = " ".join(
-                    filter(None, [p.get("place", ""), p.get("birthPlace", ""), p.get("deathPlace", "")])
-                ).lower()
-                if any(tok in pl for tok in match_tokens):
-                    linked_ids.append(p["id"])
-                    seen_pid.add(p["id"])
-        linked_persons = [
-            {"id": pid, "fullName": persons_by_id_map[pid]["fullName"]}
-            for pid in linked_ids
-        ]
-        map_points.append({
+    # 2. Реляционные места (ArchivePlace[]) и реальные PlaceOccurrence[] строго из events[]
+    places_by_id = {}
+    places = []
+    for pl_id, pname, lat, lon, jur, br, pkind, _, desc in PLACES_SPECS:
+        obj = {
+            "id": pl_id,
             "name": pname,
             "lat": lat,
             "lon": lon,
             "jurisdiction": jur,
             "branch": br,
-            "kind": kind,
+            "kind": pkind,
             "description": desc,
-            "persons": linked_persons,
-        })
+            "occurrences": [],
+            "persons": [],
+            "mediaCount": 0,
+        }
+        places_by_id[pl_id] = obj
+        places.append(obj)
+
+    for p in persons:
+        seen_for_place = set()
+        for ev in p["events"]:
+            pl_id = ev.get("placeId")
+            if not pl_id or pl_id not in places_by_id:
+                continue
+            target_place = places_by_id[pl_id]
+            target_place["occurrences"].append({
+                "personId": p["id"],
+                "personName": p["fullName"],
+                "eventTitle": ev["title"],
+                "eventType": ev["type"],
+                "dateText": ev["dateText"],
+                "sortYear": ev["sortYear"],
+                "mediaId": ev["mediaIds"][0] if ev["mediaIds"] else None,
+            })
+            if (pl_id, p["id"]) not in seen_for_place:
+                seen_for_place.add((pl_id, p["id"]))
+                target_place["persons"].append({"id": p["id"], "fullName": p["fullName"]})
+
+    # Сортируем occurrences по году и считаем реальное число медиа по связанным персонам
+    for pl in places:
+        pl["occurrences"].sort(key=lambda x: x["sortYear"] if x["sortYear"] is not None else 9999)
+        p_ids = {x["id"] for x in pl["persons"]}
+        doc_ids = {m["id"] for m in media_items if any(pid in p_ids for pid in m["personIds"])}
+        pl["mediaCount"] = len(doc_ids)
+
+    map_points = [
+        {
+            "id": pl["id"],
+            "name": pl["name"],
+            "lat": pl["lat"],
+            "lon": pl["lon"],
+            "jurisdiction": pl["jurisdiction"],
+            "branch": pl["branch"],
+            "kind": "ancestral" if pl["kind"] == "life" else pl["kind"],
+            "description": pl["description"],
+            "persons": pl["persons"],
+        }
+        for pl in places
+    ]
 
     migrations = [
-        {"from": [50.0750, 38.0400], "to": [48.5740, 39.3078], "label": "Михайличенко: Уразово → Луганск", "color": "#2563eb", "kind": "ancestral"},
-        {"from": [51.7086, 30.8925], "to": [48.6100, 39.1500], "label": "Казаки Бовда: Новый Злеев → Веселовское → Луганск", "color": "#2563eb", "kind": "ancestral"},
-        {"from": [50.1056, 37.5472], "to": [48.5740, 39.3078], "label": "Павленко / Яновские: Хатнее → Луганск", "color": "#2563eb", "kind": "ancestral"},
+        {"from": [50.0750, 38.0400], "to": [48.5740, 39.3078], "label": "Михайличенко: Уразово → Луганск", "color": "#2563eb", "kind": "life"},
+        {"from": [51.7086, 30.8925], "to": [48.6100, 39.1500], "label": "Казаки Бовда: Новый Злеев → Веселовское → Луганск", "color": "#2563eb", "kind": "life"},
+        {"from": [50.1056, 37.5472], "to": [48.5740, 39.3078], "label": "Павленко / Яновские: Хатнее → Луганск", "color": "#2563eb", "kind": "life"},
         {"from": [55.0667, 32.6964], "to": [54.7826, 32.0453], "label": "ВОВ 1941: Ярцево → Смоленск (Stalag 126)", "color": "#64748b", "kind": "ww2"},
     ]
 
@@ -1332,8 +1863,11 @@ def main():
             "totalScans": len(media_items),
             "activeRequests": sum(1 for r in archive_requests if r["status"] in ("sent", "sent_unblocked", "sent_waiting", "confirmed_in_queue")),
             "mapPoints": len(map_points),
+            "lifePlaces": sum(1 for pl in places if pl["kind"] == "life"),
         },
         "persons": persons,
+        "unions": unions,
+        "places": places,
         "media": media_items,
         "mapPoints": map_points,
         "migrations": migrations,
@@ -1346,7 +1880,7 @@ def main():
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"Generated {OUT_JSON}: {len(persons)} persons, {len(media_items)} media, {len(map_points)} mapPoints, {len(archive_requests)} requests.")
+    print(f"Generated ArchiveProjection {OUT_JSON}: {len(persons)} persons, {len(unions)} unions, {len(places)} places, {len(media_items)} media.")
 
 
 if __name__ == "__main__":
