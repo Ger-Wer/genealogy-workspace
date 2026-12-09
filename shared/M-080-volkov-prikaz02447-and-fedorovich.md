@@ -146,4 +146,4 @@ URL: https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz74995125/
 - Книга Памяти, Пётр Фёдорович 1903, с. Веретье: https://pamyat-naroda.ru/heroes/memorial-chelovek_pechatnoi_knigi_pamyati402449917/
 
 ---
-*Отчёт M-080. Хэш коммита: [будет внесён поправкой после пуша].*
+*Отчёт M-080. Хэш коммита отчёта: `43e6272`. Хэш коммита сканов: `56b0cb4`.*
