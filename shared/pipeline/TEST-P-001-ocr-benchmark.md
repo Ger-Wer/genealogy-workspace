@@ -2,7 +2,7 @@
 
 **(a) Прямое зрение: ДА** — изображения JPG/PNG читаются визуально, полный кадр и кропы.
 **(b) Bash/Python/PIL: ДА** — `python3` 3.12, `Pillow` 13.0.0, `numpy` 2.5.4; **tesseract НЕ установлен** и `pytesseract` отсутствует (проверено `which tesseract` → not found), т.е. OCR-движка нет, только ручное чтение + собственные кропы/маски в PIL.
-**(c) `git commit` / `git push origin main`: ДА, разрешены** — проверено фактически: `git commit` выполнен (60740fa), `git push --dry-run origin main` принят сервером (`4827b35..60740fa  main -> main`), т.е. права на запись в `origin/main` есть; сам `push` выполнен следующим шагом (полный `git clone` невозможен из‑за HTTP 413 — репозиторий ≈ 420 МБ, использован partial clone `--filter=blob:none` + sparse checkout, пуш из такого клона поддерживается).
+**(c) `git commit` / `git push origin main`: ДА, разрешены** — проверено фактически: `git commit` выполнен, `git push --dry-run origin main` принят сервером (`4827b35..<новый коммит> main -> main`), т.е. права на запись в `origin/main` есть; реальный `git push origin main` прошёл успешно (`4827b35..ac4fd09`). Полный `git clone` невозможен из‑за HTTP 413 — репозиторий ≈ 420 МБ, поэтому использован partial clone `--filter=blob:none` + sparse checkout; пуш из такого клона поддерживается и сработал.
 
 Режим: BLIND TEST — работа только с 4 указанными JPG. Ни один `.md`, `.csv`, `.json`, `.ged`, `.py` файл репозитория не открывался и не читался; поиск файла №4 выполнен только по имени (`git ls-tree -r --name-only HEAD | grep …`, затем `find`-аналог), содержимое посторонних файлов не смотрелось. Существующие файлы репозитория не изменялись.
 
