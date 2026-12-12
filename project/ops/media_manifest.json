@@ -3512,5 +3512,61 @@
     "url": "/media/M-075-commons/M075-volkov-vasily-petrovich-upk-p1.jpg",
     "size": 144886,
     "ext": ".jpg"
+  },
+  {
+    "filename": "M076-volkov-petr-georgievich-dopolnitelnoe-donesenie-p8.jpg",
+    "folder": "M-076-volkov-veselenkaya-pamyat-naroda",
+    "rel": "M-076-volkov-veselenkaya-pamyat-naroda/M076-volkov-petr-georgievich-dopolnitelnoe-donesenie-p8.jpg",
+    "url": "/media/M-076-volkov-veselenkaya-pamyat-naroda/M076-volkov-petr-georgievich-dopolnitelnoe-donesenie-p8.jpg",
+    "size": 182690,
+    "ext": ".jpg"
+  },
+  {
+    "filename": "M076-volkov-petr-georgievich-kniga-pamyati-p324.png",
+    "folder": "M-076-volkov-veselenkaya-pamyat-naroda",
+    "rel": "M-076-volkov-veselenkaya-pamyat-naroda/M076-volkov-petr-georgievich-kniga-pamyati-p324.png",
+    "url": "/media/M-076-volkov-veselenkaya-pamyat-naroda/M076-volkov-petr-georgievich-kniga-pamyati-p324.png",
+    "size": 739576,
+    "ext": ".png"
+  },
+  {
+    "filename": "M078-barnaul-donesenie-p2.jpg",
+    "folder": "M-078-volkov-rvk-clean-and-227sd",
+    "rel": "M-078-volkov-rvk-clean-and-227sd/M078-barnaul-donesenie-p2.jpg",
+    "url": "/media/M-078-volkov-rvk-clean-and-227sd/M078-barnaul-donesenie-p2.jpg",
+    "size": 258414,
+    "ext": ".jpg"
+  },
+  {
+    "filename": "M078-kazan-vpp-saratov-p2.jpg",
+    "folder": "M-078-volkov-rvk-clean-and-227sd",
+    "rel": "M-078-volkov-rvk-clean-and-227sd/M078-kazan-vpp-saratov-p2.jpg",
+    "url": "/media/M-078-volkov-rvk-clean-and-227sd/M078-kazan-vpp-saratov-p2.jpg",
+    "size": 659633,
+    "ext": ".jpg"
+  },
+  {
+    "filename": "M080-prikaz-02447-p12-entry66.jpg",
+    "folder": "M-080-volkov-prikaz02447-and-fedorovich",
+    "rel": "M-080-volkov-prikaz02447-and-fedorovich/M080-prikaz-02447-p12-entry66.jpg",
+    "url": "/media/M-080-volkov-prikaz02447-and-fedorovich/M080-prikaz-02447-p12-entry66.jpg",
+    "size": 395394,
+    "ext": ".jpg"
+  },
+  {
+    "filename": "M080-prikaz-02447-p13-entries67-72.jpg",
+    "folder": "M-080-volkov-prikaz02447-and-fedorovich",
+    "rel": "M-080-volkov-prikaz02447-and-fedorovich/M080-prikaz-02447-p13-entries67-72.jpg",
+    "url": "/media/M-080-volkov-prikaz02447-and-fedorovich/M080-prikaz-02447-p13-entries67-72.jpg",
+    "size": 406172,
+    "ext": ".jpg"
+  },
+  {
+    "filename": "M080-kniga-pamyati-p102-petr-fedorovich-1903.png",
+    "folder": "M-080-volkov-prikaz02447-and-fedorovich",
+    "rel": "M-080-volkov-prikaz02447-and-fedorovich/M080-kniga-pamyati-p102-petr-fedorovich-1903.png",
+    "url": "/media/M-080-volkov-prikaz02447-and-fedorovich/M080-kniga-pamyati-p102-petr-fedorovich-1903.png",
+    "size": 824447,
+    "ext": ".png"
   }
 ]

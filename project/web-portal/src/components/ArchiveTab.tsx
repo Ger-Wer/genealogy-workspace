@@ -11,23 +11,91 @@ interface ArchiveTabProps {
 type MediaKindTab = 'all' | 'annotated' | 'images' | 'pdfs';
 
 const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
-  sent: { label: 'Отправлено', cls: 'bg-[#eff6ff] text-[#2563eb] border border-[#bfdbfe]' },
-  sent_unblocked: { label: 'Разблокировано', cls: 'bg-[#eff6ff] text-[#2563eb] border border-[#bfdbfe]' },
-  sent_waiting: { label: 'Ждёт ответа', cls: 'bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]' },
-  confirmed_in_queue: { label: 'В очереди архива', cls: 'bg-[#f5f5f7] text-[#374151] border border-[#e5e7eb]' },
-  paused_payment_sanctions: { label: 'На паузе (оплата РФ)', cls: 'bg-[#f5f5f7] text-[#4b5563] border border-[#e5e7eb]' },
-  deferred_until_zleev_m012: { label: 'Отложено', cls: 'bg-[#f5f5f7] text-[#6b7280] border border-[#e5e7eb]' },
-  replied_negative: { label: 'Отрицательный ответ', cls: 'bg-[#f3f4f6] text-[#4b5563] border border-[#e5e7eb]' },
-  replied_formal: { label: 'Формальный ответ', cls: 'bg-[#f3f4f6] text-[#4b5563] border border-[#e5e7eb]' },
-  closed_negative: { label: 'Закрыто', cls: 'bg-[#f3f4f6] text-[#4b5563] border border-[#e5e7eb]' },
-  closed_suspended: { label: 'Приостановлено', cls: 'bg-[#f3f4f6] text-[#4b5563] border border-[#e5e7eb]' },
+  draft_ready: {
+    label: 'Готов к отправке',
+    cls: 'bg-[#eff6ff] dark:bg-blue-950/60 text-[#1d4ed8] dark:text-blue-300 border border-[#bfdbfe] dark:border-blue-500/40',
+  },
+  paused_payment_sanctions: {
+    label: 'Приоритет · пауза оплаты',
+    cls: 'bg-[#fffbeb] dark:bg-amber-950/50 text-[#b45309] dark:text-amber-300 border border-[#fde68a] dark:border-amber-500/40',
+  },
+  sent: {
+    label: 'Отправлено',
+    cls: 'bg-[#f0f9ff] dark:bg-sky-950/50 text-[#0369a1] dark:text-sky-300 border border-[#bae6fd] dark:border-sky-500/40',
+  },
+  sent_unblocked: {
+    label: 'Отправлено · в работе',
+    cls: 'bg-[#f0f9ff] dark:bg-sky-950/50 text-[#0369a1] dark:text-sky-300 border border-[#bae6fd] dark:border-sky-500/40',
+  },
+  sent_waiting: {
+    label: 'Ожидает ответа',
+    cls: 'bg-[#eff6ff] dark:bg-blue-950/60 text-[#2563eb] dark:text-blue-300 border border-[#bfdbfe] dark:border-blue-500/40',
+  },
+  confirmed_in_queue: {
+    label: 'В очереди архива',
+    cls: 'bg-[#f0fdf4] dark:bg-emerald-950/50 text-[#15803d] dark:text-emerald-300 border border-[#bbf7d0] dark:border-emerald-500/40',
+  },
+  frozen_paper_only: {
+    label: 'Заморожен (только бумага)',
+    cls: 'bg-[#f8fafc] dark:bg-slate-900 text-[#64748b] dark:text-slate-400 border border-[#e2e8f0] dark:border-slate-700',
+  },
+  closed_negative: {
+    label: 'Закрыт (нет сведений)',
+    cls: 'bg-[#f3f4f6] dark:bg-zinc-900 text-[#4b5563] dark:text-zinc-400 border border-[#e5e7eb] dark:border-zinc-700',
+  },
+  closed_suspended: {
+    label: 'Закрыт (архив приостановлен)',
+    cls: 'bg-[#f3f4f6] dark:bg-zinc-900 text-[#6b7280] dark:text-zinc-400 border border-[#e5e7eb] dark:border-zinc-700',
+  },
+};
+
+const CLOSED_OR_FROZEN_STATUSES = new Set([
+  'frozen_paper_only',
+  'closed_negative',
+  'closed_suspended',
+  'replied_negative',
+  'replied_formal',
+  'deferred_until_zleev_m012',
+]);
+
+const REQUEST_PRIORITY: Record<string, number> = {
+  draft_ready: 0,
+  paused_payment_sanctions: 1,
+  sent_unblocked: 2,
+  sent_waiting: 3,
+  confirmed_in_queue: 4,
+  sent: 5,
+  frozen_paper_only: 10,
+  closed_negative: 11,
+  closed_suspended: 12,
 };
 
 export function ArchiveTab({ data, archivistMode, onOpenMedia }: ArchiveTabProps) {
   const [folderFilter, setFolderFilter] = useState<string>('ALL');
   const [kindTab, setKindTab] = useState<MediaKindTab>('all');
   const [scanQuery, setScanQuery] = useState('');
+  const [showClosedRequests, setShowClosedRequests] = useState(false);
   const [negOpen, setNegOpen] = useState(false);
+
+  const sortedRequests = useMemo(() => {
+    const reqNum = (id: string) => {
+      const m = id.match(/\d+/);
+      return m ? Number(m[0]) : 999;
+    };
+    const compareReq = (a: (typeof data.archiveRequests)[number], b: (typeof data.archiveRequests)[number]) => {
+      const ra = REQUEST_PRIORITY[a.status] ?? 9;
+      const rb = REQUEST_PRIORITY[b.status] ?? 9;
+      if (ra !== rb) return ra - rb;
+      // Для статуса 'sent' (РГВА REQ-0015 vs Дрезден REQ-0013) ставим живой РГВА раньше Дрездена
+      if (a.status === 'sent' && b.status === 'sent') {
+        return reqNum(b.reqId) - reqNum(a.reqId);
+      }
+      return reqNum(a.reqId) - reqNum(b.reqId);
+    };
+    const active = data.archiveRequests.filter((r) => !CLOSED_OR_FROZEN_STATUSES.has(r.status)).sort(compareReq);
+    const archived = data.archiveRequests.filter((r) => CLOSED_OR_FROZEN_STATUSES.has(r.status)).sort(compareReq);
+    return { active, archived, visible: showClosedRequests ? [...active, ...archived] : active };
+  }, [data.archiveRequests, showClosedRequests]);
 
   const folders = useMemo(() => {
     const set = new Set(data.media.map((m) => m.folder));
@@ -182,24 +250,42 @@ export function ArchiveTab({ data, archivistMode, onOpenMedia }: ArchiveTabProps
         )}
       </section>
 
-      {/* Трекер запросов и журнал проверенных тупиков — только в Режиме архивариуса */}
-      {archivistMode ? (
-        <>
-          <section className="space-y-4">
-        <div>
-          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text)] tabular-nums">
-            Трекер архивных запросов ({data.archiveRequests.length})
-          </h2>
-          <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5">
-            Статус официальных обращений в государственные и военные архивы с контрольными датами.
-          </p>
+      {/* Трекер архивных запросов (по умолчанию показывает 11 активных и готовых) */}
+      <section className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text)] tabular-nums">
+              {showClosedRequests
+                ? `Архивные запросы (${sortedRequests.visible.length})`
+                : `Активные запросы (${sortedRequests.active.length})`}
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5">
+              Готовые черновики, приоритеты и отправленные обращения в государственные и военные архивы.
+            </p>
+          </div>
+          {sortedRequests.archived.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowClosedRequests((v) => !v)}
+              aria-pressed={showClosedRequests}
+              className={`self-start sm:self-auto rounded-full px-3.5 py-1.5 text-xs font-medium tabular-nums transition cursor-pointer border ${
+                showClosedRequests
+                  ? 'bg-[#eff6ff] dark:bg-blue-950/60 text-[#2563eb] dark:text-blue-300 border-[#bfdbfe] dark:border-blue-500/40'
+                  : 'bg-[var(--surface)] text-[var(--muted)] border-[var(--border)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]'
+              }`}
+            >
+              {showClosedRequests
+                ? `Скрыть закрытые и замороженные (${sortedRequests.archived.length})`
+                : `Показать закрытые и замороженные (${sortedRequests.archived.length})`}
+            </button>
+          )}
         </div>
 
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead className="bg-[var(--surface-2)] text-[var(--muted)] border-b border-[var(--border)]">
               <tr>
-                <th className="px-4 py-3 font-semibold">ID</th>
+                {archivistMode && <th className="px-4 py-3 font-semibold">ID</th>}
                 <th className="px-4 py-3 font-semibold">Архив</th>
                 <th className="px-4 py-3 font-semibold">Целевые персоны / Цель</th>
                 <th className="px-4 py-3 font-semibold">Статус</th>
@@ -207,18 +293,26 @@ export function ArchiveTab({ data, archivistMode, onOpenMedia }: ArchiveTabProps
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border)]">
-              {data.archiveRequests.map((req) => {
+              {sortedRequests.visible.map((req) => {
+                const isFrozenOrClosed = CLOSED_OR_FROZEN_STATUSES.has(req.status);
                 const st = STATUS_BADGE[req.status] || {
-                  label: req.status,
+                  label: archivistMode ? req.status : 'В работе',
                   cls: 'bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)]',
                 };
                 return (
-                  <tr key={req.reqId} className="hover:bg-[var(--surface-2)]/50 transition">
-                    <td className="px-4 py-3 font-mono font-semibold whitespace-nowrap">{req.reqId}</td>
+                  <tr
+                    key={req.reqId}
+                    className={`hover:bg-[var(--surface-2)]/50 transition ${isFrozenOrClosed ? 'opacity-75' : ''}`}
+                  >
+                    {archivistMode && (
+                      <td className="px-4 py-3 font-mono font-semibold whitespace-nowrap">{req.reqId}</td>
+                    )}
                     <td className="px-4 py-3 font-medium whitespace-nowrap">{req.archive}</td>
                     <td className="px-4 py-3 min-w-[260px]">
                       <div className="font-medium text-[var(--text)]">{req.targetPersons}</div>
-                      <div className="text-[var(--muted)] mt-0.5">{req.lastReplySummary || req.purpose}</div>
+                      <div className="text-[var(--muted)] mt-0.5">
+                        {archivistMode ? (req.lastReplySummary || req.purpose) : req.purpose}
+                      </div>
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium ${st.cls}`}>
@@ -226,7 +320,7 @@ export function ArchiveTab({ data, archivistMode, onOpenMedia }: ArchiveTabProps
                       </span>
                     </td>
                     <td className="px-4 py-3 tabular-nums text-[var(--muted)] whitespace-nowrap">
-                      {req.nextCheckDate || '—'}
+                      {!req.nextCheckDate || req.nextCheckDate === 'none' ? '—' : req.nextCheckDate}
                     </td>
                   </tr>
                 );
@@ -236,46 +330,46 @@ export function ArchiveTab({ data, archivistMode, onOpenMedia }: ArchiveTabProps
         </div>
       </section>
 
-      {/* Свёрнутый справочник проверенных тупиков */}
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
-        <button
-          type="button"
-          onClick={() => setNegOpen((v) => !v)}
-          className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left hover:bg-[var(--surface-2)]/60 transition cursor-pointer"
-        >
-          <div className="flex items-center gap-2.5">
-            <ShieldX className="w-5 h-5 text-[var(--muted)]" aria-hidden="true" />
-            <div>
-              <h2 className="text-base sm:text-lg font-semibold text-[var(--text)] tabular-nums">
-                Проверенные тупики (Negative Proofs) — {data.negativeProofs.length}
-              </h2>
-              <p className="text-xs text-[var(--muted)]">
-                Гипотезы и фонды, которые уже проверены документально и исключены из поиска
-              </p>
-            </div>
-          </div>
-          {negOpen ? <ChevronDown className="w-5 h-5 text-[var(--muted)]" /> : <ChevronRight className="w-5 h-5 text-[var(--muted)]" />}
-        </button>
-
-        {negOpen && (
-          <div className="border-t border-[var(--border)] divide-y divide-[var(--border)]">
-            {data.negativeProofs.map((np) => (
-              <div key={np.code} className="px-5 py-3.5 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-baseline gap-2">
-                <span className="font-mono text-xs font-semibold text-[var(--muted)] shrink-0 w-44">{np.code}</span>
-                <div>
-                  <div className="font-semibold text-[var(--text)]">{np.title}</div>
-                  <div className="text-[var(--muted)] mt-0.5">{np.result}</div>
-                </div>
+      {/* Журнал проверенных тупиков — только в Режиме архивариуса */}
+      {archivistMode ? (
+        <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setNegOpen((v) => !v)}
+            className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left hover:bg-[var(--surface-2)]/60 transition cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5">
+              <ShieldX className="w-5 h-5 text-[var(--muted)]" aria-hidden="true" />
+              <div>
+                <h2 className="text-base sm:text-lg font-semibold text-[var(--text)] tabular-nums">
+                  Проверенные тупики (Negative Proofs) — {data.negativeProofs.length}
+                </h2>
+                <p className="text-xs text-[var(--muted)]">
+                  Гипотезы и фонды, которые уже проверены документально и исключены из поиска
+                </p>
               </div>
-            ))}
-          </div>
-        )}
-      </section>
-        </>
+            </div>
+            {negOpen ? <ChevronDown className="w-5 h-5 text-[var(--muted)]" /> : <ChevronRight className="w-5 h-5 text-[var(--muted)]" />}
+          </button>
+
+          {negOpen && (
+            <div className="border-t border-[var(--border)] divide-y divide-[var(--border)]">
+              {data.negativeProofs.map((np) => (
+                <div key={np.code} className="px-5 py-3.5 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-baseline gap-2">
+                  <span className="font-mono text-xs font-semibold text-[var(--muted)] shrink-0 w-44">{np.code}</span>
+                  <div>
+                    <div className="font-semibold text-[var(--text)]">{np.title}</div>
+                    <div className="text-[var(--muted)] mt-0.5">{np.result}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
       ) : (
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 text-xs text-[var(--muted)] flex items-center justify-between gap-3">
           <span>
-            Служебный трекер запросов ({data.archiveRequests.length}) и журнал проверенных тупиков ({data.negativeProofs.length}) скрыты в обычном режиме.
+            Служебные шифры запросов и журнал проверенных тупиков ({data.negativeProofs.length}) скрыты в обычном режиме.
           </span>
           <span className="font-medium text-[var(--text-secondary)] shrink-0">
             Включите «Режим архивариуса» вверху
